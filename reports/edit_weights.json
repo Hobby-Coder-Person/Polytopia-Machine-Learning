@@ -1,0 +1,112 @@
+{
+  "model": "models\\distilled_ens5_48x4.pt",
+  "sha256": "ef73a93ea043f19f165d66fdf03d9ad1c50bfcc8f4ffb44f7b5e7f0843836689",
+  "origin": "models\\ensemble5.pt",
+  "seed": 20261229,
+  "candidates": [
+    {
+      "edit": "extrapolate:1.25",
+      "screen": {
+        "score": 0.5062,
+        "error": 0.0189,
+        "games": 160,
+        "seconds": 98.8
+      }
+    },
+    {
+      "edit": "extrapolate:1.5",
+      "screen": {
+        "score": 0.4688,
+        "error": 0.0241,
+        "games": 160,
+        "seconds": 120.6
+      }
+    },
+    {
+      "edit": "bias:EndTurn:-0.5",
+      "logits": -0.5,
+      "length": 0.211,
+      "row_length": 5.946,
+      "decisions": 1428,
+      "screen": {
+        "score": 0.475,
+        "error": 0.0151,
+        "games": 160,
+        "seconds": 118.1
+      }
+    },
+    {
+      "edit": "bias:EndTurn:0.5",
+      "logits": 0.5,
+      "length": 0.207,
+      "row_length": 5.946,
+      "decisions": 1428,
+      "screen": {
+        "score": 0.5,
+        "error": 0.0126,
+        "games": 160,
+        "seconds": 125.6
+      }
+    },
+    {
+      "edit": "bias:Attack:0.5",
+      "logits": 0.5,
+      "length": 0.313,
+      "row_length": 6.831,
+      "decisions": 270,
+      "screen": {
+        "score": 0.4813,
+        "error": 0.0165,
+        "games": 160,
+        "seconds": 117.3
+      }
+    },
+    {
+      "edit": "bias:Research:0.5",
+      "logits": 0.5,
+      "length": 0.218,
+      "row_length": 5.386,
+      "decisions": 1256,
+      "screen": {
+        "score": 0.525,
+        "error": 0.0197,
+        "games": 160,
+        "seconds": 118.7
+      }
+    },
+    {
+      "edit": "bias:Train:0.5",
+      "logits": 0.5,
+      "length": 0.29,
+      "row_length": 4.964,
+      "decisions": 976,
+      "screen": {
+        "score": 0.5125,
+        "error": 0.0217,
+        "games": 160,
+        "seconds": 164.5
+      }
+    },
+    {
+      "edit": "random:EndTurn:0.5",
+      "logits": 0.048,
+      "length": 0.207,
+      "row_length": 5.946,
+      "decisions": 1428,
+      "screen": {
+        "score": 0.5062,
+        "error": 0.0062,
+        "games": 160,
+        "seconds": 109.2
+      }
+    }
+  ],
+  "best": "bias:Research:0.5",
+  "confirm": {
+    "score": 0.495,
+    "error": 0.0119,
+    "games": 600,
+    "seconds": 475.3
+  },
+  "kept": false
+}

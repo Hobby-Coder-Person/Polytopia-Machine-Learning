@@ -14,6 +14,8 @@
   <ItemGroup>
     <ProjectReference Include="..\Polysharp.Core\Polysharp.Core.csproj" />
     <ProjectReference Include="..\Polysharp.Native\Polysharp.Native.csproj" />
+    <!-- Not used by the driver: built with it, and loaded by Python (polylearn/kernel.py). -->
+    <ProjectReference Include="..\Polysharp.Kernels\Polysharp.Kernels.csproj" />
   </ItemGroup>
 
 </Project>

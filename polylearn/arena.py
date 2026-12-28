@@ -37,6 +37,7 @@ import time
 import numpy as np
 import torch
 
+from . import kernel
 from .encoding import CONTEXT, EMPIRE, STRATEGY, check_channels, pad_features, pad_planes
 from .model import masked_log_softmax
 from .recipes import explore_weights  # noqa: F401 - part of the arena API
@@ -181,6 +182,17 @@ class Policy:
         self.model, self.temperature, self.name = model, float(temperature), name
         self.explore_kinds = explore_kinds
 
+    def _network(self, results, shapes):
+        """Logits, values and mask of one (padded) batch through PyTorch."""
+        device = next(self.model.parameters()).device
+        planes = [r['observation']['planes'] for r in results]
+        planes = torch.from_numpy(pad_planes(planes) if len(set(shapes)) > 1 else np.stack(planes)).to(device)
+        scalars = torch.from_numpy(np.stack([r['inputs'] for r in results])).to(device)
+        features, mask = pad_features([r['action_features'] for r in results])
+        features, mask = torch.from_numpy(features).to(device), torch.from_numpy(mask).to(device)
+        logits, value = self.model(planes, scalars, features, mask)
+        return logits.cpu(), value.cpu(), mask.cpu()
+
     @torch.no_grad()
     def act(self, results, generator, personas=None, explore=None, details=None):
         """``personas``: per decision a persona (strategy.persona) or None; its bias is added to the
@@ -193,7 +205,9 @@ class Policy:
         Decisions on boards of different sizes share a padded batch when that is cheaper than one
         call per size (``size_groups``); the network computes the same thing either way."""
         shapes = [r['observation']['planes'].shape for r in results]
-        groups = size_groups(shapes)
+        ready = kernel.play(self.model, [r['observation']['planes'] for r in results], [r['inputs'] for r in results],
+                            [r['action_features'] for r in results])
+        groups = [None] if ready else size_groups(shapes)        # the kernel takes all sizes at once
         if len(groups) > 1:
             actions, logps, values = (np.zeros(len(results), np.int64), np.zeros(len(results), np.float32),
                                       np.zeros(len(results), np.float32))
@@ -208,14 +222,7 @@ class Policy:
             if details is not None:
                 details['net_logp'], details['explored'] = net, drawn
             return actions, logps, values
-        device = next(self.model.parameters()).device
-        planes = [r['observation']['planes'] for r in results]
-        planes = torch.from_numpy(pad_planes(planes) if len(set(shapes)) > 1 else np.stack(planes)).to(device)
-        scalars = torch.from_numpy(np.stack([r['inputs'] for r in results])).to(device)
-        features, mask = pad_features([r['action_features'] for r in results])
-        features, mask = torch.from_numpy(features).to(device), torch.from_numpy(mask).to(device)
-        logits, value = self.model(planes, scalars, features, mask)
-        logits, value, mask = logits.cpu(), value.cpu(), mask.cpu()
+        logits, value, mask = ready or self._network(results, shapes)
         if personas is not None and any(p is not None for p in personas):
             bias = np.zeros(tuple(mask.shape), dtype=np.float32)
             for i, (r, p) in enumerate(zip(results, personas)):

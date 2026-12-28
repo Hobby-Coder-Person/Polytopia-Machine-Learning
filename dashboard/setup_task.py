@@ -114,7 +114,9 @@ def engine(step):
         model = next((m for m in models if m.get('recommended')), models[0] if models else None)
         if model:
             step.stage(f'Letting {model["name"]} choose moves')
+            from polylearn import kernel
             from polylearn.model import load
+            print('Network: ' + (f'PyTorch only ({kernel.why()})' if kernel.why() else 'compiled kernel'), flush=True)
             policy = Policy(load(ROOT / model['path'])[0], 0.5)
             game = Game(0, seed, tribes, {1: 'a', 2: 'bot'}, difficulty=0, mode=2, turns=30)
             generator = torch.Generator().manual_seed(seed)

@@ -31,7 +31,8 @@ them through ``upgrade`` without any change to their outputs):
 The network is independent of map size. A batch may mix map sizes: smaller
 boards are padded with ``encoding.OFF_BOARD`` terrain, and the padding is kept
 at zero through the tower and left out of every pooled statistic, so a padded
-board computes what it would alone. It runs on CPU in float32.
+board computes what it would alone. It runs on CPU in float32, through the compiled
+kernel (kernel.py) where that is available; the code here is its reference.
 """
 import hashlib
 import io
@@ -40,6 +41,7 @@ import torch
 from torch import nn
 import torch.nn.functional as F
 
+from . import kernel
 from .encoding import (BITMASKS, CATEGORICAL, EMPIRE, INDEX, INPUTS, KINDS, NUMERIC,
                        OPPONENTS, PARAMETERS, SCALARS)
 from .units import table as unit_table
@@ -147,6 +149,15 @@ class PolyNet(nn.Module):
             for layer in (self.aux_tiles, self.aux_scalar):
                 nn.init.zeros_(layer.weight); nn.init.zeros_(layer.bias)
         self.config['features'] = [f for f in OPTIONAL if f in set(features) | set(self.config['features'])]
+        kernel.forget(self)
+
+    def train(self, mode=True):
+        kernel.forget(self)
+        return super().train(mode)
+
+    def _apply(self, fn, recurse=True):                # .to(), .double(), ...
+        kernel.forget(self)
+        return super()._apply(fn, recurse)
 
     def channels_last(self):
         # NHWC convolutions are ~25% faster on a laptop CPU (oneDNN).
@@ -203,6 +214,10 @@ class PolyNet(nn.Module):
         ``tiles`` (B,AUX_TILES,H,W) territory logits and ``scalars`` (B,AUX_SCALARS)."""
         if scalars.shape[1] < INPUTS:
             scalars = torch.cat([scalars, scalars.new_zeros(scalars.shape[0], INPUTS - scalars.shape[1])], 1)
+        fast = kernel.of(self)
+        out = fast.forward(planes, scalars, features, mask, aux) if fast else None
+        if out is not None:
+            return out
         onboard = planes[:, INDEX['terrain']] >= 0                   # False only on padding (encoding.OFF_BOARD)
         board = None if bool(onboard.all()) else onboard.unsqueeze(1).float()
         tiles = self.board(planes, board)                            # B,C,H,W
@@ -263,7 +278,10 @@ class Ensemble(nn.Module):
         return self
 
     def forward(self, planes, scalars, features, mask):
-        outs = [m(planes, scalars, features, mask) for m in self.members]
+        return self.combine([m(planes, scalars, features, mask) for m in self.members], mask)
+
+    def combine(self, outs, mask):
+        """The ensemble's answer from its members' (logits, value)."""
         logits = torch.stack([masked_log_softmax(o[0], mask) for o in outs]).mean(0)
         return logits.masked_fill(~mask, -1e9), outs[self.critic][1]
 
@@ -342,6 +360,7 @@ def grow(model, blocks):
     while len(model.tower) < blocks:
         model.tower.append(Block(width, 'global' in model.config['features']).to(device, memory_format=torch.channels_last))
     model.config['blocks'] = len(model.tower)
+    kernel.forget(model)
     return model
 
 

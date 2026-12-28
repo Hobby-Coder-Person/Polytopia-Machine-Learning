@@ -144,6 +144,27 @@ games. Head to head mixes 11, 14 and 16 maps and all three modes. The range diff
 results carry the claim. `mainA_g18` scores 70.8% here and 77 to 79% on other seeds: compare models on the same seeds only.
 Free-for-alls of four and more remain the weakness (35 to 58%).
 
+## Editing the weights directly
+
+`tools/edit_weights.py` changes weights without training and judges the result by games: every edit plays 80 seat-reversed pairs of
+greedy games against `distilled_ens5_48x4.pt`, and the best one 300 pairs on fresh seeds
+([report](../../reports/edit_weights.json), 29 December 2026).
+
+| Edit | Score against the unedited model |
+|---|---:|
+| Task arithmetic: 1.25 × the change distillation made to its starting model | 50.6 ± 1.9% |
+| the same, 1.5 × | 46.9 ± 2.4% |
+| End turn, 0.5 logits less likely | 47.5 ± 1.5% |
+| End turn, 0.5 more likely | 50.0 ± 1.3% |
+| Attack, 0.5 more likely | 48.1 ± 1.7% |
+| Research, 0.5 more likely | 52.5 ± 2.0% |
+| Train, 0.5 more likely | 51.3 ± 2.2% |
+| Control: a random vector as long as the End turn edit | 50.6 ± 0.6% |
+| **Research again, 600 fresh games** | **49.5 ± 1.2%** |
+
+Nothing was gained, and the model was left alone. The 52.5% was the luck of the best of seven, which is why only the fresh games count.
+The network's overall taste for each of these kinds of action is about right; what it lacks is in the single decisions.
+
 ## Checks on game 2.18.3
 
 The engine tests and training were run on 2.18.3.16970 (game version 124). `native-golden`, `native-differential` and

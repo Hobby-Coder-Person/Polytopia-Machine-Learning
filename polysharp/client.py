@@ -1,4 +1,4 @@
-"""Python ML transport to the C# engine. No native runtime is loaded in Python.
+"""Python ML transport to the C# engine. The game is never loaded in Python.
 
 Build the CLI once, then use one Worker per parallel process. A Worker can hold
 many environments and batch their steps through one exchange. Native workers use

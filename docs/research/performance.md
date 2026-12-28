@@ -106,6 +106,7 @@ and 95% of that is the convolutional board tower. Further large gains would
 come from cheaper inference rather than the engine. Options include:
 
 - a lower-precision int8 tower (CPU VNNI);
+- a compiled network, which is what was done [in December](#a-compiled-network-december-2026);
 - caching board features across the many small actions of one turn;
 - fewer, larger inference batches;
 - and on the recipe side, a smaller early-training network or shorter turn caps.
@@ -136,3 +137,38 @@ Decision counts are not comparable with the October tables above: those were 11�
 
 **Identical runs differ slightly.** The real engine is not perfectly repeatable: now and then the same seed gives a start score off by 5 or a
 resource one tile over. The tests therefore check that the network reproduces each recorded decision, not that two runs match.
+
+## A compiled network (December 2026)
+
+PolyNet is so small that PyTorch spent much of its time around the arithmetic rather than in it. `polysharp/src/Polysharp.Kernels`
+computes the same network and its gradient in C#, on one thread, inside the Python process (`polylearn/kernel.py` starts the .NET
+runtime the engine driver needs anyway):
+
+- the 3×3 convolutions use Winograd's F(4×4, 3×3): 36 products per channel pair and 4×4 tiles instead of 144. The backward pass is
+  the exact transpose of the forward one;
+- an embedding followed by a matrix is one table, so a lookup is one vector addition;
+- boards of different sizes share a batch without padding, and a tile is projected once however many actions use it.
+
+`PolyNet.forward` uses it by itself, in play and in training (one node of PyTorch's graph). PyTorch remains the reference and
+takes over without the .NET runtime, without AVX2, on a GPU, or for a width or hidden size that is not a multiple of 16.
+`POLYLEARN_KERNEL=0` switches it off.
+
+Measured in a virtual machine with 8 of the laptop's virtual processors, old and new code alternating:
+
+| | PyTorch | Compiled | |
+|---|---:|---:|---:|
+| Choosing a move, 2 decisions at once, one thread | 2,247 µs each | 571 µs | 3.9× |
+| Choosing a move, 12 at once | 1,198 µs | 439 µs | 2.7× |
+| Loss and gradient of 64 decisions | 3,715 µs | 1,257 µs | 3.0× |
+| Self-play, 7 processes, 112 games on 11 to 16 maps (two runs) | 1,549 and 1,384 decisions/s | 3,113 and 2,967 | 2.1× |
+| Training, 7 processes, starting them included (two runs) | 1,240 and 1,219 decisions/s | 2,199 and 2,070 | 1.7× |
+
+Do not compare these with the tables above, which were measured outside the virtual machine.
+
+**Exactness.** On recorded decisions the logits and values differ from PyTorch's by less than 10⁻⁵ and the whole gradient by a
+relative 2×10⁻⁵ (float rounding). `test_kernel.py` checks outputs and every parameter's gradient for all combinations of
+network parts in use, mixed board sizes, and that changed weights are noticed.
+
+**Where it stands.** The matrix product runs at 66 billion multiply-adds per second there, against 62 for NumPy's BLAS, so little is
+left in it. Two guesses were measured and dropped: spacing the buffers to avoid cache aliasing, and smaller blocks. In self-play
+the engine now takes about a third of each player's time.

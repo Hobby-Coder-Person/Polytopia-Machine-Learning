@@ -22,6 +22,7 @@ reports/*
 !reports/backend_benchmarks.json
 !reports/csharp_g1_continents_normal.json
 !reports/csharp_holdout_v21.json
+!reports/edit_weights.json
 !reports/forward_acceptance.json
 !reports/forward_benchmarks.json
 !reports/forward_combat_capture.json

@@ -92,16 +92,17 @@ def targets(data, finals, shaping=0.25, lam=0.95, city_shaping=0.0, strategy_rew
         decay = np.full(len(chunk), lam)
         if turn is not None:
             decay[:-1][np.diff(turn[chunk]) != 0] = turn_lam
-        gae, ret, far = 0.0, 0.0, 0.0
-        for k in range(len(chunk) - 1, -1, -1):
-            delta = rewards[k] + values[k + 1] - values[k]
-            cut = trace[chunk[k + 1]] if k + 1 < len(chunk) else 1.0
-            gae = delta + decay[k] * gae * cut
+        # A plain loop over Python floats: indexing NumPy arrays one element at a time costs ten times as much.
+        cuts = np.append(trace[chunk[1:]], 1.0)
+        gae, far, near = 0.0, 0.0, []
+        distant = []
+        for delta, d, cut in zip((rewards + values[1:] - values[:-1])[::-1].tolist(), decay[::-1].tolist(), cuts[::-1].tolist()):
+            gae = delta + d * gae * cut
             far = delta + value_lam * far * cut
-            ret = rewards[k] + ret
-            adv[chunk[k]] = gae
-            long[chunk[k]] = far
-            mc[chunk[k]] = ret
+            near.append(gae)
+            distant.append(far)
+        adv[chunk], long[chunk] = near[::-1], distant[::-1]
+        mc[chunk] = np.cumsum(rewards[::-1])[::-1]
     return adv, (long if value_lam > 0 else adv) + value, mc
 
 

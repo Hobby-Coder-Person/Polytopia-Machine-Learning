@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **About twice as fast** ([measurements](docs/research/performance.md#a-compiled-network-december-2026)): `Polysharp.Kernels`, a compiled
+  version of the network and its gradient, is built with the engine driver and used automatically (`polylearn/kernel.py`). Self-play
+  gains 2.1×, training 1.7×, on 7 processes. PyTorch stays the reference and the fallback; `POLYLEARN_KERNEL=0` switches the kernel off.
+  Rebuild the engine driver once (Start page, or `dotnet build polysharp/src/Polysharp.Cli -c Release`).
+- `tools/edit_weights.py` changes a model's weights directly and keeps an edit only if it wins on fresh games. None of the seven
+  edits tried did ([results](docs/research/strength.md#editing-the-weights-directly)), so the recommended model is unchanged.
+- The dashboard no longer calls the driver stale after a rebuild that changed only one of its libraries.
+
 ## 0.2.0 — stronger, faster, tidier (28 December 2026)
 
 - **Repository tidied:** a short README, documentation grouped into [guides, engine and research](docs/README.md), and

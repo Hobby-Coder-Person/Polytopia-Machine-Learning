@@ -170,10 +170,9 @@ def pad_features(feature_list, minimum=1):
     """List of (A_i, 7) arrays -> padded (B, A, 7) int64 with -1 and a bool mask."""
     width = max(minimum, max((len(f) for f in feature_list), default=0))
     out = np.full((len(feature_list), width, FEATURE_WIDTH), -1, dtype=np.int64)
-    mask = np.zeros((len(feature_list), width), dtype=bool)
-    for i, f in enumerate(feature_list):
-        out[i, :len(f)] = f
-        mask[i, :len(f)] = True
+    mask = np.arange(width) < np.array([len(f) for f in feature_list], np.int64).reshape(-1, 1)
+    if len(feature_list):
+        out[mask] = np.concatenate(feature_list)
     return out, mask
 
 

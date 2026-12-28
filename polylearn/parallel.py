@@ -77,10 +77,11 @@ def _worker(k, layout, cfg, use_aux, start, finish, counter, failed):
             return
         try:
             offset = 0
-            for p in params:
-                p.data.copy_(weights[offset:offset + p.numel()].view(p.shape))
-                p.grad = None
-                offset += p.numel()
+            with torch.no_grad():               # not p.data: the compiled kernel must see that the weights changed
+                for p in params:
+                    p.copy_(weights[offset:offset + p.numel()].view(p.shape))
+                    p.grad = None
+                    offset += p.numel()
             sums = np.zeros(len(ppo.STATS))
             while True:
                 with counter.get_lock():

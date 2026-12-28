@@ -86,6 +86,11 @@ def newest_source():
     return newest
 
 
+def built_at():
+    """When the driver was last compiled. A change in one library leaves the other files as they were."""
+    return max(path.stat().st_mtime for path in DLL.parent.glob('*.dll') if path.name.lower().startswith('polysharp'))
+
+
 def task(step):
     """State of the latest setup task for ``step``: status, times, error and the log tail."""
     state = store.read_json(SETUP / f'{step}.json', {}) or {}
@@ -145,7 +150,7 @@ def checks(models):
                        action='game_dir', label='Choose folder', help='The engine runs the game\'s own code headless; nothing is sent anywhere.'))
     # 3. .NET: the SDK builds the engine driver; a release download brings it built and needs only the runtime
     built = DLL.is_file()
-    stale = built and newest_source() > DLL.stat().st_mtime + 1
+    stale = built and newest_source() > built_at() + 1
     sdks = dotnet_sdks()
     net9 = [v for v in sdks if v.startswith('9.') or version_tuple(v) >= (9,)]
     run9 = [v for v in dotnet_runtimes() if v.startswith('9.')]
@@ -164,7 +169,7 @@ def checks(models):
     # 5. Engine driver build
     items.append(with_task(check('build', 'Engine driver built (Polysharp)', 'stale' if stale else 'ok' if built else 'blocked' if not net9 else 'missing',
                                  'Sources changed since the last build; rebuild to use them.' if stale else
-                                 f'polysharp.dll built {store_date(DLL.stat().st_mtime)}' if built else
+                                 f'polysharp.dll built {store_date(built_at())}' if built else
                                  'Compile the C# driver that runs the engine. Takes about a minute the first time.',
                                  action='build', label='Rebuild' if built else 'Build', needs=None if net9 else 'dotnet',
                                  command='dotnet build polysharp/src/Polysharp.Cli -c Release'), 'build'))
