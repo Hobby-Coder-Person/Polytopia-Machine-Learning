@@ -62,7 +62,7 @@ def main():
             for path in sorted(p for p in folder.rglob('*') if p.is_file()):
                 out.write(path, f'{name}/{path.relative_to(folder).as_posix()}')
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
-    (dist / f'{name}.zip.sha256').write_text(f'{digest}  {archive.name}\n', encoding='utf-8')
+    (dist / f'{name}.zip.sha256').write_text(f'{digest}  {archive.name}\n', encoding='utf-8', newline='\n')
     (ROOT / 'dist-notes.md').write_text(text, encoding='utf-8')
     print(f'{archive} · {archive.stat().st_size / 1e6:.1f} MB · {digest}')
 
