@@ -1,0 +1,928 @@
+{
+  "parity_rate": 0.385904047507423,
+  "first_divergence": {
+    "0": "action 8471 (seq 8471, EatAction): unit_missing: unit @(19,25): mine=\u003Cnone\u003E truth={\u0022unit_id_native\u0022: 412, \u0022owner\u0022: 16, \u0022unit_type\u0022: 34, \u0022hp\u0022: 100, \u0022promotion_level\u0022: 0, \u0022is_veteran\u0022: false, \u0022xp\u0022: 0, \u0022moved\u0022: true, \u0022attacked\u0022: true, \u0022created_turn\u0022: 13, \u0022x\u0022: 19, \u0022y\u0022: 25, \u0022home\u0022: {\u0022x\u0022: -1, \u0022y\u0022: -1}, \u0022prev_end\u0022: {\u0022x\u0022: 0, \u0022y\u0022: 0}, \u0022leader\u0022: 369, \u0022follower\u0022: 0, \u0022temp_explorer\u0022: false, \u0022effects\u0022: [], \u0022passenger\u0022: null}"
+  },
+  "actions_per_game": {
+    "0": 31995
+  },
+  "by_type": {
+    "CommandExecute(MoveCommand)": {
+      "diff_kinds": {
+        "untouched_unit": 292,
+        "player_relations": 4472
+      },
+      "examples": [
+        "untouched_unit: g0 s8473 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8473 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8483 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 3199,
+      "ok": 951,
+      "diverged": 2248,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "MoveAction": {
+      "diff_kinds": {
+        "untouched_unit": 310,
+        "unit_prev_end": 1,
+        "player_relations": 4965
+      },
+      "examples": [
+        "untouched_unit: g0 s8474 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8474 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8484 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 3510,
+      "ok": 1021,
+      "diverged": 2489,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ResearchAction": {
+      "diff_kinds": {
+        "untouched_unit": 36,
+        "player_relations": 117
+      },
+      "examples": [
+        "untouched_unit: g0 s8631 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8631 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8830 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 242,
+      "ok": 166,
+      "diverged": 76,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "IncreaseScoreAction": {
+      "diff_kinds": {
+        "untouched_unit": 944,
+        "player_relations": 6830
+      },
+      "examples": [
+        "untouched_unit: g0 s8472 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8472 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8476 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 7023,
+      "ok": 3292,
+      "diverged": 3731,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(EndTurnCommand)": {
+      "diff_kinds": {
+        "unit_missing": 2,
+        "untouched_unit": 54,
+        "player_relations": 537
+      },
+      "examples": [
+        "unit_missing: g0 s8500 unit @(19,25): mine=\u003Cnone\u003E truth={\u0022unit_id_native\u0022: 412, \u0022owner\u0022: 16, \u0022unit_type\u0022: 34, \u0022hp\u0022: 100, \u0022promotion_level\u0022: 0, \u0022is_veteran\u0022: false, \u0022xp\u0022: 0, \u0022moved\u0022: false, \u0022attacked\u0022: false, \u0022created_turn\u0022: 13, \u0022x\u0022: 19, \u0022y\u0022: 25, \u0022home\u0022: {\u0022x\u0022: -1, \u0022y\u0022: -1}, \u0022prev_end\u0022: {\u0022x\u0022: 19, \u0022y\u0022: 25}, \u0022leader\u0022: 369, \u0022follower\u0022: 0, \u0022temp_explorer\u0022: false, \u0022effects\u0022: [], \u0022passenger\u0022: null}",
+        "untouched_unit: g0 s8500 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8558 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 571,
+      "ok": 290,
+      "diverged": 281,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "EndTurnAction": {
+      "diff_kinds": {
+        "untouched_unit": 60,
+        "player_relations": 606
+      },
+      "examples": [
+        "untouched_unit: g0 s8501 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8501 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8502 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 624,
+      "ok": 309,
+      "diverged": 315,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "StartTurnAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 15,
+      "ok": 15,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "TrainAction": {
+      "diff_kinds": {
+        "untouched_unit": 56,
+        "player_relations": 1071
+      },
+      "examples": [
+        "untouched_unit: g0 s8493 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8493 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8556 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 754,
+      "ok": 220,
+      "diverged": 534,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BuildAction": {
+      "diff_kinds": {
+        "untouched_unit": 82,
+        "player_relations": 540
+      },
+      "examples": [
+        "untouched_unit: g0 s8495 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8495 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8498 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 596,
+      "ok": 299,
+      "diverged": 297,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DestroyResourceAction": {
+      "diff_kinds": {
+        "untouched_unit": 32,
+        "player_relations": 46
+      },
+      "examples": [
+        "untouched_unit: g0 s8634 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8634 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8644 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 165,
+      "ok": 126,
+      "diverged": 39,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "IncreasePopulationAction": {
+      "diff_kinds": {
+        "untouched_unit": 84,
+        "player_relations": 633
+      },
+      "examples": [
+        "untouched_unit: g0 s8496 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8496 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8635 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 679,
+      "ok": 334,
+      "diverged": 345,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CityLevelUpAction": {
+      "diff_kinds": {
+        "untouched_unit": 18,
+        "player_relations": 98
+      },
+      "examples": [
+        "untouched_unit: g0 s8636 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8636 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8809 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 136,
+      "ok": 81,
+      "diverged": 55,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CityRewardAction": {
+      "diff_kinds": {
+        "untouched_unit": 18,
+        "player_relations": 98
+      },
+      "examples": [
+        "untouched_unit: g0 s8637 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8637 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8810 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 136,
+      "ok": 81,
+      "diverged": 55,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExploreAction": {
+      "diff_kinds": {
+        "untouched_unit": 644,
+        "player_relations": 2506
+      },
+      "examples": [
+        "untouched_unit: g0 s8475 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8475 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8477 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 3575,
+      "ok": 2058,
+      "diverged": 1517,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "FreezeTileAction": {
+      "diff_kinds": {
+        "untouched_unit": 46,
+        "player_relations": 839
+      },
+      "examples": [
+        "untouched_unit: g0 s9155 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s9155 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s9160 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 654,
+      "ok": 225,
+      "diverged": 429,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "IncreaseCurrencyAction": {
+      "diff_kinds": {
+        "untouched_unit": 246,
+        "player_relations": 2228
+      },
+      "examples": [
+        "untouched_unit: g0 s8503 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8503 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8504 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 1991,
+      "ok": 820,
+      "diverged": 1171,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ModifyProductionAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 13,
+      "ok": 13,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ImprovementLevelUpAction": {
+      "diff_kinds": {
+        "untouched_unit": 12,
+        "player_relations": 667
+      },
+      "examples": [
+        "untouched_unit: g0 s9202 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s9202 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s9381 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 351,
+      "ok": 32,
+      "diverged": 319,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(StayCommand)": {
+      "diff_kinds": {
+        "untouched_unit": 11,
+        "unit_missing": 1,
+        "player_relations": 124
+      },
+      "examples": [
+        "untouched_unit: g0 s8739 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8739 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8957 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 127,
+      "ok": 62,
+      "diverged": 65,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(CaptureCommand)": {
+      "diff_kinds": {
+        "player_relations": 57
+      },
+      "examples": [
+        "player_relations: g0 s14417 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s14417 players[12].relations[2]: mine=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = -100, EmbassyBuildTurn = -100, PreviousAttackTurn = 21 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = -100, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s15393 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }"
+      ],
+      "total": 39,
+      "ok": 11,
+      "diverged": 28,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CaptureCityAction": {
+      "diff_kinds": {
+        "player_relations": 57
+      },
+      "examples": [
+        "player_relations: g0 s14418 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s14418 players[12].relations[2]: mine=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = -100, EmbassyBuildTurn = -100, PreviousAttackTurn = 21 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = -100, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s15394 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }"
+      ],
+      "total": 41,
+      "ok": 13,
+      "diverged": 28,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "MeetAction": {
+      "diff_kinds": {
+        "untouched_unit": 38,
+        "player_relations": 114
+      },
+      "examples": [
+        "untouched_unit: g0 s8649 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8649 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8744 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 151,
+      "ok": 80,
+      "diverged": 71,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExamineRuinsAction": {
+      "diff_kinds": {
+        "untouched_unit": 4
+      },
+      "examples": [
+        "untouched_unit: g0 s9147 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s9147 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s9340 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 23,
+      "ok": 21,
+      "diverged": 2,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "UpdateRoutesAction": {
+      "diff_kinds": {
+        "untouched_unit": 26,
+        "player_relations": 306
+      },
+      "examples": [
+        "untouched_unit: g0 s8586 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8586 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8676 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 244,
+      "ok": 84,
+      "diverged": 160,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ClimateChangeAction": {
+      "diff_kinds": {
+        "untouched_unit": 12,
+        "player_relations": 383
+      },
+      "examples": [
+        "untouched_unit: g0 s8563 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8563 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8565 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 217,
+      "ok": 26,
+      "diverged": 191,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(BreakIceCommand)": {
+      "diff_kinds": {
+        "untouched_unit": 12,
+        "player_relations": 84
+      },
+      "examples": [
+        "untouched_unit: g0 s8507 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8507 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8567 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 102,
+      "ok": 55,
+      "diverged": 47,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BreakIceAction": {
+      "diff_kinds": {
+        "untouched_unit": 34,
+        "player_relations": 176
+      },
+      "examples": [
+        "untouched_unit: g0 s8508 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8508 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8509 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 230,
+      "ok": 128,
+      "diverged": 102,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(AttackCommand)": {
+      "diff_kinds": {
+        "untouched_unit": 92,
+        "player_relations": 2043
+      },
+      "examples": [
+        "untouched_unit: g0 s8553 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8553 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8579 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 1300,
+      "ok": 293,
+      "diverged": 1007,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "AttackAction": {
+      "diff_kinds": {
+        "untouched_unit": 124,
+        "player_relations": 2874
+      },
+      "examples": [
+        "untouched_unit: g0 s8554 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8554 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8555 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 1854,
+      "ok": 446,
+      "diverged": 1408,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "KillUnitAction": {
+      "diff_kinds": {
+        "untouched_unit": 36,
+        "player_relations": 999
+      },
+      "examples": [
+        "untouched_unit: g0 s8603 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8603 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8668 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 631,
+      "ok": 143,
+      "diverged": 488,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DecreaseScoreAction": {
+      "diff_kinds": {
+        "untouched_unit": 38,
+        "player_relations": 2227
+      },
+      "examples": [
+        "untouched_unit: g0 s8604 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8604 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8669 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 1303,
+      "ok": 213,
+      "diverged": 1090,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "FreezeUnitAction": {
+      "diff_kinds": {
+        "untouched_unit": 10,
+        "player_relations": 196
+      },
+      "examples": [
+        "untouched_unit: g0 s9176 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s9176 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s9183 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 113,
+      "ok": 15,
+      "diverged": 98,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExpandCityAction": {
+      "diff_kinds": {
+        "untouched_unit": 6,
+        "player_relations": 14
+      },
+      "examples": [
+        "untouched_unit: g0 s8811 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8811 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s9269 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 24,
+      "ok": 14,
+      "diverged": 10,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "EmbarkAction": {
+      "diff_kinds": {
+        "untouched_unit": 28,
+        "player_relations": 489
+      },
+      "examples": [
+        "untouched_unit: g0 s8546 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8546 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8671 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 362,
+      "ok": 116,
+      "diverged": 246,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "UpgradeAction": {
+      "diff_kinds": {
+        "untouched_unit": 26,
+        "player_relations": 405
+      },
+      "examples": [
+        "untouched_unit: g0 s8740 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8740 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8869 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 289,
+      "ok": 86,
+      "diverged": 203,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(SwarmCommand)": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 4,
+      "ok": 4,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BoostAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 5,
+      "ok": 5,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ConnectCityAction": {
+      "diff_kinds": {
+        "player_relations": 24
+      },
+      "examples": [
+        "player_relations: g0 s15173 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s15173 players[12].relations[2]: mine=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = 21 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s16267 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }"
+      ],
+      "total": 24,
+      "ok": 12,
+      "diverged": 12,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CreateResourceAction": {
+      "diff_kinds": {
+        "untouched_unit": 4,
+        "player_relations": 70
+      },
+      "examples": [
+        "untouched_unit: g0 s8499 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8499 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s10206 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 67,
+      "ok": 31,
+      "diverged": 36,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DisembarkAction": {
+      "diff_kinds": {
+        "untouched_unit": 6,
+        "player_relations": 140
+      },
+      "examples": [
+        "untouched_unit: g0 s8953 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8953 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s9896 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 87,
+      "ok": 19,
+      "diverged": 68,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "HealAction": {
+      "diff_kinds": {
+        "untouched_unit": 24,
+        "player_relations": 137
+      },
+      "examples": [
+        "untouched_unit: g0 s8654 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8654 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8847 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 111,
+      "ok": 35,
+      "diverged": 76,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "RecoverAction": {
+      "diff_kinds": {
+        "untouched_unit": 24,
+        "player_relations": 137
+      },
+      "examples": [
+        "untouched_unit: g0 s8655 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8655 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s8848 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 111,
+      "ok": 35,
+      "diverged": 76,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "PromoteAction": {
+      "diff_kinds": {
+        "player_relations": 36
+      },
+      "examples": [
+        "player_relations: g0 s15945 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s15945 players[12].relations[2]: mine=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = 21 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s16189 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }"
+      ],
+      "total": 23,
+      "ok": 7,
+      "diverged": 16,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DisconnectCityAction": {
+      "diff_kinds": {
+        "player_relations": 6
+      },
+      "examples": [
+        "player_relations: g0 s18499 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s18499 players[12].relations[2]: mine=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = 21 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s18869 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }"
+      ],
+      "total": 7,
+      "ok": 4,
+      "diverged": 3,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DecreasePopulationAction": {
+      "diff_kinds": {
+        "player_relations": 36
+      },
+      "examples": [
+        "player_relations: g0 s15430 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s15430 players[12].relations[2]: mine=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = 21 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s17000 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }"
+      ],
+      "total": 26,
+      "ok": 8,
+      "diverged": 18,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "WipePlayerAction": {
+      "diff_kinds": {
+        "player_relations": 19
+      },
+      "examples": [
+        "player_relations: g0 s16213 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s16213 players[12].relations[2]: mine=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = 21 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s16400 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }"
+      ],
+      "total": 11,
+      "ok": 2,
+      "diverged": 9,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DisbandUnitAction": {
+      "diff_kinds": {
+        "player_relations": 16
+      },
+      "examples": [
+        "player_relations: g0 s22515 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s22515 players[12].relations[2]: mine=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = 21 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s24668 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }"
+      ],
+      "total": 11,
+      "ok": 3,
+      "diverged": 8,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "PeaceRequestResponseAction": {
+      "diff_kinds": {
+        "player_relations": 24
+      },
+      "examples": [
+        "player_relations: g0 s14172 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s14172 players[12].relations[2]: mine=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = -100, EmbassyBuildTurn = -100, PreviousAttackTurn = 21 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = -100, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s14286 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }"
+      ],
+      "total": 19,
+      "ok": 7,
+      "diverged": 12,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "PoisonUnitAction": {
+      "diff_kinds": {
+        "untouched_unit": 2,
+        "player_relations": 42
+      },
+      "examples": [
+        "untouched_unit: g0 s9207 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s9207 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "player_relations: g0 s20739 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }"
+      ],
+      "total": 28,
+      "ok": 7,
+      "diverged": 21,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(FreezeAreaCommand)": {
+      "diff_kinds": {
+        "untouched_unit": 6,
+        "player_relations": 75
+      },
+      "examples": [
+        "untouched_unit: g0 s9154 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s9154 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s9163 tile (19,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 46,
+      "ok": 6,
+      "diverged": 40,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "EatAction": {
+      "diff_kinds": {
+        "unit_missing": 1,
+        "untouched_unit": 1
+      },
+      "examples": [
+        "unit_missing: g0 s8471 unit @(19,25): mine=\u003Cnone\u003E truth={\u0022unit_id_native\u0022: 412, \u0022owner\u0022: 16, \u0022unit_type\u0022: 34, \u0022hp\u0022: 100, \u0022promotion_level\u0022: 0, \u0022is_veteran\u0022: false, \u0022xp\u0022: 0, \u0022moved\u0022: true, \u0022attacked\u0022: true, \u0022created_turn\u0022: 13, \u0022x\u0022: 19, \u0022y\u0022: 25, \u0022home\u0022: {\u0022x\u0022: -1, \u0022y\u0022: -1}, \u0022prev_end\u0022: {\u0022x\u0022: 0, \u0022y\u0022: 0}, \u0022leader\u0022: 369, \u0022follower\u0022: 0, \u0022temp_explorer\u0022: false, \u0022effects\u0022: [], \u0022passenger\u0022: null}",
+        "untouched_unit: g0 s8471 tile (20,25) outside the engine\u0027s delta changed: unit"
+      ],
+      "total": 2,
+      "ok": 1,
+      "diverged": 1,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "EstablishEmbassyAction": {
+      "diff_kinds": {
+        "untouched_unit": 2,
+        "player_relations": 55
+      },
+      "examples": [
+        "untouched_unit: g0 s9667 tile (19,25) outside the engine\u0027s delta changed: unit",
+        "untouched_unit: g0 s9667 tile (20,25) outside the engine\u0027s delta changed: unit",
+        "player_relations: g0 s14206 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }"
+      ],
+      "total": 39,
+      "ok": 11,
+      "diverged": 28,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExplodeUnitAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 8,
+      "ok": 8,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DestroyEmbassyAction": {
+      "diff_kinds": {
+        "player_relations": 64
+      },
+      "examples": [
+        "player_relations: g0 s14266 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s14266 players[12].relations[2]: mine=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = -100, EmbassyBuildTurn = -100, PreviousAttackTurn = 21 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = -100, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s14419 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }"
+      ],
+      "total": 34,
+      "ok": 2,
+      "diverged": 32,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BreakPeaceAction": {
+      "diff_kinds": {
+        "player_relations": 13
+      },
+      "examples": [
+        "player_relations: g0 s19623 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s19623 players[12].relations[2]: mine=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = 21 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s21983 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }"
+      ],
+      "total": 6,
+      "ok": 1,
+      "diverged": 5,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "FloodTileAction": {
+      "diff_kinds": {
+        "player_relations": 44
+      },
+      "examples": [
+        "player_relations: g0 s14122 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s14122 players[12].relations[2]: mine=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = -100, EmbassyBuildTurn = -100, PreviousAttackTurn = 21 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = -100, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s15544 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }"
+      ],
+      "total": 21,
+      "ok": 0,
+      "diverged": 21,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ChangeCityConnectionAction": {
+      "diff_kinds": {
+        "player_relations": 16
+      },
+      "examples": [
+        "player_relations: g0 s15429 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s15429 players[12].relations[2]: mine=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = 21 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s16999 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }"
+      ],
+      "total": 8,
+      "ok": 0,
+      "diverged": 8,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ImprovementLevelDownAction": {
+      "diff_kinds": {
+        "player_relations": 8
+      },
+      "examples": [
+        "player_relations: g0 s20322 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s20322 players[12].relations[2]: mine=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = 21 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s30255 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }"
+      ],
+      "total": 4,
+      "ok": 0,
+      "diverged": 4,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "HideAction": {
+      "diff_kinds": {
+        "player_relations": 13
+      },
+      "examples": [
+        "player_relations: g0 s20430 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s20430 players[12].relations[2]: mine=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = 21 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s20439 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }"
+      ],
+      "total": 6,
+      "ok": 0,
+      "diverged": 6,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "RevealAction": {
+      "diff_kinds": {
+        "player_relations": 7
+      },
+      "examples": [
+        "player_relations: g0 s21136 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s21136 players[12].relations[2]: mine=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = 21 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "player_relations: g0 s22120 players[2].relations[12]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 21, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }"
+      ],
+      "total": 3,
+      "ok": 0,
+      "diverged": 3,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    }
+  },
+  "trace": "traces/stress/might100_waterworld.jsonl",
+  "games": 1,
+  "actions": 31995,
+  "ok": 12347,
+  "diverged": 19648,
+  "unchecked_only": 0,
+  "exec_errors": 0
+}

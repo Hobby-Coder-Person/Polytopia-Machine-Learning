@@ -1,0 +1,33 @@
+{
+  "rows": [
+    {
+      "name": "g16",
+      "model": "models/league/main_g16.pt",
+      "games": 48,
+      "difficulty": 3,
+      "bots": 3,
+      "size": 14,
+      "tribes": "regular",
+      "turns": 60,
+      "plain": {
+        "score": 0.375,
+        "lo": 0.2521507240406812,
+        "hi": 0.5163749387475043,
+        "wins": 18,
+        "conquest": 0.8958333333333334,
+        "seconds": 97.42113259993494
+      },
+      "search": {
+        "k": 8,
+        "strategic": false,
+        "score": 0.6041666666666666,
+        "lo": 0.4631015459693511,
+        "hi": 0.7297937350404942,
+        "wins": 29,
+        "conquest": 0.8958333333333334,
+        "seconds": 714.0747840999393
+      }
+    }
+  ],
+  "note": "Domination 11x11, 50-turn cap, regular tribes; same seeds for every model; bot plays seat 2; both seats share the difficulty handicap."
+}

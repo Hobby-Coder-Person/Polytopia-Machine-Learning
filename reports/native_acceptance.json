@@ -1,0 +1,102 @@
+{
+  "target": {
+    "client": "2.17.3.16375",
+    "game_version": 123,
+    "data_version": 28
+  },
+  "backend": "C# binding to original installed engine; complete gameplay semantics use original implementation",
+  "acceptance_passed": true,
+  "results": {
+    "episodes": {
+      "backend": "native-csharp",
+      "GameVersion": 123,
+      "DataVersion": 28,
+      "checks": 12006483,
+      "commands": 3849,
+      "tribes": 16,
+      "modes": 6,
+      "self_play_steps": 270,
+      "passed": true,
+      "command_types": [
+        "AttackCommand",
+        "BreakIceCommand",
+        "BuildCommand",
+        "CaptureCommand",
+        "CityRewardCommand",
+        "DestroyCommand",
+        "DisbandCommand",
+        "EndTurnCommand",
+        "EstablishEmbassyCommand",
+        "ExamineRuinsCommand",
+        "ExplodeCommand",
+        "HealOthersCommand",
+        "MoveCommand",
+        "PeaceTreatyCommand",
+        "PromoteCommand",
+        "RecoverCommand",
+        "ResearchCommand",
+        "SwarmCommand",
+        "TrainCommand",
+        "UpgradeCommand"
+      ],
+      "seconds": 12.5598392
+    },
+    "differential": {
+      "passed": true,
+      "cases": 573,
+      "legal_cases": 561,
+      "command_types": [
+        "AttackCommand",
+        "BreakIceCommand",
+        "BreakPeaceCommand",
+        "BuildCommand",
+        "CaptureCommand",
+        "CityRewardCommand",
+        "EndMatchCommand",
+        "EndTurnCommand",
+        "ExamineRuinsCommand",
+        "ExplodeCommand",
+        "HealOthersCommand",
+        "MoveCommand",
+        "PeaceRequestResponseCommand",
+        "PeaceTreatyCommand",
+        "PromoteCommand",
+        "RecoverCommand",
+        "ResearchCommand",
+        "StayCommand",
+        "TrainCommand",
+        "UpgradeCommand"
+      ],
+      "fixture": "polysharp/tests/fixtures/native_commands.jsonl",
+      "scope": "Exact original command encoding, Python/native legal sets and whole serialized state after execution. Scenario coverage is defined by the fixture file."
+    },
+    "neutral_actions": {
+      "passed": true,
+      "cases": 51,
+      "legal_cases": 51,
+      "command_types": [
+        "BuildCommand"
+      ],
+      "fixture": "polysharp/tests/fixtures/native_neutral_commands.jsonl",
+      "scope": "Exact original command encoding, Python/native legal sets and whole serialized state after execution. Scenario coverage is defined by the fixture file."
+    },
+    "golden": {
+      "passed": true,
+      "cases": 872,
+      "legal_actions": 112507,
+      "mismatched_cases": [],
+      "scope": "Ordered legal lists, observations and scores over fixture and larger-map states; expected hashes were produced by the binding before the 2026-10-02 performance rewrite."
+    },
+    "transport": {
+      "passed": true,
+      "checks": 242,
+      "batch_environments": 4,
+      "agent_steps": 40,
+      "seconds": 0.11168210010509938,
+      "agent_steps_per_second": 358.1594540428382,
+      "policy": "EndTurn/first forced choice; includes IPC, decoding, observations, legal sets and native opponents. Truncated at ten turns.",
+      "scope": "Binary and JSON protocols, command bytes, invalid actions, save/load, timings, auto-reset, sync and async vector envs, self-play and the Gymnasium adapter."
+    }
+  },
+  "scope": "Binding regression tests, not an exhaustive proof over every state. Independent Core replay acceptance is reported separately."
+}

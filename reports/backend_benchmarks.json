@@ -1,0 +1,57 @@
+{
+  "target": {
+    "game_version": 123,
+    "data_version": 28
+  },
+  "configuration": {
+    "size": 11,
+    "tribes": [
+      4,
+      5
+    ],
+    "mode": 1,
+    "difficulty": 1,
+    "first_seed": 80000
+  },
+  "scope": "Warm runtime; map creation, full native AI decisions and commands included. ML adds legal enumeration and observations every non-nature command; C# 24 fog-aware planes, Python legacy 15 planes. Startup, IPC and policy inference excluded.",
+  "runs": [
+    {
+      "backend": "native-csharp",
+      "game_version": 123,
+      "data_version": 28,
+      "games": 20,
+      "steps": 13138,
+      "turns": 600,
+      "ml": false,
+      "seconds": 16.1274093,
+      "moves_per_second": 814.6379716424758
+    },
+    {
+      "backend": "native-python",
+      "games": 20,
+      "steps": 13062,
+      "ml": false,
+      "seconds": 17.3762485999614,
+      "moves_per_second": 751.7157644734098
+    },
+    {
+      "backend": "native-csharp",
+      "game_version": 123,
+      "data_version": 28,
+      "games": 20,
+      "steps": 13062,
+      "turns": 600,
+      "ml": true,
+      "seconds": 40.8357742,
+      "moves_per_second": 319.8665938357549
+    },
+    {
+      "backend": "native-python",
+      "games": 20,
+      "steps": 13138,
+      "ml": true,
+      "seconds": 133.47527240001364,
+      "moves_per_second": 98.4302168017052
+    }
+  ]
+}

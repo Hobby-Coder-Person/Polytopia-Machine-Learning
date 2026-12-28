@@ -1,0 +1,277 @@
+{
+  "target": {
+    "client": "2.17.3.16375",
+    "rules": 123,
+    "data": 28
+  },
+  "acceptance_passed": true,
+  "cases": 44159,
+  "exact": 44159,
+  "runs": [
+    {
+      "fixture": "polysharp/tests/fixtures/forward_commands.jsonl",
+      "sha256": "900cfd18c6eb6d545b086e1ca974d3d1af924cb4a730decb0b1921607b857708",
+      "report": "reports/forward/commands.json",
+      "cases": 573,
+      "exact": 573,
+      "skipped": 0,
+      "passed": true,
+      "command_counts": {
+        "MoveCommand": 240,
+        "TrainCommand": 56,
+        "EndTurnCommand": 57,
+        "BuildCommand": 36,
+        "CityRewardCommand": 14,
+        "ResearchCommand": 23,
+        "CaptureCommand": 3,
+        "AttackCommand": 88,
+        "ExamineRuinsCommand": 3,
+        "RecoverCommand": 8,
+        "PeaceTreatyCommand": 1,
+        "PeaceRequestResponseCommand": 4,
+        "StayCommand": 19,
+        "PromoteCommand": 4,
+        "BreakPeaceCommand": 1,
+        "HealOthersCommand": 1,
+        "EndMatchCommand": 3,
+        "UpgradeCommand": 5,
+        "BreakIceCommand": 2,
+        "ExplodeCommand": 5
+      }
+    },
+    {
+      "fixture": "polysharp/tests/fixtures/forward_episodes.jsonl",
+      "sha256": "7ce2c728c71a3911aa977f3c2271b090a63938e2b6099356034ad3080976ab74",
+      "report": "reports/forward/episodes.json",
+      "cases": 893,
+      "exact": 893,
+      "skipped": 0,
+      "passed": true,
+      "command_counts": {
+        "MoveCommand": 334,
+        "TrainCommand": 98,
+        "EndTurnCommand": 160,
+        "BuildCommand": 83,
+        "CityRewardCommand": 39,
+        "ResearchCommand": 65,
+        "CaptureCommand": 27,
+        "AttackCommand": 57,
+        "ExamineRuinsCommand": 9,
+        "StayCommand": 15,
+        "RecoverCommand": 2,
+        "UpgradeCommand": 4
+      }
+    },
+    {
+      "fixture": "polysharp/tests/fixtures/forward_full_episodes.jsonl",
+      "sha256": "fd50769d3376f7d750fc0eb6a290500cc9025451b3c8425d97603c63d43ab841",
+      "report": "reports/forward/full_episodes.json",
+      "cases": 5922,
+      "exact": 5922,
+      "skipped": 0,
+      "passed": true,
+      "command_counts": {
+        "MoveCommand": 2528,
+        "TrainCommand": 689,
+        "EndTurnCommand": 577,
+        "BuildCommand": 321,
+        "CityRewardCommand": 135,
+        "ResearchCommand": 157,
+        "CaptureCommand": 91,
+        "AttackCommand": 993,
+        "ExamineRuinsCommand": 26,
+        "StayCommand": 183,
+        "RecoverCommand": 78,
+        "PromoteCommand": 24,
+        "EndMatchCommand": 4,
+        "UpgradeCommand": 92,
+        "PeaceTreatyCommand": 3,
+        "PeaceRequestResponseCommand": 3,
+        "BreakPeaceCommand": 1,
+        "ExplodeCommand": 13,
+        "BreakIceCommand": 4
+      }
+    },
+    {
+      "fixture": "polysharp/tests/fixtures/forward_holdout_episodes.jsonl",
+      "sha256": "60a937426996ff300ed8c97522bbc01fcb098d98bf377517bc3ee624e8477806",
+      "report": "reports/forward/holdout_episodes.json",
+      "cases": 5817,
+      "exact": 5817,
+      "skipped": 0,
+      "passed": true,
+      "command_counts": {
+        "MoveCommand": 2437,
+        "TrainCommand": 601,
+        "EndTurnCommand": 567,
+        "BuildCommand": 327,
+        "CityRewardCommand": 142,
+        "ResearchCommand": 171,
+        "CaptureCommand": 70,
+        "AttackCommand": 1027,
+        "ExamineRuinsCommand": 23,
+        "RecoverCommand": 74,
+        "UpgradeCommand": 110,
+        "PromoteCommand": 20,
+        "PeaceTreatyCommand": 4,
+        "PeaceRequestResponseCommand": 4,
+        "StayCommand": 193,
+        "BreakPeaceCommand": 1,
+        "EndMatchCommand": 4,
+        "BreakIceCommand": 32,
+        "ExplodeCommand": 10
+      }
+    },
+    {
+      "fixture": "polysharp/tests/fixtures/forward_perfection_episodes.jsonl",
+      "sha256": "7bb8dcbcc78f91cbe1bb9c96db01f19bf25fd906b108e5e2118dc5a9194b86c2",
+      "report": "reports/forward/perfection_episodes.json",
+      "cases": 5308,
+      "exact": 5308,
+      "skipped": 0,
+      "passed": true,
+      "command_counts": {
+        "MoveCommand": 800,
+        "TrainCommand": 77,
+        "EndTurnCommand": 600,
+        "BuildCommand": 885,
+        "CityRewardCommand": 238,
+        "ResearchCommand": 297,
+        "CaptureCommand": 30,
+        "ExamineRuinsCommand": 19,
+        "StayCommand": 2275,
+        "EstablishEmbassyCommand": 54,
+        "RecoverCommand": 24,
+        "UpgradeCommand": 8,
+        "BreakIceCommand": 1
+      }
+    },
+    {
+      "fixture": "polysharp/tests/fixtures/forward_domination_episodes.jsonl",
+      "sha256": "fceeff35124e99ad396e313af702f11fc476b06ade5ece7d76932fd641c1f48e",
+      "report": "reports/forward/domination_episodes.json",
+      "cases": 9604,
+      "exact": 9604,
+      "skipped": 0,
+      "passed": true,
+      "command_counts": {
+        "MoveCommand": 1235,
+        "TrainCommand": 89,
+        "EndTurnCommand": 900,
+        "BuildCommand": 992,
+        "CityRewardCommand": 255,
+        "ResearchCommand": 365,
+        "CaptureCommand": 32,
+        "StayCommand": 5557,
+        "ExamineRuinsCommand": 25,
+        "EstablishEmbassyCommand": 76,
+        "UpgradeCommand": 15,
+        "RecoverCommand": 14,
+        "FreezeAreaCommand": 48,
+        "BreakIceCommand": 1
+      }
+    },
+    {
+      "fixture": "polysharp/tests/fixtures/forward_glory_episodes.jsonl",
+      "sha256": "97c1f9b7f3e80928b38d21ebaec9bab426a06dc69bea833f9cedd5e05da8cfbf",
+      "report": "reports/forward/glory_episodes.json",
+      "cases": 397,
+      "exact": 397,
+      "skipped": 0,
+      "passed": true,
+      "command_counts": {
+        "MoveCommand": 132,
+        "TrainCommand": 41,
+        "EndTurnCommand": 90,
+        "BuildCommand": 58,
+        "CityRewardCommand": 24,
+        "ResearchCommand": 28,
+        "ExamineRuinsCommand": 3,
+        "CaptureCommand": 9,
+        "EndMatchCommand": 4,
+        "StayCommand": 7,
+        "UpgradeCommand": 1
+      }
+    },
+    {
+      "fixture": "polysharp/tests/fixtures/forward_might_episodes.jsonl",
+      "sha256": "7e2e0724ee36bfdb494ad5dc8a2342b92d853735c3768c8f8753a80a737c6fa6",
+      "report": "reports/forward/might_episodes.json",
+      "cases": 10107,
+      "exact": 10107,
+      "skipped": 0,
+      "passed": true,
+      "command_counts": {
+        "MoveCommand": 4339,
+        "TrainCommand": 1023,
+        "EndTurnCommand": 864,
+        "BuildCommand": 589,
+        "CityRewardCommand": 188,
+        "ResearchCommand": 212,
+        "CaptureCommand": 76,
+        "ExamineRuinsCommand": 27,
+        "AttackCommand": 1865,
+        "StayCommand": 284,
+        "RecoverCommand": 162,
+        "PromoteCommand": 40,
+        "HealOthersCommand": 2,
+        "PeaceTreatyCommand": 10,
+        "PeaceRequestResponseCommand": 10,
+        "EndMatchCommand": 1,
+        "UpgradeCommand": 328,
+        "BreakPeaceCommand": 1,
+        "ExplodeCommand": 19,
+        "FreezeAreaCommand": 52,
+        "BreakIceCommand": 15
+      }
+    },
+    {
+      "fixture": "polysharp/tests/fixtures/forward_combat.jsonl",
+      "sha256": "32fe125438b42705a8109a5fd820c433544a8d5ae2d8042f4d6247d5fdd2509a",
+      "report": "reports/forward/combat.json",
+      "cases": 5427,
+      "exact": 5427,
+      "skipped": 0,
+      "passed": true,
+      "command_counts": {
+        "AttackCommand": 5427
+      }
+    },
+    {
+      "fixture": "polysharp/tests/fixtures/forward_elimination.jsonl",
+      "sha256": "b402a14b424555deafe59f6805e1af29df08993092b0839c092d9a62fe629089",
+      "report": "reports/forward/elimination.json",
+      "cases": 54,
+      "exact": 54,
+      "skipped": 0,
+      "passed": true,
+      "command_counts": {
+        "CaptureCommand": 36,
+        "AttackCommand": 18
+      }
+    },
+    {
+      "fixture": "polysharp/tests/fixtures/forward_disband.jsonl",
+      "sha256": "9cdecd294a51479b3ff78d49547e51d02498f62c867832809a918e14818eea84",
+      "report": "reports/forward/disband.json",
+      "cases": 57,
+      "exact": 57,
+      "skipped": 0,
+      "passed": true,
+      "command_counts": {
+        "DisbandCommand": 57
+      }
+    }
+  ],
+  "transport": {
+    "passed": true,
+    "checks": 4784,
+    "commands": 893,
+    "scope": "JSON transport, cloning, checkpoint continuation and atomic errors; complete state oracle parity is tested by forward-validate."
+  },
+  "scope": "Independent semantic-command expansion and compared captured state; closed-loop continuation and checkpoint reload every 32 commands. Isolated fixtures reset before each command. No native DLL is invoked by this validation. Map generation, legal enumeration, AI, uncaptured fields and all reachable states are not certified.",
+  "capture_notes": [
+    "Historical perfection_episodes used mode None; domination_episodes had a Perfection base setting. Their labels do not establish mode coverage.",
+    "Combat fixtures are synthetic native-valid transitions; 45 native exceptions and 228 invalid commands were excluded and recorded in forward_combat_capture.json."
+  ]
+}

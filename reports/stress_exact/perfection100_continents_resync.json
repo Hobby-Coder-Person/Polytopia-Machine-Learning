@@ -1,0 +1,565 @@
+{
+  "parity_rate": 1,
+  "first_divergence": {},
+  "actions_per_game": {
+    "0": 31314
+  },
+  "by_type": {
+    "CommandExecute(MoveCommand)": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 3568,
+      "ok": 3568,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "MoveAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 4011,
+      "ok": 4011,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "TrainAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 881,
+      "ok": 881,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "IncreaseScoreAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 6695,
+      "ok": 6695,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(EndTurnCommand)": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 465,
+      "ok": 465,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "EndTurnAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 510,
+      "ok": 510,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "StartTurnAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 15,
+      "ok": 15,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BuildAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 402,
+      "ok": 402,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DestroyResourceAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 149,
+      "ok": 149,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "IncreasePopulationAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 596,
+      "ok": 596,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CityLevelUpAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 146,
+      "ok": 146,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CityRewardAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 146,
+      "ok": 146,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ModifyProductionAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 20,
+      "ok": 20,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ResearchAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 194,
+      "ok": 194,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExploreAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 3505,
+      "ok": 3505,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "FreezeTileAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 204,
+      "ok": 204,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "IncreaseCurrencyAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 1900,
+      "ok": 1900,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "MeetAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 126,
+      "ok": 126,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(AttackCommand)": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 1365,
+      "ok": 1365,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "AttackAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 1858,
+      "ok": 1858,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "HealAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 171,
+      "ok": 171,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "RecoverAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 160,
+      "ok": 160,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ImprovementLevelUpAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 101,
+      "ok": 101,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "UpdateRoutesAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 141,
+      "ok": 141,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(SwarmCommand)": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 1,
+      "ok": 1,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BoostAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 1,
+      "ok": 1,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(CaptureCommand)": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 87,
+      "ok": 87,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CaptureCityAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 87,
+      "ok": 87,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "KillUnitAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 665,
+      "ok": 665,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DecreaseScoreAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 1416,
+      "ok": 1416,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(BreakIceCommand)": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 71,
+      "ok": 71,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BreakIceAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 133,
+      "ok": 133,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(StayCommand)": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 282,
+      "ok": 282,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExamineRuinsAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 23,
+      "ok": 23,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "PromoteAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 37,
+      "ok": 37,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ConnectCityAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 41,
+      "ok": 41,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "EmbarkAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 348,
+      "ok": 348,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "UpgradeAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 206,
+      "ok": 206,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExpandCityAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 24,
+      "ok": 24,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "FreezeUnitAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 59,
+      "ok": 59,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ClimateChangeAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 77,
+      "ok": 77,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ConvertAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 2,
+      "ok": 2,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "WipePlayerAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 10,
+      "ok": 10,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DisbandUnitAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 4,
+      "ok": 4,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DisembarkAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 157,
+      "ok": 157,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "HideAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 33,
+      "ok": 33,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExplodeUnitAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 2,
+      "ok": 2,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CreateResourceAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 14,
+      "ok": 14,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "InfiltrateAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 17,
+      "ok": 17,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "InfiltrationRewardAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 17,
+      "ok": 17,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "PeaceRequestResponseAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 11,
+      "ok": 11,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DisconnectCityAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 38,
+      "ok": 38,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DecreasePopulationAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 78,
+      "ok": 78,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "RevealAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 12,
+      "ok": 12,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "EstablishEmbassyAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 3,
+      "ok": 3,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "PoisonUnitAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 6,
+      "ok": 6,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DestroyEmbassyAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 3,
+      "ok": 3,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(FreezeAreaCommand)": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 7,
+      "ok": 7,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BuildRoadAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 6,
+      "ok": 6,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BreakPeaceAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 5,
+      "ok": 5,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ImprovementLevelDownAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 2,
+      "ok": 2,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    }
+  },
+  "trace": "traces/stress/perfection100_continents.jsonl",
+  "games": 1,
+  "actions": 31314,
+  "ok": 31314,
+  "diverged": 0,
+  "unchecked_only": 0,
+  "exec_errors": 0
+}

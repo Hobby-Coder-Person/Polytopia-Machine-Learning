@@ -1,0 +1,153 @@
+{
+  "date": "2026-10-05",
+  "note": "Same ten stress traces after the 5 October Core fixes (docs/engine/stress-parity.md). reports/stress_parity.json keeps the 4 October baseline.",
+  "resync": {
+    "diverged": 13,
+    "exec_errors": 0
+  },
+  "closed_loop": {
+    "diverged": 20443
+  },
+  "runs": [
+    {
+      "report": "reports/stress_fixed/domination100_lakes_closed_loop.json",
+      "actions": 91133,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1.0
+    },
+    {
+      "report": "reports/stress_fixed/domination100_lakes_resync.json",
+      "actions": 91133,
+      "diverged": 1,
+      "exec_errors": 0,
+      "parity_rate": 0.9999890270264339
+    },
+    {
+      "report": "reports/stress_fixed/domination100_pangea_closed_loop.json",
+      "actions": 89982,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1.0
+    },
+    {
+      "report": "reports/stress_fixed/domination100_pangea_resync.json",
+      "actions": 89982,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1.0
+    },
+    {
+      "report": "reports/stress_fixed/glory_dryland_closed_loop.json",
+      "actions": 20173,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1.0
+    },
+    {
+      "report": "reports/stress_fixed/glory_dryland_resync.json",
+      "actions": 20173,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1.0
+    },
+    {
+      "report": "reports/stress_fixed/long_domination_pangea_closed_loop.json",
+      "actions": 101942,
+      "diverged": 703,
+      "exec_errors": 0,
+      "parity_rate": 0.9931039218379079
+    },
+    {
+      "report": "reports/stress_fixed/long_domination_pangea_resync.json",
+      "actions": 101942,
+      "diverged": 1,
+      "exec_errors": 0,
+      "parity_rate": 0.9999901905004807
+    },
+    {
+      "report": "reports/stress_fixed/long_glory_archipelago_closed_loop.json",
+      "actions": 58006,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1.0
+    },
+    {
+      "report": "reports/stress_fixed/long_glory_archipelago_resync.json",
+      "actions": 58006,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1.0
+    },
+    {
+      "report": "reports/stress_fixed/long_might_lakes_closed_loop.json",
+      "actions": 108265,
+      "diverged": 84,
+      "exec_errors": 0,
+      "parity_rate": 0.9992241259871611
+    },
+    {
+      "report": "reports/stress_fixed/long_might_lakes_resync.json",
+      "actions": 108265,
+      "diverged": 2,
+      "exec_errors": 0,
+      "parity_rate": 0.9999815268092181
+    },
+    {
+      "report": "reports/stress_fixed/long_perfection_continents_closed_loop.json",
+      "actions": 98138,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1.0
+    },
+    {
+      "report": "reports/stress_fixed/long_perfection_continents_resync.json",
+      "actions": 98138,
+      "diverged": 3,
+      "exec_errors": 0,
+      "parity_rate": 0.9999694308015243
+    },
+    {
+      "report": "reports/stress_fixed/might100_waterworld_closed_loop.json",
+      "actions": 31995,
+      "diverged": 19648,
+      "exec_errors": 0,
+      "parity_rate": 0.385904047507423
+    },
+    {
+      "report": "reports/stress_fixed/might100_waterworld_resync.json",
+      "actions": 31995,
+      "diverged": 4,
+      "exec_errors": 0,
+      "parity_rate": 0.9998749804656978
+    },
+    {
+      "report": "reports/stress_fixed/perfection100_archipelago_closed_loop.json",
+      "actions": 50997,
+      "diverged": 8,
+      "exec_errors": 0,
+      "parity_rate": 0.9998431280271388
+    },
+    {
+      "report": "reports/stress_fixed/perfection100_archipelago_resync.json",
+      "actions": 50997,
+      "diverged": 2,
+      "exec_errors": 0,
+      "parity_rate": 0.9999607820067847
+    },
+    {
+      "report": "reports/stress_fixed/perfection100_continents_closed_loop.json",
+      "actions": 31314,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1.0
+    },
+    {
+      "report": "reports/stress_fixed/perfection100_continents_resync.json",
+      "actions": 31314,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1.0
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+# ---- Game-derived material: never committed ---------------------------------
+# Extracted from a local Polytopia install by the tools here (see docs/guides/setup.md).
+gamedata/
+dumps/
+# Decompiled game code and its Ghidra work files (tools/decompile/run.py)
+decompiled/
+# The 2.17.3 (game version 123) decompile, dumps and gamedata, kept to diff against after the 2.18 update.
+baseline_v123/
+
+# This machine's game folder, saved by Polytopia Studio's Start page.
+polytopia.local.json
+
+# ---- Large or regenerable outputs --------------------------------------------
+# Oracle traces (tens of GB) and engine test fixtures (≈5 GB) are recorded by
+# tools/oracle_trace.py and tools/capture_*.py.
+traces/
+polysharp/tests/fixtures/
+# Run folders, job reports and live state written by training.
+logs/
+# Scratch reports from parity investigations; the curated results below are kept.
+reports/*
+!reports/backend_benchmarks.json
+!reports/csharp_g1_continents_normal.json
+!reports/csharp_holdout_v21.json
+!reports/forward_acceptance.json
+!reports/forward_benchmarks.json
+!reports/forward_combat_capture.json
+!reports/native_acceptance.json
+!reports/native_ml_performance.json
+!reports/parity_summary.json
+!reports/parity_fuzz_v124.json
+!reports/range/
+!reports/strength_eval_2026-10-05.json
+!reports/stress/
+!reports/stress_fixed/
+!reports/stress_parity.json
+!reports/stress_parity_fixed.json
+!reports/stress_exact/
+!reports/stress_parity_exact.json
+!reports/league/
+reports/**/*.log
+
+# Experimental models; the kept ones are listed in models/README.md.
+models/*.pt
+models/league/*.pt
+models/archive/
+models/experiments/
+!models/imitation_crazy_48x4_r3.pt
+!models/distilled_ens5_48x4.pt
+!models/ensemble5.pt
+!models/league/main_g16.pt
+!models/league/mainA_g18.pt
+!models/league/mainB_g15.pt
+!models/league/wide96_from_A_g18.pt
+
+# ---- Build and tool caches -----------------------------------------------------
+bin/
+obj/
+__pycache__/
+*.pyc
+.pytest_cache/
+tools/.deps/
+*.tmp.pt
+*.bak
+*.bak-*
+*.orig
+.vs/
+.vscode/
+.idea/
+
+# Official game art copied by tools/import_assets.py (not redistributed)
+dashboard/web/assets/
+
+# Release packages (tools/package_release.py)
+dist/
+dist-notes.md

@@ -1,0 +1,40 @@
+name: tests
+
+# The real engine needs a local copy of the game, which a CI runner does not have: those tests
+# skip themselves, and every other test runs here.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Personal details, game files and links
+        run: python tools/check_release.py
+      - name: Install
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy psutil pytest
+      - name: Tests (engine tests skip without the game)
+        run: python -m pytest -q polylearn/tests
+
+  engine-driver:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+      - name: Build
+        run: |
+          dotnet build polysharp/src/Polysharp.Cli -c Release
+          dotnet build polysharp/src/Polysharp.Tests -c Release

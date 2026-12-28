@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <Version>0.2.0</Version>
+    <!-- Keep the folder this was built in, and so the builder's user name, out of the assemblies. -->
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
+  </PropertyGroup>
+</Project>

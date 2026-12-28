@@ -1,0 +1,1277 @@
+{
+  "parity_rate": 0.4582832338136094,
+  "first_divergence": {
+    "0": "action 30087 (seq 30087, UpgradeAction): unit_hp: unit_details.hp @(26,15): mine=100 truth=20"
+  },
+  "actions_per_game": {
+    "0": 98138
+  },
+  "by_type": {
+    "CommandExecute(MoveCommand)": {
+      "diff_kinds": {
+        "untouched_unit": 1597,
+        "untouched_water_route": 5163,
+        "unit_hp": 4,
+        "route": 5,
+        "sequence": 9578,
+        "player_kills": 8925,
+        "player_casualties": 8925,
+        "unit_xp": 3,
+        "untouched_passenger": 1415,
+        "passenger_xp": 5
+      },
+      "examples": [
+        "untouched_unit: g0 s30104 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30113 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30122 tile (26,15) outside the engine's delta changed: unit"
+      ],
+      "total": 15789,
+      "ok": 5493,
+      "diverged": 10296,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "MoveAction": {
+      "diff_kinds": {
+        "untouched_unit": 1727,
+        "untouched_water_route": 5312,
+        "unit_hp": 4,
+        "route": 15,
+        "sequence": 10143,
+        "unit_xp": 5,
+        "player_kills": 9440,
+        "player_casualties": 9440,
+        "untouched_passenger": 1516,
+        "passenger_xp": 5
+      },
+      "examples": [
+        "untouched_unit: g0 s30105 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30114 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30123 tile (26,15) outside the engine's delta changed: unit"
+      ],
+      "total": 16942,
+      "ok": 6030,
+      "diverged": 10912,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "TrainAction": {
+      "diff_kinds": {
+        "untouched_unit": 292,
+        "untouched_water_route": 764,
+        "sequence": 1409,
+        "player_kills": 1268,
+        "player_casualties": 1268,
+        "untouched_passenger": 219
+      },
+      "examples": [
+        "untouched_unit: g0 s30169 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30217 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30240 tile (26,15) outside the engine's delta changed: unit"
+      ],
+      "total": 2964,
+      "ok": 1414,
+      "diverged": 1550,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "IncreaseScoreAction": {
+      "diff_kinds": {
+        "untouched_unit": 1314,
+        "untouched_water_route": 2263,
+        "sequence": 4563,
+        "player_kills": 4073,
+        "player_casualties": 4073,
+        "untouched_passenger": 637
+      },
+      "examples": [
+        "untouched_unit: g0 s30088 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30150 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30152 tile (26,15) outside the engine's delta changed: unit"
+      ],
+      "total": 13536,
+      "ok": 8296,
+      "diverged": 5240,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(EndTurnCommand)": {
+      "diff_kinds": {
+        "untouched_unit": 63,
+        "untouched_water_route": 108,
+        "unit_hp": 4,
+        "route": 14,
+        "sequence": 245,
+        "unit_xp": 4,
+        "player_kills": 218,
+        "player_casualties": 218,
+        "passenger_xp": 8,
+        "untouched_passenger": 31
+      },
+      "examples": [
+        "untouched_unit: g0 s30187 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30252 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30267 tile (26,15) outside the engine's delta changed: unit"
+      ],
+      "total": 903,
+      "ok": 622,
+      "diverged": 281,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "EndTurnAction": {
+      "diff_kinds": {
+        "untouched_unit": 92,
+        "untouched_water_route": 160,
+        "sequence": 308,
+        "player_kills": 277,
+        "player_casualties": 277,
+        "unit_xp": 1,
+        "untouched_passenger": 48
+      },
+      "examples": [
+        "untouched_unit: g0 s30089 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30090 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30188 tile (26,15) outside the engine's delta changed: unit"
+      ],
+      "total": 1030,
+      "ok": 675,
+      "diverged": 355,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "StartTurnAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 15,
+      "ok": 15,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BuildAction": {
+      "diff_kinds": {
+        "untouched_unit": 140,
+        "untouched_water_route": 79,
+        "route": 1,
+        "sequence": 290,
+        "player_kills": 233,
+        "player_casualties": 233,
+        "untouched_passenger": 62
+      },
+      "examples": [
+        "untouched_unit: g0 s30173 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30183 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30219 tile (26,15) outside the engine's delta changed: unit"
+      ],
+      "total": 1113,
+      "ok": 738,
+      "diverged": 375,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DestroyResourceAction": {
+      "diff_kinds": {
+        "untouched_unit": 8,
+        "sequence": 20,
+        "player_kills": 20,
+        "player_casualties": 20,
+        "untouched_passenger": 6
+      },
+      "examples": [
+        "untouched_unit: g0 s34246 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34246 tile (27,13) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34251 tile (12,12) outside the engine's delta changed: unit"
+      ],
+      "total": 184,
+      "ok": 160,
+      "diverged": 24,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "IncreasePopulationAction": {
+      "diff_kinds": {
+        "untouched_unit": 145,
+        "untouched_water_route": 100,
+        "sequence": 446,
+        "player_kills": 395,
+        "player_casualties": 395,
+        "untouched_passenger": 99
+      },
+      "examples": [
+        "untouched_unit: g0 s30177 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30179 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30181 tile (26,15) outside the engine's delta changed: unit"
+      ],
+      "total": 1357,
+      "ok": 835,
+      "diverged": 522,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CityLevelUpAction": {
+      "diff_kinds": {
+        "untouched_unit": 17,
+        "untouched_water_route": 7,
+        "sequence": 56,
+        "player_kills": 48,
+        "player_casualties": 48,
+        "untouched_passenger": 11
+      },
+      "examples": [
+        "untouched_unit: g0 s30237 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34219 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34219 tile (27,13) outside the engine's delta changed: unit"
+      ],
+      "total": 251,
+      "ok": 186,
+      "diverged": 65,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CityRewardAction": {
+      "diff_kinds": {
+        "untouched_unit": 17,
+        "untouched_water_route": 7,
+        "sequence": 56,
+        "player_kills": 48,
+        "player_casualties": 48,
+        "untouched_passenger": 11
+      },
+      "examples": [
+        "untouched_unit: g0 s30238 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34220 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34220 tile (27,13) outside the engine's delta changed: unit"
+      ],
+      "total": 251,
+      "ok": 186,
+      "diverged": 65,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExploreAction": {
+      "diff_kinds": {
+        "untouched_unit": 483,
+        "untouched_water_route": 666,
+        "route": 2,
+        "unit_hp": 1,
+        "sequence": 843,
+        "player_kills": 714,
+        "player_casualties": 714,
+        "unit_xp": 1,
+        "untouched_passenger": 114
+      },
+      "examples": [
+        "untouched_unit: g0 s30149 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30151 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30153 tile (26,15) outside the engine's delta changed: unit"
+      ],
+      "total": 4912,
+      "ok": 3788,
+      "diverged": 1124,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "MeetAction": {
+      "diff_kinds": {
+        "untouched_unit": 10,
+        "sequence": 1
+      },
+      "examples": [
+        "untouched_unit: g0 s30190 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30194 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34281 tile (12,12) outside the engine's delta changed: unit"
+      ],
+      "total": 126,
+      "ok": 119,
+      "diverged": 7,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "IncreaseCurrencyAction": {
+      "diff_kinds": {
+        "untouched_unit": 675,
+        "untouched_water_route": 2066,
+        "sequence": 3545,
+        "player_kills": 3276,
+        "player_casualties": 3276,
+        "untouched_passenger": 490
+      },
+      "examples": [
+        "untouched_unit: g0 s30091 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30092 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30093 tile (26,15) outside the engine's delta changed: unit"
+      ],
+      "total": 6802,
+      "ok": 2948,
+      "diverged": 3854,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ResearchAction": {
+      "diff_kinds": {
+        "untouched_unit": 17,
+        "untouched_water_route": 20,
+        "sequence": 12,
+        "player_kills": 11,
+        "player_casualties": 11,
+        "untouched_passenger": 3
+      },
+      "examples": [
+        "untouched_unit: g0 s30171 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30248 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34306 tile (12,12) outside the engine's delta changed: unit"
+      ],
+      "total": 245,
+      "ok": 221,
+      "diverged": 24,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ModifyProductionAction": {
+      "diff_kinds": {
+        "sequence": 1
+      },
+      "examples": [
+        "sequence: g0 s53313 seq: mine=53306 truth=53313"
+      ],
+      "total": 25,
+      "ok": 24,
+      "diverged": 1,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "FreezeTileAction": {
+      "diff_kinds": {
+        "untouched_unit": 332,
+        "untouched_water_route": 966,
+        "sequence": 1577,
+        "player_kills": 1417,
+        "player_casualties": 1417,
+        "untouched_passenger": 240,
+        "route": 8
+      },
+      "examples": [
+        "untouched_unit: g0 s34730 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34730 tile (27,13) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34738 tile (12,12) outside the engine's delta changed: unit"
+      ],
+      "total": 2676,
+      "ok": 905,
+      "diverged": 1771,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(AttackCommand)": {
+      "diff_kinds": {
+        "untouched_unit": 551,
+        "untouched_water_route": 1430,
+        "unit_hp": 4,
+        "sequence": 2794,
+        "player_kills": 2539,
+        "player_casualties": 2539,
+        "untouched_passenger": 395,
+        "passenger_xp": 5,
+        "route": 3
+      },
+      "examples": [
+        "untouched_unit: g0 s30097 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30099 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30109 tile (26,15) outside the engine's delta changed: unit"
+      ],
+      "total": 4964,
+      "ok": 1941,
+      "diverged": 3023,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "AttackAction": {
+      "diff_kinds": {
+        "untouched_unit": 746,
+        "untouched_water_route": 1873,
+        "unit_hp": 4,
+        "sequence": 3542,
+        "unit_xp": 7,
+        "player_kills": 3194,
+        "player_casualties": 3194,
+        "untouched_passenger": 503,
+        "passenger_xp": 2,
+        "route": 6
+      },
+      "examples": [
+        "untouched_unit: g0 s30098 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30100 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30110 tile (26,15) outside the engine's delta changed: unit"
+      ],
+      "total": 6736,
+      "ok": 2857,
+      "diverged": 3879,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "HealAction": {
+      "diff_kinds": {
+        "untouched_unit": 49,
+        "untouched_water_route": 61,
+        "sequence": 140,
+        "player_kills": 124,
+        "player_casualties": 124,
+        "untouched_passenger": 32,
+        "route": 1
+      },
+      "examples": [
+        "untouched_unit: g0 s30106 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34507 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34507 tile (27,13) outside the engine's delta changed: unit"
+      ],
+      "total": 365,
+      "ok": 198,
+      "diverged": 167,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "RecoverAction": {
+      "diff_kinds": {
+        "untouched_unit": 48,
+        "untouched_water_route": 61,
+        "sequence": 130,
+        "player_kills": 114,
+        "player_casualties": 114,
+        "untouched_passenger": 28,
+        "route": 1
+      },
+      "examples": [
+        "untouched_unit: g0 s30107 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34508 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34508 tile (27,13) outside the engine's delta changed: unit"
+      ],
+      "total": 352,
+      "ok": 195,
+      "diverged": 157,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ImprovementLevelUpAction": {
+      "diff_kinds": {
+        "untouched_unit": 146,
+        "untouched_water_route": 224,
+        "sequence": 714,
+        "player_kills": 635,
+        "player_casualties": 635,
+        "untouched_passenger": 89
+      },
+      "examples": [
+        "untouched_unit: g0 s30174 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30175 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30176 tile (26,15) outside the engine's delta changed: unit"
+      ],
+      "total": 1033,
+      "ok": 266,
+      "diverged": 767,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "KillUnitAction": {
+      "diff_kinds": {
+        "untouched_unit": 265,
+        "untouched_water_route": 778,
+        "sequence": 1422,
+        "player_kills": 1313,
+        "player_casualties": 1313,
+        "untouched_passenger": 203,
+        "route": 4
+      },
+      "examples": [
+        "untouched_unit: g0 s30101 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30111 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30117 tile (26,15) outside the engine's delta changed: unit"
+      ],
+      "total": 2607,
+      "ok": 1071,
+      "diverged": 1536,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DecreaseScoreAction": {
+      "diff_kinds": {
+        "untouched_unit": 459,
+        "untouched_water_route": 1316,
+        "sequence": 2442,
+        "player_kills": 2268,
+        "player_casualties": 2268,
+        "untouched_passenger": 273
+      },
+      "examples": [
+        "untouched_unit: g0 s30102 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30112 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30118 tile (26,15) outside the engine's delta changed: unit"
+      ],
+      "total": 4875,
+      "ok": 2216,
+      "diverged": 2659,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(CaptureCommand)": {
+      "diff_kinds": {
+        "untouched_unit": 10,
+        "untouched_water_route": 26,
+        "sequence": 56,
+        "player_kills": 52,
+        "player_casualties": 52,
+        "untouched_passenger": 4
+      },
+      "examples": [
+        "untouched_unit: g0 s35174 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s35174 tile (28,14) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s35478 tile (12,12) outside the engine's delta changed: unit"
+      ],
+      "total": 162,
+      "ok": 101,
+      "diverged": 61,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CaptureCityAction": {
+      "diff_kinds": {
+        "untouched_unit": 10,
+        "untouched_water_route": 25,
+        "sequence": 56,
+        "player_kills": 52,
+        "player_casualties": 52,
+        "untouched_passenger": 4,
+        "route": 1
+      },
+      "examples": [
+        "untouched_unit: g0 s35175 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s35175 tile (28,14) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s35479 tile (12,12) outside the engine's delta changed: unit"
+      ],
+      "total": 162,
+      "ok": 101,
+      "diverged": 61,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExamineRuinsAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 23,
+      "ok": 23,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "UpdateRoutesAction": {
+      "diff_kinds": {
+        "untouched_unit": 61,
+        "route": 22,
+        "untouched_water_route": 109,
+        "sequence": 189,
+        "player_kills": 153,
+        "player_casualties": 153,
+        "untouched_passenger": 16
+      },
+      "examples": [
+        "untouched_unit: g0 s30144 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30337 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34183 tile (12,12) outside the engine's delta changed: unit"
+      ],
+      "total": 444,
+      "ok": 220,
+      "diverged": 224,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "EmbarkAction": {
+      "diff_kinds": {
+        "untouched_unit": 67,
+        "untouched_water_route": 82,
+        "sequence": 253,
+        "player_kills": 220,
+        "player_casualties": 220,
+        "passenger_xp": 1,
+        "untouched_passenger": 45
+      },
+      "examples": [
+        "untouched_unit: g0 s30258 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34378 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34378 tile (27,13) outside the engine's delta changed: unit"
+      ],
+      "total": 570,
+      "ok": 290,
+      "diverged": 280,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "UpgradeAction": {
+      "diff_kinds": {
+        "unit_hp": 7,
+        "untouched_unit": 71,
+        "untouched_water_route": 91,
+        "sequence": 240,
+        "player_kills": 214,
+        "player_casualties": 214,
+        "untouched_passenger": 48,
+        "passenger_xp": 1
+      },
+      "examples": [
+        "unit_hp: g0 s30087 unit_details.hp @(26,15): mine=100 truth=20",
+        "untouched_unit: g0 s30265 tile (26,15) outside the engine's delta changed: unit",
+        "unit_hp: g0 s34031 unit_details.hp @(27,13): mine=100 truth=90"
+      ],
+      "total": 544,
+      "ok": 260,
+      "diverged": 284,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(StayCommand)": {
+      "diff_kinds": {
+        "untouched_unit": 115,
+        "unit_hp": 1,
+        "untouched_water_route": 111,
+        "sequence": 167,
+        "player_kills": 137,
+        "player_casualties": 137,
+        "untouched_passenger": 20
+      },
+      "examples": [
+        "untouched_unit: g0 s30103 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30108 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30119 tile (26,15) outside the engine's delta changed: unit"
+      ],
+      "total": 623,
+      "ok": 391,
+      "diverged": 232,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ConnectCityAction": {
+      "diff_kinds": {
+        "untouched_unit": 15,
+        "sequence": 39,
+        "player_kills": 37,
+        "player_casualties": 37,
+        "untouched_passenger": 10,
+        "untouched_water_route": 10
+      },
+      "examples": [
+        "untouched_unit: g0 s34184 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34184 tile (27,13) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34189 tile (12,12) outside the engine's delta changed: unit"
+      ],
+      "total": 86,
+      "ok": 40,
+      "diverged": 46,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DisembarkAction": {
+      "diff_kinds": {
+        "untouched_unit": 15,
+        "untouched_water_route": 49,
+        "sequence": 35,
+        "player_kills": 33,
+        "player_casualties": 33,
+        "untouched_passenger": 2
+      },
+      "examples": [
+        "untouched_unit: g0 s34394 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34394 tile (27,13) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34467 tile (12,12) outside the engine's delta changed: unit"
+      ],
+      "total": 121,
+      "ok": 74,
+      "diverged": 47,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExpandCityAction": {
+      "diff_kinds": {
+        "untouched_unit": 5,
+        "sequence": 6,
+        "player_kills": 6,
+        "player_casualties": 6,
+        "untouched_passenger": 2
+      },
+      "examples": [
+        "untouched_unit: g0 s34627 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34627 tile (27,13) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s35239 tile (12,12) outside the engine's delta changed: unit"
+      ],
+      "total": 43,
+      "ok": 34,
+      "diverged": 9,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "FreezeUnitAction": {
+      "diff_kinds": {
+        "untouched_unit": 50,
+        "untouched_water_route": 148,
+        "sequence": 314,
+        "player_kills": 271,
+        "player_casualties": 271,
+        "untouched_passenger": 35,
+        "route": 3
+      },
+      "examples": [
+        "untouched_unit: g0 s34729 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34729 tile (27,13) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34731 tile (12,12) outside the engine's delta changed: unit"
+      ],
+      "total": 438,
+      "ok": 108,
+      "diverged": 330,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(SwarmCommand)": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 1,
+      "ok": 1,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BoostAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 1,
+      "ok": 1,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "HideAction": {
+      "diff_kinds": {
+        "untouched_water_route": 1,
+        "sequence": 4,
+        "player_kills": 3,
+        "player_casualties": 3
+      },
+      "examples": [
+        "untouched_water_route: g0 s40839 tile (8,0) outside the engine's delta changed: water_route",
+        "sequence: g0 s52996 seq: mine=52989 truth=52996",
+        "sequence: g0 s57842 seq: mine=57834 truth=57842"
+      ],
+      "total": 31,
+      "ok": 26,
+      "diverged": 5,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(BreakIceCommand)": {
+      "diff_kinds": {
+        "untouched_unit": 22,
+        "route": 3,
+        "untouched_water_route": 90,
+        "sequence": 126,
+        "player_kills": 102,
+        "player_casualties": 102,
+        "untouched_passenger": 4
+      },
+      "examples": [
+        "untouched_unit: g0 s30334 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34124 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34124 tile (27,13) outside the engine's delta changed: unit"
+      ],
+      "total": 194,
+      "ok": 56,
+      "diverged": 138,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BreakIceAction": {
+      "diff_kinds": {
+        "untouched_unit": 34,
+        "untouched_water_route": 166,
+        "sequence": 247,
+        "player_kills": 202,
+        "player_casualties": 202,
+        "untouched_passenger": 6,
+        "route": 3
+      },
+      "examples": [
+        "untouched_unit: g0 s30335 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34125 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34125 tile (27,13) outside the engine's delta changed: unit"
+      ],
+      "total": 374,
+      "ok": 110,
+      "diverged": 264,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ClimateChangeAction": {
+      "diff_kinds": {
+        "untouched_unit": 286,
+        "untouched_water_route": 531,
+        "route": 5,
+        "sequence": 803,
+        "player_kills": 674,
+        "player_casualties": 674,
+        "untouched_passenger": 176
+      },
+      "examples": [
+        "untouched_unit: g0 s30198 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30199 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30200 tile (26,15) outside the engine's delta changed: unit"
+      ],
+      "total": 1648,
+      "ok": 654,
+      "diverged": 994,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "PromoteAction": {
+      "diff_kinds": {
+        "untouched_unit": 10,
+        "untouched_water_route": 17,
+        "sequence": 46,
+        "player_kills": 45,
+        "player_casualties": 45,
+        "untouched_passenger": 11
+      },
+      "examples": [
+        "untouched_unit: g0 s34105 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34105 tile (27,13) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34374 tile (12,12) outside the engine's delta changed: unit"
+      ],
+      "total": 103,
+      "ok": 51,
+      "diverged": 52,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ConvertAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 3,
+      "ok": 3,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "InfiltrateAction": {
+      "diff_kinds": {
+        "untouched_unit": 14,
+        "untouched_water_route": 20,
+        "sequence": 11,
+        "player_kills": 6,
+        "player_casualties": 6,
+        "untouched_passenger": 1
+      },
+      "examples": [
+        "untouched_unit: g0 s34524 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34524 tile (27,13) outside the engine's delta changed: unit",
+        "untouched_water_route: g0 s34882 tile (8,7) outside the engine's delta changed: water_route"
+      ],
+      "total": 59,
+      "ok": 39,
+      "diverged": 20,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "InfiltrationRewardAction": {
+      "diff_kinds": {
+        "untouched_unit": 14,
+        "untouched_water_route": 20,
+        "sequence": 11,
+        "player_kills": 6,
+        "player_casualties": 6,
+        "untouched_passenger": 1
+      },
+      "examples": [
+        "untouched_unit: g0 s34525 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34525 tile (27,13) outside the engine's delta changed: unit",
+        "untouched_water_route: g0 s34883 tile (8,7) outside the engine's delta changed: water_route"
+      ],
+      "total": 59,
+      "ok": 39,
+      "diverged": 20,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(HealOthersCommand)": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 2,
+      "ok": 2,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "PeaceRequestResponseAction": {
+      "diff_kinds": {
+        "untouched_unit": 6,
+        "untouched_water_route": 6,
+        "sequence": 4,
+        "player_kills": 3,
+        "player_casualties": 3,
+        "untouched_passenger": 1
+      },
+      "examples": [
+        "untouched_unit: g0 s30189 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_water_route: g0 s34807 tile (8,7) outside the engine's delta changed: water_route",
+        "untouched_water_route: g0 s34807 tile (9,7) outside the engine's delta changed: water_route"
+      ],
+      "total": 18,
+      "ok": 11,
+      "diverged": 7,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "WipePlayerAction": {
+      "diff_kinds": {
+        "untouched_unit": 1,
+        "sequence": 3,
+        "player_kills": 3,
+        "player_casualties": 3,
+        "untouched_passenger": 1
+      },
+      "examples": [
+        "untouched_unit: g0 s36482 tile (12,13) outside the engine's delta changed: unit",
+        "sequence: g0 s63817 seq: mine=63808 truth=63817",
+        "player_kills: g0 s63817 players[13].kills: mine=207 truth=209"
+      ],
+      "total": 13,
+      "ok": 9,
+      "diverged": 4,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DisbandUnitAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 14,
+      "ok": 14,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "PoisonUnitAction": {
+      "diff_kinds": {
+        "untouched_unit": 76,
+        "untouched_water_route": 124,
+        "sequence": 101,
+        "player_kills": 86,
+        "player_casualties": 86,
+        "unit_xp": 2,
+        "untouched_passenger": 21
+      },
+      "examples": [
+        "untouched_unit: g0 s34149 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34149 tile (27,13) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34411 tile (12,12) outside the engine's delta changed: unit"
+      ],
+      "total": 347,
+      "ok": 192,
+      "diverged": 155,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CreateResourceAction": {
+      "diff_kinds": {
+        "untouched_unit": 100,
+        "untouched_water_route": 156,
+        "sequence": 107,
+        "player_kills": 75,
+        "player_casualties": 75,
+        "untouched_passenger": 17
+      },
+      "examples": [
+        "untouched_unit: g0 s30354 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30355 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34154 tile (12,12) outside the engine's delta changed: unit"
+      ],
+      "total": 472,
+      "ok": 289,
+      "diverged": 183,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExplodeUnitAction": {
+      "diff_kinds": {
+        "untouched_water_route": 36,
+        "untouched_unit": 34,
+        "sequence": 60,
+        "player_kills": 52,
+        "player_casualties": 52,
+        "untouched_passenger": 12
+      },
+      "examples": [
+        "untouched_water_route: g0 s34915 tile (8,7) outside the engine's delta changed: water_route",
+        "untouched_water_route: g0 s34915 tile (9,7) outside the engine's delta changed: water_route",
+        "untouched_unit: g0 s34915 tile (12,12) outside the engine's delta changed: unit"
+      ],
+      "total": 189,
+      "ok": 111,
+      "diverged": 78,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DisconnectCityAction": {
+      "diff_kinds": {
+        "untouched_unit": 2,
+        "sequence": 18,
+        "player_kills": 18,
+        "player_casualties": 18,
+        "untouched_passenger": 9,
+        "untouched_water_route": 8
+      },
+      "examples": [
+        "untouched_unit: g0 s35496 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s35496 tile (28,14) outside the engine's delta changed: unit",
+        "sequence: g0 s57218 seq: mine=57210 truth=57218"
+      ],
+      "total": 39,
+      "ok": 20,
+      "diverged": 19,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DecreasePopulationAction": {
+      "diff_kinds": {
+        "untouched_unit": 6,
+        "sequence": 83,
+        "player_kills": 80,
+        "player_casualties": 80,
+        "untouched_passenger": 22,
+        "untouched_water_route": 55
+      },
+      "examples": [
+        "untouched_unit: g0 s35197 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s35197 tile (28,14) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s35497 tile (12,12) outside the engine's delta changed: unit"
+      ],
+      "total": 156,
+      "ok": 70,
+      "diverged": 86,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ImprovementLevelDownAction": {
+      "diff_kinds": {
+        "untouched_unit": 13,
+        "untouched_water_route": 66,
+        "sequence": 86,
+        "player_kills": 75,
+        "player_casualties": 75,
+        "untouched_passenger": 10
+      },
+      "examples": [
+        "untouched_unit: g0 s30336 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34661 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34661 tile (27,13) outside the engine's delta changed: unit"
+      ],
+      "total": 157,
+      "ok": 62,
+      "diverged": 95,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ChangeCityConnectionAction": {
+      "diff_kinds": {
+        "untouched_unit": 2,
+        "sequence": 19,
+        "player_kills": 18,
+        "player_casualties": 18,
+        "untouched_passenger": 3,
+        "untouched_water_route": 13
+      },
+      "examples": [
+        "untouched_unit: g0 s35196 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s35196 tile (28,14) outside the engine's delta changed: unit",
+        "sequence: g0 s53570 seq: mine=53563 truth=53570"
+      ],
+      "total": 27,
+      "ok": 7,
+      "diverged": 20,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BreakPeaceAction": {
+      "diff_kinds": {
+        "untouched_unit": 2,
+        "sequence": 4,
+        "player_kills": 3,
+        "player_casualties": 3,
+        "untouched_passenger": 1
+      },
+      "examples": [
+        "untouched_unit: g0 s34634 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34634 tile (27,13) outside the engine's delta changed: unit",
+        "sequence: g0 s51178 seq: mine=51172 truth=51178"
+      ],
+      "total": 10,
+      "ok": 5,
+      "diverged": 5,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "FloodTileAction": {
+      "diff_kinds": {
+        "untouched_unit": 19,
+        "untouched_water_route": 14,
+        "sequence": 67,
+        "player_kills": 57,
+        "player_casualties": 57,
+        "untouched_passenger": 7
+      },
+      "examples": [
+        "untouched_unit: g0 s30143 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34094 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34094 tile (27,13) outside the engine's delta changed: unit"
+      ],
+      "total": 125,
+      "ok": 50,
+      "diverged": 75,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "EstablishEmbassyAction": {
+      "diff_kinds": {
+        "untouched_unit": 6,
+        "sequence": 10,
+        "player_kills": 7,
+        "player_casualties": 7,
+        "untouched_passenger": 2,
+        "untouched_water_route": 4
+      },
+      "examples": [
+        "untouched_unit: g0 s34289 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34289 tile (27,13) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s35302 tile (12,12) outside the engine's delta changed: unit"
+      ],
+      "total": 21,
+      "ok": 9,
+      "diverged": 12,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BuildRoadAction": {
+      "diff_kinds": {
+        "untouched_unit": 5,
+        "sequence": 12,
+        "player_kills": 9,
+        "player_casualties": 9,
+        "untouched_passenger": 2
+      },
+      "examples": [
+        "untouched_unit: g0 s30251 tile (26,15) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s36779 tile (12,13) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s36781 tile (12,13) outside the engine's delta changed: unit"
+      ],
+      "total": 31,
+      "ok": 15,
+      "diverged": 16,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(FreezeAreaCommand)": {
+      "diff_kinds": {
+        "untouched_unit": 33,
+        "untouched_water_route": 29,
+        "sequence": 26,
+        "player_kills": 25,
+        "player_casualties": 25,
+        "untouched_passenger": 4
+      },
+      "examples": [
+        "untouched_unit: g0 s34728 tile (12,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34728 tile (27,13) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s34751 tile (12,12) outside the engine's delta changed: unit"
+      ],
+      "total": 125,
+      "ok": 72,
+      "diverged": 53,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "EatAction": {
+      "diff_kinds": {
+        "untouched_water_route": 9,
+        "untouched_unit": 4
+      },
+      "examples": [
+        "untouched_water_route: g0 s34951 tile (8,7) outside the engine's delta changed: water_route",
+        "untouched_water_route: g0 s34951 tile (9,7) outside the engine's delta changed: water_route",
+        "untouched_unit: g0 s34951 tile (12,12) outside the engine's delta changed: unit"
+      ],
+      "total": 10,
+      "ok": 7,
+      "diverged": 3,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DestroyEmbassyAction": {
+      "diff_kinds": {
+        "untouched_unit": 1,
+        "sequence": 12,
+        "player_kills": 11,
+        "player_casualties": 11,
+        "untouched_passenger": 4
+      },
+      "examples": [
+        "untouched_unit: g0 s36480 tile (12,13) outside the engine's delta changed: unit",
+        "sequence: g0 s50502 seq: mine=50501 truth=50502",
+        "sequence: g0 s59210 seq: mine=59202 truth=59210"
+      ],
+      "total": 19,
+      "ok": 6,
+      "diverged": 13,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "RevealAction": {
+      "diff_kinds": {
+        "exec_error": 9,
+        "sequence": 4,
+        "player_kills": 3,
+        "player_casualties": 3,
+        "untouched_unit": 1,
+        "untouched_passenger": 2
+      },
+      "examples": [
+        "exec_error: g0 s50029 Index was outside the bounds of the array.",
+        "exec_error: g0 s50991 Index was outside the bounds of the array.",
+        "exec_error: g0 s51022 Index was outside the bounds of the array."
+      ],
+      "total": 16,
+      "ok": 3,
+      "diverged": 4,
+      "unchecked_only": 0,
+      "exec_errors": 9
+    },
+    "BubbleAction": {
+      "diff_kinds": {
+        "sequence": 605,
+        "player_kills": 605,
+        "player_casualties": 605,
+        "untouched_unit": 48,
+        "untouched_passenger": 109,
+        "untouched_water_route": 120
+      },
+      "examples": [
+        "sequence: g0 s55713 seq: mine=55705 truth=55713",
+        "player_kills: g0 s55713 players[13].kills: mine=165 truth=166",
+        "player_casualties: g0 s55713 players[16].casualties: mine=206 truth=207"
+      ],
+      "total": 605,
+      "ok": 0,
+      "diverged": 605,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    }
+  },
+  "trace": "traces/stress/long_perfection_continents.jsonl",
+  "games": 1,
+  "actions": 98138,
+  "ok": 44975,
+  "diverged": 53154,
+  "unchecked_only": 0,
+  "exec_errors": 9
+}

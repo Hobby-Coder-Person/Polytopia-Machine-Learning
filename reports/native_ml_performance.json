@@ -1,0 +1,48 @@
+{
+  "date": "2026-10-02",
+  "machine": "Intel i9-13900HK laptop (6 P-cores + 8 E-cores, 20 threads), Windows 11, .NET 9, Python 3.12",
+  "target": {"client": "2.17.3.16375", "game_version": 123, "data_version": 28},
+  "before": "Binding as of 2026-10-01 (source archived before the rewrite), built and run on the same machine on the same day.",
+  "equivalence": "native-golden over 872 states (573 + 51 fixtures and 248 sampled 16x16-30x30 states): ordered legal lists (112,507 commands), action names, fog and omniscient observations, scalars, scores, turn, phase and winner hash-identical before and after. Same-seed Python episodes replay identical trajectories on both versions.",
+  "interface_costs": {
+    "workload": "native-golden: LegalActions + two Observe calls per state, 872 states",
+    "legal_seconds": {"before": 2.30, "after": 1.48, "speedup": 1.55},
+    "observe_seconds": {"before": 0.90, "after": 0.094, "speedup": 9.6}
+  },
+  "native_benchmark_20_games": {
+    "workload": "native-benchmark 20 [ml]: 11x11, Bardur/Oumaji, original AI for every command; ml adds raw legal list + observation before each non-nature command",
+    "ai_only_commands_per_second": {"before": 1298, "after": 1251, "note": "unchanged; original AI cost"},
+    "ml_commands_per_second": {"before": 558, "after": 751},
+    "ml_overhead_ms_per_command": {"before": 1.03, "after": 0.54}
+  },
+  "single_environment_agent_steps_per_second": {
+    "workload": "uniform-random legal policy, 11x11, two tribes, 30 turns, original AI opponent",
+    "csharp_in_process": {"before": 440, "after_raw_list": 490, "after_explored_only": 467,
+      "stage_share_after": "opponent AI ~79%, legal ~11-16%, observation ~1%"},
+    "python_single_env": {"before_json_protocol_1": 408, "after_binary_protocol_2": 470,
+      "30x30_two_tribes": {"before": 66.7, "after": 72.7}},
+    "note": "With AI opponents the original AI dominates each step, so per-process gains are modest; explored-only runs fewer agent steps per AI turn, so its steps/s is not directly comparable."
+  },
+  "self_play_agent_steps_per_second": {
+    "workload": "native-benchmark env --selfplay: both/all players controlled, random policy, explored-only list (not available before)",
+    "csharp_11x11_2p": 2290,
+    "csharp_30x30_8p": 1157,
+    "stage_share": "legal enumeration ~75%, observation ~7%, execute ~5%"
+  },
+  "parallel_python_agent_steps_per_second": {
+    "workload": "tools/benchmark_vec_env.py, random policy, binary IPC and NumPy batching, no inference",
+    "reports": "reports/vec_env/*.json",
+    "ai_opponent_11x11_sync_64_envs_19_workers": 1571,
+    "ai_opponent_11x11_async_64_envs_19_workers": 2977,
+    "selfplay_11x11_async_64_envs_16_workers": 9454,
+    "selfplay_30x30_8p_async_32_envs_16_workers": 4913,
+    "hardware_ceiling_note": "16 concurrent pure-C# AI-opponent processes total ~3,450 steps/s on this laptop (per-process speed falls from ~460 to ~215 under full load), so async collection reaches ~86% of the C# ceiling."
+  },
+  "explored_actions_only": {
+    "workload": "native-profile over the 248 larger-map states",
+    "raw_actions": 54022, "explored_only_actions": 38176,
+    "removed": {"BuildCommand on never-explored tiles": 15846},
+    "legal_ms": {"raw": 614, "explored_only": 411}
+  },
+  "memory": "Working set 100 MB after 9,944 self-play steps and 103 MB after 199,297 steps in one process."
+}

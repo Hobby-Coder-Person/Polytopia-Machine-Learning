@@ -1,0 +1,744 @@
+{
+  "parity_rate": 0.9931039218379079,
+  "first_divergence": {
+    "0": "action 5795 (seq 5795, CommandExecute(AttackCommand)): player_relations: players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+  },
+  "actions_per_game": {
+    "0": 101942
+  },
+  "by_type": {
+    "CommandExecute(MoveCommand)": {
+      "diff_kinds": {
+        "player_relations": 66
+      },
+      "examples": [
+        "player_relations: g0 s5816 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5840 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5844 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 15287,
+      "ok": 15221,
+      "diverged": 66,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "MoveAction": {
+      "diff_kinds": {
+        "player_relations": 78
+      },
+      "examples": [
+        "player_relations: g0 s5817 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5841 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5845 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 17456,
+      "ok": 17378,
+      "diverged": 78,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "TrainAction": {
+      "diff_kinds": {
+        "player_relations": 27
+      },
+      "examples": [
+        "player_relations: g0 s5798 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5800 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5822 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 3689,
+      "ok": 3662,
+      "diverged": 27,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "IncreaseScoreAction": {
+      "diff_kinds": {
+        "player_relations": 157
+      },
+      "examples": [
+        "player_relations: g0 s5799 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5801 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5803 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 15279,
+      "ok": 15122,
+      "diverged": 157,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(EndTurnCommand)": {
+      "diff_kinds": {
+        "player_relations": 16
+      },
+      "examples": [
+        "player_relations: g0 s5834 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5898 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5949 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 924,
+      "ok": 908,
+      "diverged": 16,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "EndTurnAction": {
+      "diff_kinds": {
+        "player_relations": 17
+      },
+      "examples": [
+        "player_relations: g0 s5835 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5899 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5950 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 1051,
+      "ok": 1034,
+      "diverged": 17,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "StartTurnAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 15,
+      "ok": 15,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BuildAction": {
+      "diff_kinds": {
+        "player_relations": 19
+      },
+      "examples": [
+        "player_relations: g0 s5824 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5828 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5859 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 1020,
+      "ok": 1001,
+      "diverged": 19,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DestroyResourceAction": {
+      "diff_kinds": {
+        "player_relations": 8
+      },
+      "examples": [
+        "player_relations: g0 s5865 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5869 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5891 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 192,
+      "ok": 184,
+      "diverged": 8,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "IncreasePopulationAction": {
+      "diff_kinds": {
+        "player_relations": 27
+      },
+      "examples": [
+        "player_relations: g0 s5826 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5830 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5860 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 1793,
+      "ok": 1766,
+      "diverged": 27,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CityLevelUpAction": {
+      "diff_kinds": {
+        "player_relations": 3
+      },
+      "examples": [
+        "player_relations: g0 s5871 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s6323 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s6337 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 273,
+      "ok": 270,
+      "diverged": 3,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CityRewardAction": {
+      "diff_kinds": {
+        "player_relations": 3
+      },
+      "examples": [
+        "player_relations: g0 s5872 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s6324 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s6338 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 273,
+      "ok": 270,
+      "diverged": 3,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExploreAction": {
+      "diff_kinds": {
+        "player_relations": 81
+      },
+      "examples": [
+        "player_relations: g0 s5802 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5804 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5806 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 4840,
+      "ok": 4759,
+      "diverged": 81,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "MeetAction": {
+      "diff_kinds": {
+        "player_relations": 6
+      },
+      "examples": [
+        "player_relations: g0 s5836 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5928 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s6142 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 172,
+      "ok": 166,
+      "diverged": 6,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "IncreaseCurrencyAction": {
+      "diff_kinds": {
+        "player_relations": 41
+      },
+      "examples": [
+        "player_relations: g0 s5814 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5837 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5838 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 8665,
+      "ok": 8624,
+      "diverged": 41,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ResearchAction": {
+      "diff_kinds": {
+        "player_relations": 6
+      },
+      "examples": [
+        "player_relations: g0 s5832 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5947 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s6156 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 286,
+      "ok": 280,
+      "diverged": 6,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ModifyProductionAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 20,
+      "ok": 20,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "FreezeTileAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 24,
+      "ok": 24,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(StayCommand)": {
+      "diff_kinds": {
+        "player_relations": 1
+      },
+      "examples": [
+        "player_relations: g0 s6380 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 437,
+      "ok": 436,
+      "diverged": 1,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(AttackCommand)": {
+      "diff_kinds": {
+        "player_relations": 36
+      },
+      "examples": [
+        "player_relations: g0 s5795 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5902 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5937 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 5767,
+      "ok": 5731,
+      "diverged": 36,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "AttackAction": {
+      "diff_kinds": {
+        "player_relations": 50
+      },
+      "examples": [
+        "player_relations: g0 s5903 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5938 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5955 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 7995,
+      "ok": 7945,
+      "diverged": 50,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ImprovementLevelUpAction": {
+      "diff_kinds": {
+        "player_relations": 2
+      },
+      "examples": [
+        "player_relations: g0 s6328 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s6329 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 1566,
+      "ok": 1564,
+      "diverged": 2,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(CaptureCommand)": {
+      "diff_kinds": {
+        "player_relations": 2
+      },
+      "examples": [
+        "player_relations: g0 s6226 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s6497 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 198,
+      "ok": 196,
+      "diverged": 2,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CaptureCityAction": {
+      "diff_kinds": {
+        "player_relations": 1
+      },
+      "examples": [
+        "player_relations: g0 s6227 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 200,
+      "ok": 199,
+      "diverged": 1,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "KillUnitAction": {
+      "diff_kinds": {
+        "player_relations": 18
+      },
+      "examples": [
+        "player_relations: g0 s5904 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5939 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5956 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 3439,
+      "ok": 3421,
+      "diverged": 18,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DecreaseScoreAction": {
+      "diff_kinds": {
+        "player_relations": 19
+      },
+      "examples": [
+        "player_relations: g0 s5815 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5905 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5940 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 6184,
+      "ok": 6165,
+      "diverged": 19,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ConvertAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 2,
+      "ok": 2,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ClimateChangeAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 31,
+      "ok": 31,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "EmbarkAction": {
+      "diff_kinds": {
+        "player_relations": 1
+      },
+      "examples": [
+        "player_relations: g0 s5852 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 676,
+      "ok": 675,
+      "diverged": 1,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "UpgradeAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 480,
+      "ok": 480,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExamineRuinsAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 23,
+      "ok": 23,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "UpdateRoutesAction": {
+      "diff_kinds": {
+        "player_relations": 4
+      },
+      "examples": [
+        "player_relations: g0 s5825 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s5829 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s6404 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 162,
+      "ok": 158,
+      "diverged": 4,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DisembarkAction": {
+      "diff_kinds": {
+        "player_relations": 1
+      },
+      "examples": [
+        "player_relations: g0 s6085 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 493,
+      "ok": 492,
+      "diverged": 1,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "FreezeUnitAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 3,
+      "ok": 3,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "PromoteAction": {
+      "diff_kinds": {
+        "player_relations": 1
+      },
+      "examples": [
+        "player_relations: g0 s5942 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 242,
+      "ok": 241,
+      "diverged": 1,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ConnectCityAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 178,
+      "ok": 178,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExpandCityAction": {
+      "diff_kinds": {
+        "player_relations": 1
+      },
+      "examples": [
+        "player_relations: g0 s6339 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 44,
+      "ok": 43,
+      "diverged": 1,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "HideAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 158,
+      "ok": 158,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "HealAction": {
+      "diff_kinds": {
+        "player_relations": 3
+      },
+      "examples": [
+        "player_relations: g0 s6051 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s6167 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s6297 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 407,
+      "ok": 404,
+      "diverged": 3,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "RecoverAction": {
+      "diff_kinds": {
+        "player_relations": 3
+      },
+      "examples": [
+        "player_relations: g0 s6052 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s6168 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }",
+        "player_relations: g0 s6298 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 380,
+      "ok": 377,
+      "diverged": 3,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(BreakIceCommand)": {
+      "diff_kinds": {
+        "player_relations": 1
+      },
+      "examples": [
+        "player_relations: g0 s5848 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 2,
+      "ok": 1,
+      "diverged": 1,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BreakIceAction": {
+      "diff_kinds": {
+        "player_relations": 1
+      },
+      "examples": [
+        "player_relations: g0 s5849 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 2,
+      "ok": 1,
+      "diverged": 1,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DisconnectCityAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 130,
+      "ok": 130,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DecreasePopulationAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 523,
+      "ok": 523,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "InfiltrateAction": {
+      "diff_kinds": {
+        "player_relations": 1
+      },
+      "examples": [
+        "player_relations: g0 s5796 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 99,
+      "ok": 98,
+      "diverged": 1,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "InfiltrationRewardAction": {
+      "diff_kinds": {
+        "player_relations": 1
+      },
+      "examples": [
+        "player_relations: g0 s5797 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 99,
+      "ok": 98,
+      "diverged": 1,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "PeaceRequestResponseAction": {
+      "diff_kinds": {
+        "player_relations": 1
+      },
+      "examples": [
+        "player_relations: g0 s5951 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ],
+      "total": 31,
+      "ok": 30,
+      "diverged": 1,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BuildRoadAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 87,
+      "ok": 87,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CreateResourceAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 56,
+      "ok": 56,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "WipePlayerAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 13,
+      "ok": 13,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DisbandUnitAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 15,
+      "ok": 15,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BreakPeaceAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 12,
+      "ok": 12,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExplodeUnitAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 8,
+      "ok": 8,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "PoisonUnitAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 46,
+      "ok": 46,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ChangeCityConnectionAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 38,
+      "ok": 38,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ImprovementLevelDownAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 339,
+      "ok": 339,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "RevealAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 50,
+      "ok": 50,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "EstablishEmbassyAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 28,
+      "ok": 28,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DestroyEmbassyAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 28,
+      "ok": 28,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "FloodTileAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 12,
+      "ok": 12,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    }
+  },
+  "trace": "traces/stress/long_domination_pangea.jsonl",
+  "games": 1,
+  "actions": 101942,
+  "ok": 101239,
+  "diverged": 703,
+  "unchecked_only": 0,
+  "exec_errors": 0
+}

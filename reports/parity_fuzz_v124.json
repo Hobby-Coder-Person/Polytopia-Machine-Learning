@@ -1,0 +1,74 @@
+{
+  "run": "v124_r1",
+  "created": 1793701495.50602,
+  "seed": 2418,
+  "workers": 12,
+  "target_actions": 400000,
+  "keep_gb": 30.0,
+  "state": "stopped",
+  "next_index": 61,
+  "games": 60,
+  "failed_games": 0,
+  "commands": 247032,
+  "engine_actions": 1289182,
+  "compared_actions": 701758,
+  "resync_diverged": 0,
+  "resync_exec_errors": 0,
+  "closed_diverged": 0,
+  "closed_exec_errors": 0,
+  "record_errors": 0,
+  "replay_errors": 0,
+  "engine_exceptions": 0,
+  "kept_bytes": 0,
+  "seconds": 1460.9070913791656,
+  "signatures": {},
+  "by_policy": {
+    "mixed": {
+      "games": 20,
+      "compared_actions": 247577,
+      "resync_diverged": 0
+    },
+    "random": {
+      "games": 38,
+      "compared_actions": 430423,
+      "resync_diverged": 0
+    },
+    "ai": {
+      "games": 2,
+      "compared_actions": 23758,
+      "resync_diverged": 0
+    }
+  },
+  "by_size": {
+    "20": {
+      "games": 22,
+      "compared_actions": 242423,
+      "resync_diverged": 0
+    },
+    "30": {
+      "games": 7,
+      "compared_actions": 193009,
+      "resync_diverged": 0
+    },
+    "16": {
+      "games": 22,
+      "compared_actions": 166122,
+      "resync_diverged": 0
+    },
+    "24": {
+      "games": 9,
+      "compared_actions": 100204,
+      "resync_diverged": 0
+    }
+  },
+  "actions_per_second": 480.3577203102677,
+  "resync_parity": 1.0,
+  "forward_parity": 1.0,
+  "updated": 1793702956.4131114,
+  "forward_commands": 247032,
+  "forward_diverged": 0,
+  "forward_errors": 0,
+  "status": "stopped after the action target (process ended by its wrapper timeout; no game left unfinished is counted)",
+  "build": "2.18.0.16751",
+  "game_version": 124
+}

@@ -1,0 +1,1097 @@
+{
+  "parity_rate": 0.46807226838602906,
+  "first_divergence": {
+    "0": "action 27152 (seq 27152, RevealAction): execution error: Index was outside the bounds of the array."
+  },
+  "actions_per_game": {
+    "0": 58006
+  },
+  "by_type": {
+    "CommandExecute(MoveCommand)": {
+      "diff_kinds": {
+        "sequence": 5043,
+        "untouched_unit": 1063,
+        "unit_hp": 4,
+        "player_kills": 3397,
+        "player_casualties": 3397
+      },
+      "examples": [
+        "sequence: g0 s27153 seq: mine=27152 truth=27153",
+        "sequence: g0 s27183 seq: mine=27182 truth=27183",
+        "sequence: g0 s27187 seq: mine=27186 truth=27187"
+      ],
+      "total": 7877,
+      "ok": 2834,
+      "diverged": 5043,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "MoveAction": {
+      "diff_kinds": {
+        "sequence": 5470,
+        "untouched_unit": 1160,
+        "unit_hp": 4,
+        "player_kills": 3674,
+        "player_casualties": 3674
+      },
+      "examples": [
+        "sequence: g0 s27154 seq: mine=27153 truth=27154",
+        "sequence: g0 s27184 seq: mine=27183 truth=27184",
+        "sequence: g0 s27188 seq: mine=27187 truth=27188"
+      ],
+      "total": 8603,
+      "ok": 3133,
+      "diverged": 5470,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ResearchAction": {
+      "diff_kinds": {
+        "sequence": 27,
+        "untouched_unit": 6,
+        "player_kills": 19,
+        "player_casualties": 19
+      },
+      "examples": [
+        "sequence: g0 s27193 seq: mine=27192 truth=27193",
+        "sequence: g0 s31531 seq: mine=31530 truth=31531",
+        "sequence: g0 s32493 seq: mine=32492 truth=32493"
+      ],
+      "total": 161,
+      "ok": 134,
+      "diverged": 27,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "IncreaseScoreAction": {
+      "diff_kinds": {
+        "sequence": 4192,
+        "untouched_unit": 752,
+        "player_kills": 2880,
+        "player_casualties": 2880
+      },
+      "examples": [
+        "sequence: g0 s27159 seq: mine=27158 truth=27159",
+        "sequence: g0 s27161 seq: mine=27160 truth=27161",
+        "sequence: g0 s27163 seq: mine=27162 truth=27163"
+      ],
+      "total": 10464,
+      "ok": 6272,
+      "diverged": 4192,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(EndTurnCommand)": {
+      "diff_kinds": {
+        "sequence": 261,
+        "unit_hp": 7,
+        "untouched_unit": 51,
+        "player_kills": 165,
+        "player_casualties": 165
+      },
+      "examples": [
+        "sequence: g0 s27210 seq: mine=27209 truth=27210",
+        "sequence: g0 s27266 seq: mine=27265 truth=27266",
+        "sequence: g0 s27403 seq: mine=27402 truth=27403"
+      ],
+      "total": 681,
+      "ok": 420,
+      "diverged": 261,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "EndTurnAction": {
+      "diff_kinds": {
+        "sequence": 297,
+        "untouched_unit": 65,
+        "player_kills": 191,
+        "player_casualties": 191
+      },
+      "examples": [
+        "sequence: g0 s27211 seq: mine=27210 truth=27211",
+        "sequence: g0 s27267 seq: mine=27266 truth=27267",
+        "sequence: g0 s27404 seq: mine=27403 truth=27404"
+      ],
+      "total": 753,
+      "ok": 456,
+      "diverged": 297,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "StartTurnAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 15,
+      "ok": 15,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "TrainAction": {
+      "diff_kinds": {
+        "sequence": 699,
+        "untouched_unit": 178,
+        "player_kills": 385,
+        "player_casualties": 385
+      },
+      "examples": [
+        "sequence: g0 s27191 seq: mine=27190 truth=27191",
+        "sequence: g0 s27195 seq: mine=27194 truth=27195",
+        "sequence: g0 s27197 seq: mine=27196 truth=27197"
+      ],
+      "total": 1429,
+      "ok": 730,
+      "diverged": 699,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BuildAction": {
+      "diff_kinds": {
+        "sequence": 585,
+        "untouched_unit": 90,
+        "player_kills": 457,
+        "player_casualties": 457
+      },
+      "examples": [
+        "sequence: g0 s27201 seq: mine=27200 truth=27201",
+        "sequence: g0 s27206 seq: mine=27205 truth=27206",
+        "sequence: g0 s27255 seq: mine=27254 truth=27255"
+      ],
+      "total": 1001,
+      "ok": 416,
+      "diverged": 585,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DestroyResourceAction": {
+      "diff_kinds": {
+        "sequence": 85,
+        "untouched_unit": 18,
+        "player_kills": 47,
+        "player_casualties": 47
+      },
+      "examples": [
+        "sequence: g0 s27207 seq: mine=27206 truth=27207",
+        "sequence: g0 s27392 seq: mine=27391 truth=27392",
+        "sequence: g0 s27471 seq: mine=27470 truth=27471"
+      ],
+      "total": 221,
+      "ok": 136,
+      "diverged": 85,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "IncreasePopulationAction": {
+      "diff_kinds": {
+        "sequence": 713,
+        "untouched_unit": 102,
+        "player_kills": 548,
+        "player_casualties": 548
+      },
+      "examples": [
+        "sequence: g0 s27202 seq: mine=27201 truth=27202",
+        "sequence: g0 s27204 seq: mine=27203 truth=27204",
+        "sequence: g0 s27208 seq: mine=27207 truth=27208"
+      ],
+      "total": 1319,
+      "ok": 606,
+      "diverged": 713,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CityLevelUpAction": {
+      "diff_kinds": {
+        "sequence": 104,
+        "untouched_unit": 23,
+        "player_kills": 75,
+        "player_casualties": 75
+      },
+      "examples": [
+        "sequence: g0 s27394 seq: mine=27393 truth=27394",
+        "sequence: g0 s27462 seq: mine=27461 truth=27462",
+        "sequence: g0 s28155 seq: mine=28154 truth=28155"
+      ],
+      "total": 258,
+      "ok": 154,
+      "diverged": 104,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CityRewardAction": {
+      "diff_kinds": {
+        "sequence": 104,
+        "untouched_unit": 23,
+        "player_kills": 75,
+        "player_casualties": 75
+      },
+      "examples": [
+        "sequence: g0 s27395 seq: mine=27394 truth=27395",
+        "sequence: g0 s27463 seq: mine=27462 truth=27463",
+        "sequence: g0 s28156 seq: mine=28155 truth=28156"
+      ],
+      "total": 258,
+      "ok": 154,
+      "diverged": 104,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ModifyProductionAction": {
+      "diff_kinds": {
+        "sequence": 1,
+        "player_kills": 1,
+        "player_casualties": 1
+      },
+      "examples": [
+        "sequence: g0 s42742 seq: mine=42741 truth=42742",
+        "player_kills: g0 s42742 players[10].kills: mine=39 truth=38",
+        "player_casualties: g0 s42742 players[12].casualties: mine=107 truth=106"
+      ],
+      "total": 24,
+      "ok": 23,
+      "diverged": 1,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExploreAction": {
+      "diff_kinds": {
+        "sequence": 741,
+        "untouched_unit": 172,
+        "player_kills": 407,
+        "player_casualties": 407
+      },
+      "examples": [
+        "sequence: g0 s27270 seq: mine=27269 truth=27270",
+        "sequence: g0 s27357 seq: mine=27356 truth=27357",
+        "sequence: g0 s27422 seq: mine=27421 truth=27422"
+      ],
+      "total": 4034,
+      "ok": 3293,
+      "diverged": 741,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "FreezeTileAction": {
+      "diff_kinds": {
+        "sequence": 70,
+        "untouched_unit": 29,
+        "player_kills": 8,
+        "player_casualties": 8
+      },
+      "examples": [
+        "sequence: g0 s27853 seq: mine=27852 truth=27853",
+        "sequence: g0 s27856 seq: mine=27855 truth=27856",
+        "sequence: g0 s27860 seq: mine=27859 truth=27860"
+      ],
+      "total": 208,
+      "ok": 138,
+      "diverged": 70,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "IncreaseCurrencyAction": {
+      "diff_kinds": {
+        "sequence": 2169,
+        "untouched_unit": 397,
+        "player_kills": 1519,
+        "player_casualties": 1519
+      },
+      "examples": [
+        "sequence: g0 s27213 seq: mine=27212 truth=27213",
+        "sequence: g0 s27214 seq: mine=27213 truth=27214",
+        "sequence: g0 s27215 seq: mine=27214 truth=27215"
+      ],
+      "total": 3910,
+      "ok": 1741,
+      "diverged": 2169,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "MeetAction": {
+      "diff_kinds": {
+        "sequence": 10,
+        "untouched_unit": 3,
+        "player_kills": 1,
+        "player_casualties": 1
+      },
+      "examples": [
+        "sequence: g0 s27212 seq: mine=27211 truth=27212",
+        "sequence: g0 s27268 seq: mine=27267 truth=27268",
+        "sequence: g0 s28395 seq: mine=28394 truth=28395"
+      ],
+      "total": 148,
+      "ok": 138,
+      "diverged": 10,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ImprovementLevelUpAction": {
+      "diff_kinds": {
+        "sequence": 514,
+        "untouched_unit": 15,
+        "player_kills": 496,
+        "player_casualties": 496
+      },
+      "examples": [
+        "sequence: g0 s27660 seq: mine=27659 truth=27660",
+        "sequence: g0 s27870 seq: mine=27869 truth=27870",
+        "sequence: g0 s28151 seq: mine=28150 truth=28151"
+      ],
+      "total": 540,
+      "ok": 26,
+      "diverged": 514,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExamineRuinsAction": {
+      "diff_kinds": {
+        "sequence": 2,
+        "player_kills": 1,
+        "player_casualties": 1
+      },
+      "examples": [
+        "sequence: g0 s29563 seq: mine=29562 truth=29563",
+        "sequence: g0 s43634 seq: mine=43633 truth=43634",
+        "player_kills: g0 s43634 players[10].kills: mine=39 truth=38"
+      ],
+      "total": 22,
+      "ok": 20,
+      "diverged": 2,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "PromoteAction": {
+      "diff_kinds": {
+        "sequence": 50,
+        "unit_hp": 1,
+        "untouched_unit": 15,
+        "player_kills": 31,
+        "player_casualties": 31
+      },
+      "examples": [
+        "sequence: g0 s27729 seq: mine=27728 truth=27729",
+        "sequence: g0 s27978 seq: mine=27977 truth=27978",
+        "sequence: g0 s28124 seq: mine=28123 truth=28124"
+      ],
+      "total": 63,
+      "ok": 13,
+      "diverged": 50,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "UpdateRoutesAction": {
+      "diff_kinds": {
+        "sequence": 243,
+        "untouched_unit": 45,
+        "player_kills": 168,
+        "player_casualties": 168
+      },
+      "examples": [
+        "sequence: g0 s27176 seq: mine=27175 truth=27176",
+        "sequence: g0 s27380 seq: mine=27379 truth=27380",
+        "sequence: g0 s27456 seq: mine=27455 truth=27456"
+      ],
+      "total": 443,
+      "ok": 200,
+      "diverged": 243,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(CaptureCommand)": {
+      "diff_kinds": {
+        "sequence": 69,
+        "untouched_unit": 12,
+        "player_kills": 48,
+        "player_casualties": 48
+      },
+      "examples": [
+        "sequence: g0 s27155 seq: mine=27154 truth=27155",
+        "sequence: g0 s27570 seq: mine=27569 truth=27570",
+        "sequence: g0 s27919 seq: mine=27918 truth=27919"
+      ],
+      "total": 153,
+      "ok": 84,
+      "diverged": 69,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CaptureCityAction": {
+      "diff_kinds": {
+        "sequence": 69,
+        "untouched_unit": 12,
+        "player_kills": 48,
+        "player_casualties": 48
+      },
+      "examples": [
+        "sequence: g0 s27156 seq: mine=27155 truth=27156",
+        "sequence: g0 s27571 seq: mine=27570 truth=27571",
+        "sequence: g0 s27920 seq: mine=27919 truth=27920"
+      ],
+      "total": 153,
+      "ok": 84,
+      "diverged": 69,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExpandCityAction": {
+      "diff_kinds": {
+        "sequence": 27,
+        "untouched_unit": 8,
+        "player_kills": 16,
+        "player_casualties": 16
+      },
+      "examples": [
+        "sequence: g0 s27464 seq: mine=27463 truth=27464",
+        "sequence: g0 s28157 seq: mine=28156 truth=28157",
+        "sequence: g0 s28182 seq: mine=28181 truth=28182"
+      ],
+      "total": 51,
+      "ok": 24,
+      "diverged": 27,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "EmbarkAction": {
+      "diff_kinds": {
+        "sequence": 498,
+        "untouched_unit": 113,
+        "player_kills": 282,
+        "player_casualties": 282
+      },
+      "examples": [
+        "sequence: g0 s27235 seq: mine=27234 truth=27235",
+        "sequence: g0 s27245 seq: mine=27244 truth=27245",
+        "sequence: g0 s27299 seq: mine=27298 truth=27299"
+      ],
+      "total": 960,
+      "ok": 462,
+      "diverged": 498,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(BreakIceCommand)": {
+      "diff_kinds": {
+        "sequence": 31,
+        "untouched_unit": 18,
+        "player_kills": 9,
+        "player_casualties": 9
+      },
+      "examples": [
+        "sequence: g0 s27773 seq: mine=27772 truth=27773",
+        "sequence: g0 s28591 seq: mine=28590 truth=28591",
+        "sequence: g0 s29546 seq: mine=29545 truth=29546"
+      ],
+      "total": 73,
+      "ok": 42,
+      "diverged": 31,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BreakIceAction": {
+      "diff_kinds": {
+        "sequence": 56,
+        "untouched_unit": 32,
+        "player_kills": 10,
+        "player_casualties": 10
+      },
+      "examples": [
+        "sequence: g0 s27774 seq: mine=27773 truth=27774",
+        "sequence: g0 s27776 seq: mine=27775 truth=27776",
+        "sequence: g0 s28592 seq: mine=28591 truth=28592"
+      ],
+      "total": 133,
+      "ok": 77,
+      "diverged": 56,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(AttackCommand)": {
+      "diff_kinds": {
+        "sequence": 1653,
+        "untouched_unit": 381,
+        "unit_hp": 6,
+        "player_kills": 1045,
+        "player_casualties": 1045
+      },
+      "examples": [
+        "sequence: g0 s27185 seq: mine=27184 truth=27185",
+        "sequence: g0 s27189 seq: mine=27188 truth=27189",
+        "sequence: g0 s27221 seq: mine=27220 truth=27221"
+      ],
+      "total": 2666,
+      "ok": 1013,
+      "diverged": 1653,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "AttackAction": {
+      "diff_kinds": {
+        "sequence": 2290,
+        "untouched_unit": 513,
+        "unit_hp": 3,
+        "player_kills": 1477,
+        "player_casualties": 1477
+      },
+      "examples": [
+        "sequence: g0 s27186 seq: mine=27185 truth=27186",
+        "sequence: g0 s27190 seq: mine=27189 truth=27190",
+        "sequence: g0 s27222 seq: mine=27221 truth=27222"
+      ],
+      "total": 3734,
+      "ok": 1444,
+      "diverged": 2290,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "KillUnitAction": {
+      "diff_kinds": {
+        "sequence": 789,
+        "untouched_unit": 187,
+        "player_kills": 505,
+        "player_casualties": 505
+      },
+      "examples": [
+        "sequence: g0 s27225 seq: mine=27224 truth=27225",
+        "sequence: g0 s27238 seq: mine=27237 truth=27238",
+        "sequence: g0 s27293 seq: mine=27292 truth=27293"
+      ],
+      "total": 1315,
+      "ok": 526,
+      "diverged": 789,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DecreaseScoreAction": {
+      "diff_kinds": {
+        "sequence": 1890,
+        "untouched_unit": 376,
+        "player_kills": 1285,
+        "player_casualties": 1285
+      },
+      "examples": [
+        "sequence: g0 s27157 seq: mine=27156 truth=27157",
+        "sequence: g0 s27158 seq: mine=27157 truth=27158",
+        "sequence: g0 s27160 seq: mine=27159 truth=27160"
+      ],
+      "total": 2992,
+      "ok": 1102,
+      "diverged": 1890,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(StayCommand)": {
+      "diff_kinds": {
+        "sequence": 420,
+        "untouched_unit": 84,
+        "player_kills": 264,
+        "player_casualties": 264
+      },
+      "examples": [
+        "sequence: g0 s27241 seq: mine=27240 truth=27241",
+        "sequence: g0 s27242 seq: mine=27241 truth=27242",
+        "sequence: g0 s27248 seq: mine=27247 truth=27248"
+      ],
+      "total": 618,
+      "ok": 198,
+      "diverged": 420,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CreateResourceAction": {
+      "diff_kinds": {
+        "sequence": 3,
+        "player_kills": 3,
+        "player_casualties": 3
+      },
+      "examples": [
+        "sequence: g0 s44538 seq: mine=44537 truth=44538",
+        "player_kills: g0 s44538 players[10].kills: mine=39 truth=38",
+        "player_casualties: g0 s44538 players[12].casualties: mine=124 truth=123"
+      ],
+      "total": 34,
+      "ok": 31,
+      "diverged": 3,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DisembarkAction": {
+      "diff_kinds": {
+        "sequence": 163,
+        "untouched_unit": 38,
+        "player_kills": 93,
+        "player_casualties": 93
+      },
+      "examples": [
+        "sequence: g0 s27356 seq: mine=27355 truth=27356",
+        "sequence: g0 s27533 seq: mine=27532 truth=27533",
+        "sequence: g0 s27560 seq: mine=27559 truth=27560"
+      ],
+      "total": 342,
+      "ok": 179,
+      "diverged": 163,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ClimateChangeAction": {
+      "diff_kinds": {
+        "sequence": 54,
+        "untouched_unit": 16,
+        "player_kills": 15,
+        "player_casualties": 15
+      },
+      "examples": [
+        "sequence: g0 s27779 seq: mine=27778 truth=27779",
+        "sequence: g0 s27780 seq: mine=27779 truth=27780",
+        "sequence: g0 s27781 seq: mine=27780 truth=27781"
+      ],
+      "total": 84,
+      "ok": 30,
+      "diverged": 54,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ConnectCityAction": {
+      "diff_kinds": {
+        "sequence": 46,
+        "untouched_unit": 10,
+        "player_kills": 27,
+        "player_casualties": 27
+      },
+      "examples": [
+        "sequence: g0 s27381 seq: mine=27380 truth=27381",
+        "sequence: g0 s27608 seq: mine=27607 truth=27608",
+        "sequence: g0 s27613 seq: mine=27612 truth=27613"
+      ],
+      "total": 102,
+      "ok": 56,
+      "diverged": 46,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "FreezeUnitAction": {
+      "diff_kinds": {
+        "sequence": 38,
+        "untouched_unit": 18,
+        "player_kills": 8,
+        "player_casualties": 8
+      },
+      "examples": [
+        "sequence: g0 s27854 seq: mine=27853 truth=27854",
+        "sequence: g0 s27855 seq: mine=27854 truth=27855",
+        "sequence: g0 s27857 seq: mine=27856 truth=27857"
+      ],
+      "total": 79,
+      "ok": 41,
+      "diverged": 38,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "UpgradeAction": {
+      "diff_kinds": {
+        "sequence": 325,
+        "untouched_unit": 77,
+        "unit_hp": 1,
+        "player_kills": 181,
+        "player_casualties": 181
+      },
+      "examples": [
+        "sequence: g0 s27253 seq: mine=27252 truth=27253",
+        "sequence: g0 s27258 seq: mine=27257 truth=27258",
+        "sequence: g0 s27260 seq: mine=27259 truth=27260"
+      ],
+      "total": 653,
+      "ok": 328,
+      "diverged": 325,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "HealAction": {
+      "diff_kinds": {
+        "sequence": 266,
+        "untouched_unit": 49,
+        "player_kills": 206,
+        "player_casualties": 206
+      },
+      "examples": [
+        "sequence: g0 s27443 seq: mine=27442 truth=27443",
+        "sequence: g0 s27786 seq: mine=27785 truth=27786",
+        "sequence: g0 s27862 seq: mine=27861 truth=27862"
+      ],
+      "total": 387,
+      "ok": 121,
+      "diverged": 266,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "RecoverAction": {
+      "diff_kinds": {
+        "sequence": 266,
+        "untouched_unit": 49,
+        "player_kills": 206,
+        "player_casualties": 206
+      },
+      "examples": [
+        "sequence: g0 s27444 seq: mine=27443 truth=27444",
+        "sequence: g0 s27787 seq: mine=27786 truth=27787",
+        "sequence: g0 s27863 seq: mine=27862 truth=27863"
+      ],
+      "total": 383,
+      "ok": 117,
+      "diverged": 266,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(SwarmCommand)": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 2,
+      "ok": 2,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BoostAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 3,
+      "ok": 3,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ConvertAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 1,
+      "ok": 1,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "PeaceRequestResponseAction": {
+      "diff_kinds": {
+        "sequence": 8,
+        "untouched_unit": 2,
+        "player_kills": 2,
+        "player_casualties": 2
+      },
+      "examples": [
+        "sequence: g0 s27520 seq: mine=27519 truth=27520",
+        "sequence: g0 s29707 seq: mine=29706 truth=29707",
+        "sequence: g0 s30778 seq: mine=30777 truth=30778"
+      ],
+      "total": 14,
+      "ok": 6,
+      "diverged": 8,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DisconnectCityAction": {
+      "diff_kinds": {
+        "sequence": 35,
+        "untouched_unit": 4,
+        "player_kills": 19,
+        "player_casualties": 19
+      },
+      "examples": [
+        "sequence: g0 s27177 seq: mine=27176 truth=27177",
+        "sequence: g0 s27180 seq: mine=27179 truth=27180",
+        "sequence: g0 s27937 seq: mine=27936 truth=27937"
+      ],
+      "total": 48,
+      "ok": 13,
+      "diverged": 35,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DecreasePopulationAction": {
+      "diff_kinds": {
+        "sequence": 110,
+        "untouched_unit": 13,
+        "player_kills": 67,
+        "player_casualties": 67
+      },
+      "examples": [
+        "sequence: g0 s27178 seq: mine=27177 truth=27178",
+        "sequence: g0 s27179 seq: mine=27178 truth=27179",
+        "sequence: g0 s27181 seq: mine=27180 truth=27181"
+      ],
+      "total": 148,
+      "ok": 38,
+      "diverged": 110,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BreakPeaceAction": {
+      "diff_kinds": {
+        "sequence": 4,
+        "untouched_unit": 3
+      },
+      "examples": [
+        "sequence: g0 s29127 seq: mine=29126 truth=29127",
+        "sequence: g0 s35499 seq: mine=35498 truth=35499",
+        "untouched_unit: g0 s35499 tile (23,19) outside the engine's delta changed: unit"
+      ],
+      "total": 5,
+      "ok": 1,
+      "diverged": 4,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ChangeCityConnectionAction": {
+      "diff_kinds": {
+        "sequence": 28,
+        "untouched_unit": 3,
+        "player_kills": 21,
+        "player_casualties": 21
+      },
+      "examples": [
+        "sequence: g0 s28693 seq: mine=28692 truth=28693",
+        "sequence: g0 s29941 seq: mine=29940 truth=29941",
+        "sequence: g0 s30986 seq: mine=30985 truth=30986"
+      ],
+      "total": 40,
+      "ok": 12,
+      "diverged": 28,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExplodeUnitAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 7,
+      "ok": 7,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "WipePlayerAction": {
+      "diff_kinds": {
+        "sequence": 4,
+        "player_kills": 4,
+        "player_casualties": 4
+      },
+      "examples": [
+        "sequence: g0 s38851 seq: mine=38850 truth=38851",
+        "player_kills: g0 s38851 players[10].kills: mine=35 truth=34",
+        "player_casualties: g0 s38851 players[12].casualties: mine=83 truth=82"
+      ],
+      "total": 11,
+      "ok": 7,
+      "diverged": 4,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DisbandUnitAction": {
+      "diff_kinds": {
+        "sequence": 5,
+        "player_kills": 5,
+        "player_casualties": 5
+      },
+      "examples": [
+        "sequence: g0 s38854 seq: mine=38853 truth=38854",
+        "player_kills: g0 s38854 players[10].kills: mine=35 truth=34",
+        "player_casualties: g0 s38854 players[12].casualties: mine=83 truth=82"
+      ],
+      "total": 6,
+      "ok": 1,
+      "diverged": 5,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(FreezeAreaCommand)": {
+      "diff_kinds": {
+        "sequence": 6,
+        "untouched_unit": 4,
+        "player_kills": 2,
+        "player_casualties": 2
+      },
+      "examples": [
+        "sequence: g0 s27852 seq: mine=27851 truth=27852",
+        "sequence: g0 s33720 seq: mine=33719 truth=33720",
+        "untouched_unit: g0 s33720 tile (22,19) outside the engine's delta changed: unit"
+      ],
+      "total": 19,
+      "ok": 13,
+      "diverged": 6,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "FloodTileAction": {
+      "diff_kinds": {
+        "sequence": 122,
+        "untouched_unit": 12,
+        "player_kills": 110,
+        "player_casualties": 110
+      },
+      "examples": [
+        "sequence: g0 s29122 seq: mine=29121 truth=29122",
+        "sequence: g0 s30095 seq: mine=30094 truth=30095",
+        "sequence: g0 s30126 seq: mine=30125 truth=30126"
+      ],
+      "total": 135,
+      "ok": 13,
+      "diverged": 122,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "PoisonUnitAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 7,
+      "ok": 7,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "HideAction": {
+      "diff_kinds": {
+        "sequence": 1
+      },
+      "examples": [
+        "sequence: g0 s28069 seq: mine=28068 truth=28069"
+      ],
+      "total": 8,
+      "ok": 7,
+      "diverged": 1,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "InfiltrateAction": {
+      "diff_kinds": {
+        "sequence": 3
+      },
+      "examples": [
+        "sequence: g0 s28091 seq: mine=28090 truth=28091",
+        "sequence: g0 s30029 seq: mine=30028 truth=30029",
+        "sequence: g0 s30128 seq: mine=30127 truth=30128"
+      ],
+      "total": 7,
+      "ok": 4,
+      "diverged": 3,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "InfiltrationRewardAction": {
+      "diff_kinds": {
+        "sequence": 3
+      },
+      "examples": [
+        "sequence: g0 s28092 seq: mine=28091 truth=28092",
+        "sequence: g0 s30030 seq: mine=30029 truth=30030",
+        "sequence: g0 s30129 seq: mine=30128 truth=30129"
+      ],
+      "total": 7,
+      "ok": 4,
+      "diverged": 3,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "EstablishEmbassyAction": {
+      "diff_kinds": {
+        "sequence": 4,
+        "untouched_unit": 1,
+        "player_kills": 1,
+        "player_casualties": 1
+      },
+      "examples": [
+        "sequence: g0 s29802 seq: mine=29801 truth=29802",
+        "sequence: g0 s31569 seq: mine=31568 truth=31569",
+        "sequence: g0 s36294 seq: mine=36293 truth=36294"
+      ],
+      "total": 5,
+      "ok": 1,
+      "diverged": 4,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "RevealAction": {
+      "diff_kinds": {
+        "exec_error": 1
+      },
+      "examples": [
+        "exec_error: g0 s27152 Index was outside the bounds of the array."
+      ],
+      "total": 1,
+      "ok": 0,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 1
+    },
+    "ImprovementLevelDownAction": {
+      "diff_kinds": {
+        "sequence": 22,
+        "untouched_unit": 4,
+        "player_kills": 14,
+        "player_casualties": 14
+      },
+      "examples": [
+        "sequence: g0 s27775 seq: mine=27774 truth=27775",
+        "sequence: g0 s28596 seq: mine=28595 truth=28596",
+        "sequence: g0 s28938 seq: mine=28937 truth=28938"
+      ],
+      "total": 22,
+      "ok": 0,
+      "diverged": 22,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BuildRoadAction": {
+      "diff_kinds": {
+        "sequence": 2,
+        "untouched_unit": 1
+      },
+      "examples": [
+        "sequence: g0 s31587 seq: mine=31586 truth=31587",
+        "sequence: g0 s34422 seq: mine=34421 truth=34422",
+        "untouched_unit: g0 s34422 tile (22,19) outside the engine's delta changed: unit"
+      ],
+      "total": 2,
+      "ok": 0,
+      "diverged": 2,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DestroyEmbassyAction": {
+      "diff_kinds": {
+        "sequence": 4,
+        "untouched_unit": 1,
+        "player_kills": 3,
+        "player_casualties": 3
+      },
+      "examples": [
+        "sequence: g0 s32350 seq: mine=32349 truth=32350",
+        "untouched_unit: g0 s32350 tile (20,22) outside the engine's delta changed: unit",
+        "sequence: g0 s38852 seq: mine=38851 truth=38852"
+      ],
+      "total": 4,
+      "ok": 0,
+      "diverged": 4,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BubbleAction": {
+      "diff_kinds": {
+        "sequence": 160,
+        "player_kills": 160,
+        "player_casualties": 160
+      },
+      "examples": [
+        "sequence: g0 s53388 seq: mine=53387 truth=53388",
+        "player_kills: g0 s53388 players[10].kills: mine=52 truth=51",
+        "player_casualties: g0 s53388 players[12].casualties: mine=157 truth=156"
+      ],
+      "total": 160,
+      "ok": 0,
+      "diverged": 160,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    }
+  },
+  "trace": "traces/stress/long_glory_archipelago.jsonl",
+  "games": 1,
+  "actions": 58006,
+  "ok": 27151,
+  "diverged": 30854,
+  "unchecked_only": 0,
+  "exec_errors": 1
+}

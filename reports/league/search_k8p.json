@@ -1,0 +1,26 @@
+{
+  "rows": [
+    {
+      "name": "A_g18",
+      "model": "models/league/mainA_g18.pt",
+      "games": 48,
+      "difficulty": 3,
+      "bots": 3,
+      "size": 14,
+      "tribes": "regular",
+      "turns": 60,
+      "search": {
+        "k": 8,
+        "strategic": false,
+        "personas": 0.3,
+        "score": 0.7916666666666666,
+        "lo": 0.6574082647864651,
+        "hi": 0.8826985220411018,
+        "wins": 38,
+        "conquest": 0.9375,
+        "seconds": 691.1806243000319
+      }
+    }
+  ],
+  "note": "Domination 11x11, 50-turn cap, regular tribes; same seeds for every model; bot plays seat 2; both seats share the difficulty handicap."
+}

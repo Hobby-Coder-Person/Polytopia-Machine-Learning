@@ -1,0 +1,8 @@
+# Python 3.12 on Windows x64 (the real engine runs only there, or under Wine).
+numpy>=2.0
+torch>=2.4          # CPU build is enough; a CUDA build on a training host (polylearn/remote.py)
+psutil>=5.9         # Polytopia Studio (dashboard) process and CPU readouts
+
+# Optional
+gymnasium           # polysharp.gym_env adapter
+capstone            # tools/probes/decode_method.py and other disassembly probes

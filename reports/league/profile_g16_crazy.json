@@ -1,0 +1,106 @@
+{
+ "model": "logs/perpetual/perpetual_20261005_085214_00f5ce/models/g00016.pt",
+ "opponent": "bot",
+ "games": 96,
+ "size": 11,
+ "difficulty": 3,
+ "score": 0.9479166666666666,
+ "avg_turns": 29.072916666666668,
+ "endings": {
+  "cap:1.0": 2,
+  "conquest:0.0": 5,
+  "conquest:1.0": 89
+ },
+ "by_tribe": {
+  "Yadakk": [
+   0.6,
+   5
+  ],
+  "Luxidoor": [
+   0.67,
+   3
+  ],
+  "Quetzali": [
+   0.8,
+   5
+  ],
+  "Vengir": [
+   0.91,
+   11
+  ],
+  "Zebasi": [
+   1.0,
+   11
+  ],
+  "Bardur": [
+   1.0,
+   11
+  ],
+  "Imperius": [
+   1.0,
+   5
+  ],
+  "Ai-Mo": [
+   1.0,
+   8
+  ],
+  "Hoodrick": [
+   1.0,
+   10
+  ],
+  "Kickoo": [
+   1.0,
+   9
+  ],
+  "Oumaji": [
+   1.0,
+   7
+  ],
+  "Xin-xi": [
+   1.0,
+   11
+  ]
+ },
+ "own_units": {
+  "catapult": 0.338,
+  "warrior": 0.253,
+  "giant": 0.152,
+  "swordsman": 0.088,
+  "transportship": 0.069,
+  "juggernaut": 0.04,
+  "rammership": 0.026,
+  "archer": 0.01,
+  "scoutship": 0.009,
+  "rider": 0.005,
+  "mindbender": 0.004,
+  "defender": 0.002
+ },
+ "own_units_late": {
+  "catapult": 0.359,
+  "warrior": 0.193,
+  "giant": 0.171,
+  "swordsman": 0.089,
+  "transportship": 0.081,
+  "juggernaut": 0.047,
+  "rammership": 0.031,
+  "scoutship": 0.01,
+  "archer": 0.009,
+  "mindbender": 0.003,
+  "rider": 0.002,
+  "knight": 0.002
+ },
+ "enemy_units_seen": {
+  "warrior": 0.325,
+  "defender": 0.156,
+  "swordsman": 0.112,
+  "rider": 0.106,
+  "transportship": 0.069,
+  "scoutship": 0.053,
+  "rammership": 0.045,
+  "giant": 0.034,
+  "dagger": 0.027,
+  "juggernaut": 0.018,
+  "catapult": 0.014,
+  "bombership": 0.013
+ }
+}

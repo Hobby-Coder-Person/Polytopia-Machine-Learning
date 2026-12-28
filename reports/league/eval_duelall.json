@@ -1,0 +1,59 @@
+{
+  "rows": [
+    {
+      "name": "g16",
+      "model": "models/league/main_g16.pt",
+      "games": 96,
+      "difficulty": 3,
+      "bots": 1,
+      "size": 11,
+      "tribes": "all",
+      "turns": 50,
+      "plain": {
+        "score": 0.8333333333333334,
+        "lo": 0.7462882947885028,
+        "hi": 0.8947270735549533,
+        "wins": 80,
+        "conquest": 0.9583333333333334,
+        "seconds": 51.56920580007136
+      }
+    },
+    {
+      "name": "A_g18",
+      "model": "models/league/mainA_g18.pt",
+      "games": 96,
+      "difficulty": 3,
+      "bots": 1,
+      "size": 11,
+      "tribes": "all",
+      "turns": 50,
+      "plain": {
+        "score": 0.8854166666666666,
+        "lo": 0.8063720685325512,
+        "hi": 0.9348019511145699,
+        "wins": 85,
+        "conquest": 0.9375,
+        "seconds": 46.10345499997493
+      }
+    },
+    {
+      "name": "B_g15",
+      "model": "models/league/mainB_g15.pt",
+      "games": 96,
+      "difficulty": 3,
+      "bots": 1,
+      "size": 11,
+      "tribes": "all",
+      "turns": 50,
+      "plain": {
+        "score": 0.78125,
+        "lo": 0.6886190795275433,
+        "hi": 0.8522376375122478,
+        "wins": 75,
+        "conquest": 0.96875,
+        "seconds": 52.04498759994749
+      }
+    }
+  ],
+  "note": "Domination 11x11, 50-turn cap, regular tribes; same seeds for every model; bot plays seat 2; both seats share the difficulty handicap."
+}

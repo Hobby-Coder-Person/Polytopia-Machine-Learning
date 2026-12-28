@@ -1,0 +1,749 @@
+{
+  "target": {
+    "client": "2.17.3.16375",
+    "rules": 123,
+    "data": 28
+  },
+  "runs": [
+    {
+      "trace": "traces/stress/perfection100_continents.jsonl",
+      "mode": "resync",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 37,
+        "is_over": true,
+        "winner": 6,
+        "records": 31314
+      },
+      "actions": 31314,
+      "ok": 31306,
+      "diverged": 7,
+      "exec_errors": 1,
+      "parity_rate": 0.9997445232164527,
+      "first_divergence": {
+        "0": "action 8599 (seq 8599, RevealAction): execution error: Index was outside the bounds of the array."
+      },
+      "seconds": 18.3,
+      "report": "reports/stress/perfection100_continents_resync.json"
+    },
+    {
+      "trace": "traces/stress/perfection100_continents.jsonl",
+      "mode": "closed_loop",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 37,
+        "is_over": true,
+        "winner": 6,
+        "records": 31314
+      },
+      "actions": 31314,
+      "ok": 8598,
+      "diverged": 22715,
+      "exec_errors": 1,
+      "parity_rate": 0.27457367311745545,
+      "first_divergence": {
+        "0": "action 8599 (seq 8599, RevealAction): execution error: Index was outside the bounds of the array."
+      },
+      "seconds": 23.1,
+      "report": "reports/stress/perfection100_continents_closed_loop.json"
+    },
+    {
+      "trace": "traces/stress/perfection100_archipelago.jsonl",
+      "mode": "resync",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 56,
+        "is_over": true,
+        "winner": 2,
+        "records": 50997
+      },
+      "actions": 50997,
+      "ok": 50972,
+      "diverged": 22,
+      "exec_errors": 3,
+      "parity_rate": 0.9995097750848089,
+      "first_divergence": {
+        "0": "action 24977 (seq 24977, RevealAction): execution error: Index was outside the bounds of the array."
+      },
+      "seconds": 31.6,
+      "report": "reports/stress/perfection100_archipelago_resync.json"
+    },
+    {
+      "trace": "traces/stress/perfection100_archipelago.jsonl",
+      "mode": "closed_loop",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 56,
+        "is_over": true,
+        "winner": 2,
+        "records": 50997
+      },
+      "actions": 50997,
+      "ok": 24976,
+      "diverged": 26018,
+      "exec_errors": 3,
+      "parity_rate": 0.48975429927250624,
+      "first_divergence": {
+        "0": "action 24977 (seq 24977, RevealAction): execution error: Index was outside the bounds of the array."
+      },
+      "seconds": 37.6,
+      "report": "reports/stress/perfection100_archipelago_closed_loop.json"
+    },
+    {
+      "trace": "traces/stress/domination100_pangea.jsonl",
+      "mode": "resync",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 100,
+        "is_over": false,
+        "winner": null,
+        "records": 89982
+      },
+      "actions": 89982,
+      "ok": 89724,
+      "diverged": 254,
+      "exec_errors": 4,
+      "parity_rate": 0.9971327598853104,
+      "first_divergence": {
+        "0": "action 5901 (seq 5901, TrainAction): tile_effects: tile_effects @(2,19): mine=[] truth=[3]"
+      },
+      "seconds": 55.7,
+      "report": "reports/stress/domination100_pangea_resync.json"
+    },
+    {
+      "trace": "traces/stress/domination100_pangea.jsonl",
+      "mode": "closed_loop",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 100,
+        "is_over": false,
+        "winner": null,
+        "records": 89982
+      },
+      "actions": 89982,
+      "ok": 5900,
+      "diverged": 84078,
+      "exec_errors": 4,
+      "parity_rate": 0.06556866928941343,
+      "first_divergence": {
+        "0": "action 5901 (seq 5901, TrainAction): tile_effects: tile_effects @(2,19): mine=[] truth=[3]"
+      },
+      "seconds": 42.0,
+      "report": "reports/stress/domination100_pangea_closed_loop.json"
+    },
+    {
+      "trace": "traces/stress/domination100_lakes.jsonl",
+      "mode": "resync",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 100,
+        "is_over": false,
+        "winner": null,
+        "records": 91133
+      },
+      "actions": 91133,
+      "ok": 90879,
+      "diverged": 254,
+      "exec_errors": 0,
+      "parity_rate": 0.9972128647142089,
+      "first_divergence": {
+        "0": "action 15493 (seq 15493, EatAction): unit_missing: unit @(17,10): mine=<none> truth={\"unit_id_native\": 700, \"owner\": 16, \"unit_type\": 34, \"hp\": 100, \"promotion_level\": 0, \"is_veteran\": false, \"xp\": 0, \"moved\": true, \"attacked\": true, \"created_turn\": 16, \"x\": 17, \"y\": 10, \"home\": {\"x\": -1, \"y\": -1}, \"prev_end\": {\"x\": 0, \"y\": 0}, \"leader\": 630, \"follower\": 0, \"temp_explorer\": false, \"effects\": [], \"passenger\": null}"
+      },
+      "seconds": 55.3,
+      "report": "reports/stress/domination100_lakes_resync.json"
+    },
+    {
+      "trace": "traces/stress/domination100_lakes.jsonl",
+      "mode": "closed_loop",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 100,
+        "is_over": false,
+        "winner": null,
+        "records": 91133
+      },
+      "actions": 91133,
+      "ok": 29208,
+      "diverged": 61925,
+      "exec_errors": 0,
+      "parity_rate": 0.3204986119188439,
+      "first_divergence": {
+        "0": "action 17026 (seq 17026, TrainAction): unit_home: unit_details.home @(14,4): mine=14,4 truth=-1,-1"
+      },
+      "seconds": 45.0,
+      "report": "reports/stress/domination100_lakes_closed_loop.json"
+    },
+    {
+      "trace": "traces/stress/glory_dryland.jsonl",
+      "mode": "resync",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 21,
+        "is_over": true,
+        "winner": 11,
+        "records": 20173
+      },
+      "actions": 20173,
+      "ok": 20172,
+      "diverged": 1,
+      "exec_errors": 0,
+      "parity_rate": 0.9999504287909582,
+      "first_divergence": {
+        "0": "action 9262 (seq 9262, CommandExecute(AttackCommand)): untouched_unit: tile (7,6) outside the engine's delta changed: unit"
+      },
+      "seconds": 11.8,
+      "report": "reports/stress/glory_dryland_resync.json"
+    },
+    {
+      "trace": "traces/stress/glory_dryland.jsonl",
+      "mode": "closed_loop",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 21,
+        "is_over": true,
+        "winner": 11,
+        "records": 20173
+      },
+      "actions": 20173,
+      "ok": 20087,
+      "diverged": 86,
+      "exec_errors": 0,
+      "parity_rate": 0.9957368760224062,
+      "first_divergence": {
+        "0": "action 9262 (seq 9262, CommandExecute(AttackCommand)): untouched_unit: tile (7,6) outside the engine's delta changed: unit"
+      },
+      "seconds": 9.6,
+      "report": "reports/stress/glory_dryland_closed_loop.json"
+    },
+    {
+      "trace": "traces/stress/might100_waterworld.jsonl",
+      "mode": "resync",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 48,
+        "is_over": true,
+        "winner": 2,
+        "records": 31995
+      },
+      "actions": 31995,
+      "ok": 31934,
+      "diverged": 60,
+      "exec_errors": 1,
+      "parity_rate": 0.9980934521018909,
+      "first_divergence": {
+        "0": "action 3466 (seq 3466, TrainAction): tile_effects: tile_effects @(17,6): mine=[] truth=[3]"
+      },
+      "seconds": 20.7,
+      "report": "reports/stress/might100_waterworld_resync.json"
+    },
+    {
+      "trace": "traces/stress/might100_waterworld.jsonl",
+      "mode": "closed_loop",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 48,
+        "is_over": true,
+        "winner": 2,
+        "records": 31995
+      },
+      "actions": 31995,
+      "ok": 3465,
+      "diverged": 28529,
+      "exec_errors": 1,
+      "parity_rate": 0.10829817158931083,
+      "first_divergence": {
+        "0": "action 3466 (seq 3466, TrainAction): tile_effects: tile_effects @(17,6): mine=[] truth=[3]"
+      },
+      "seconds": 16.8,
+      "report": "reports/stress/might100_waterworld_closed_loop.json"
+    },
+    {
+      "trace": "traces/stress/long_perfection_continents.jsonl",
+      "mode": "resync",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 120,
+        "is_over": false,
+        "winner": null,
+        "records": 98138
+      },
+      "actions": 98138,
+      "ok": 98056,
+      "diverged": 73,
+      "exec_errors": 9,
+      "parity_rate": 0.9991644419083332,
+      "first_divergence": {
+        "0": "action 30087 (seq 30087, UpgradeAction): unit_hp: unit_details.hp @(26,15): mine=100 truth=20"
+      },
+      "seconds": 63.0,
+      "report": "reports/stress/long_perfection_continents_resync.json"
+    },
+    {
+      "trace": "traces/stress/long_perfection_continents.jsonl",
+      "mode": "closed_loop",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 120,
+        "is_over": false,
+        "winner": null,
+        "records": 98138
+      },
+      "actions": 98138,
+      "ok": 44975,
+      "diverged": 53154,
+      "exec_errors": 9,
+      "parity_rate": 0.4582832338136094,
+      "first_divergence": {
+        "0": "action 30087 (seq 30087, UpgradeAction): unit_hp: unit_details.hp @(26,15): mine=100 truth=20"
+      },
+      "seconds": 50.9,
+      "report": "reports/stress/long_perfection_continents_closed_loop.json"
+    },
+    {
+      "trace": "traces/stress/long_domination_pangea.jsonl",
+      "mode": "resync",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 120,
+        "is_over": false,
+        "winner": null,
+        "records": 101942
+      },
+      "actions": 101942,
+      "ok": 101912,
+      "diverged": 30,
+      "exec_errors": 0,
+      "parity_rate": 0.99970571501442,
+      "first_divergence": {
+        "0": "action 5795 (seq 5795, CommandExecute(AttackCommand)): player_relations: players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      },
+      "seconds": 58.5,
+      "report": "reports/stress/long_domination_pangea_resync.json"
+    },
+    {
+      "trace": "traces/stress/long_domination_pangea.jsonl",
+      "mode": "closed_loop",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 120,
+        "is_over": false,
+        "winner": null,
+        "records": 101942
+      },
+      "actions": 101942,
+      "ok": 53882,
+      "diverged": 48060,
+      "exec_errors": 0,
+      "parity_rate": 0.5285554531007828,
+      "first_divergence": {
+        "0": "action 5795 (seq 5795, CommandExecute(AttackCommand)): player_relations: players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      },
+      "seconds": 46.0,
+      "report": "reports/stress/long_domination_pangea_closed_loop.json"
+    },
+    {
+      "trace": "traces/stress/long_glory_archipelago.jsonl",
+      "mode": "resync",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 66,
+        "is_over": true,
+        "winner": 2,
+        "records": 58006
+      },
+      "actions": 58006,
+      "ok": 58004,
+      "diverged": 1,
+      "exec_errors": 1,
+      "parity_rate": 0.9999655208081922,
+      "first_divergence": {
+        "0": "action 27152 (seq 27152, RevealAction): execution error: Index was outside the bounds of the array."
+      },
+      "seconds": 41.4,
+      "report": "reports/stress/long_glory_archipelago_resync.json"
+    },
+    {
+      "trace": "traces/stress/long_glory_archipelago.jsonl",
+      "mode": "closed_loop",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 66,
+        "is_over": true,
+        "winner": 2,
+        "records": 58006
+      },
+      "actions": 58006,
+      "ok": 27151,
+      "diverged": 30854,
+      "exec_errors": 1,
+      "parity_rate": 0.46807226838602906,
+      "first_divergence": {
+        "0": "action 27152 (seq 27152, RevealAction): execution error: Index was outside the bounds of the array."
+      },
+      "seconds": 34.2,
+      "report": "reports/stress/long_glory_archipelago_closed_loop.json"
+    },
+    {
+      "trace": "traces/stress/long_might_lakes.jsonl",
+      "mode": "resync",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 120,
+        "is_over": false,
+        "winner": null,
+        "records": 108265
+      },
+      "actions": 108265,
+      "ok": 108071,
+      "diverged": 191,
+      "exec_errors": 3,
+      "parity_rate": 0.9982081004941579,
+      "first_divergence": {
+        "0": "action 24936 (seq 24936, UpdateRoutesAction): route: water_route @(14,21): mine=true truth=false"
+      },
+      "seconds": 62.2,
+      "report": "reports/stress/long_might_lakes_resync.json"
+    },
+    {
+      "trace": "traces/stress/long_might_lakes.jsonl",
+      "mode": "closed_loop",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 120,
+        "is_over": false,
+        "winner": null,
+        "records": 108265
+      },
+      "actions": 108265,
+      "ok": 40181,
+      "diverged": 68081,
+      "exec_errors": 3,
+      "parity_rate": 0.37113563940331595,
+      "first_divergence": {
+        "0": "action 24936 (seq 24936, UpdateRoutesAction): route: water_route @(14,21): mine=true truth=false"
+      },
+      "seconds": 47.2,
+      "report": "reports/stress/long_might_lakes_closed_loop.json"
+    }
+  ],
+  "causes": {
+    "MoveAction / tile_effects": {
+      "count": 3746,
+      "traces": [
+        "domination100_lakes",
+        "domination100_pangea",
+        "might100_waterworld"
+      ],
+      "examples": [
+        "tile_effects: g0 s6599 tile_effects @(3,16): mine=[] truth=[3]",
+        "tile_effects: g0 s6599 tile_effects @(4,16): mine=[] truth=[3]",
+        "tile_effects: g0 s51575 tile_effects @(15,6): mine=[] truth=[3]",
+        "tile_effects: g0 s51575 tile_effects @(16,6): mine=[1] truth=[1,3]"
+      ]
+    },
+    "UpdateRoutesAction / untouched_water_route": {
+      "count": 636,
+      "traces": [
+        "domination100_lakes",
+        "long_might_lakes",
+        "long_perfection_continents",
+        "might100_waterworld",
+        "perfection100_archipelago"
+      ],
+      "examples": [
+        "untouched_water_route: g0 s38008 tile (13,9) outside the engine's delta changed: water_route",
+        "untouched_water_route: g0 s38136 tile (13,9) outside the engine's delta changed: water_route",
+        "untouched_water_route: g0 s29357 tile (19,9) outside the engine's delta changed: water_route",
+        "untouched_water_route: g0 s29937 tile (19,9) outside the engine's delta changed: water_route"
+      ]
+    },
+    "TrainAction / tile_effects": {
+      "count": 229,
+      "traces": [
+        "domination100_lakes",
+        "domination100_pangea",
+        "might100_waterworld"
+      ],
+      "examples": [
+        "tile_effects: g0 s5901 tile_effects @(2,19): mine=[] truth=[3]",
+        "tile_effects: g0 s5901 tile_effects @(3,19): mine=[] truth=[3]",
+        "tile_effects: g0 s50742 tile_effects @(16,7): mine=[1] truth=[1,3]",
+        "tile_effects: g0 s50742 tile_effects @(17,7): mine=[] truth=[3]"
+      ]
+    },
+    "KillUnitAction / tile_effects": {
+      "count": 181,
+      "traces": [
+        "domination100_lakes",
+        "domination100_pangea",
+        "might100_waterworld"
+      ],
+      "examples": [
+        "tile_effects: g0 s20976 tile_effects @(11,4): mine=[3] truth=[]",
+        "tile_effects: g0 s20976 tile_effects @(12,4): mine=[3] truth=[]",
+        "tile_effects: g0 s52194 tile_effects @(15,6): mine=[3] truth=[]",
+        "tile_effects: g0 s52194 tile_effects @(16,6): mine=[1,3] truth=[1]"
+      ]
+    },
+    "TrainAction / unit_home": {
+      "count": 64,
+      "traces": [
+        "domination100_lakes",
+        "domination100_pangea",
+        "long_domination_pangea",
+        "long_might_lakes",
+        "perfection100_archipelago",
+        "perfection100_continents"
+      ],
+      "examples": [
+        "unit_home: g0 s18769 unit_details.home @(5,27): mine=5,27 truth=-1,-1",
+        "unit_home: g0 s22324 unit_details.home @(24,9): mine=24,9 truth=-1,-1",
+        "unit_home: g0 s45190 unit_details.home @(17,15): mine=17,15 truth=-1,-1",
+        "unit_home: g0 s17026 unit_details.home @(14,4): mine=14,4 truth=-1,-1"
+      ]
+    },
+    "UpdateRoutesAction / route": {
+      "count": 53,
+      "traces": [
+        "domination100_lakes",
+        "long_might_lakes",
+        "long_perfection_continents",
+        "might100_waterworld",
+        "perfection100_archipelago"
+      ],
+      "examples": [
+        "route: g0 s37991 water_route @(13,9): mine=true truth=false",
+        "route: g0 s28836 water_route @(19,9): mine=false truth=true",
+        "route: g0 s22134 water_route @(16,7): mine=true truth=false",
+        "route: g0 s34788 water_route @(8,7): mine=false truth=true"
+      ]
+    },
+    "FreezeUnitAction / tile_effects": {
+      "count": 49,
+      "traces": [
+        "domination100_pangea",
+        "might100_waterworld"
+      ],
+      "examples": [
+        "tile_effects: g0 s22639 tile_effects @(8,15): mine=[3] truth=[]",
+        "tile_effects: g0 s22639 tile_effects @(9,15): mine=[1,3] truth=[1]",
+        "tile_effects: g0 s6611 tile_effects @(21,3): mine=[3] truth=[]",
+        "tile_effects: g0 s6611 tile_effects @(22,3): mine=[3] truth=[]"
+      ]
+    },
+    "CommandExecute(EndTurnCommand) / tile_effects": {
+      "count": 48,
+      "traces": [
+        "domination100_lakes",
+        "domination100_pangea",
+        "might100_waterworld"
+      ],
+      "examples": [
+        "tile_effects: g0 s23174 tile_effects @(8,15): mine=[] truth=[3]",
+        "tile_effects: g0 s23174 tile_effects @(9,15): mine=[1] truth=[1,3]",
+        "tile_effects: g0 s86173 tile_effects @(4,13): mine=[3,1] truth=[1,3]",
+        "tile_effects: g0 s87342 tile_effects @(3,12): mine=[3,1] truth=[1,3]"
+      ]
+    },
+    "MoveAction / player_relations": {
+      "count": 40,
+      "traces": [
+        "domination100_pangea",
+        "might100_waterworld"
+      ],
+      "examples": []
+    },
+    "RevealAction / exec_error": {
+      "count": 22,
+      "traces": [
+        "domination100_pangea",
+        "long_glory_archipelago",
+        "long_might_lakes",
+        "long_perfection_continents",
+        "might100_waterworld",
+        "perfection100_archipelago",
+        "perfection100_continents"
+      ],
+      "examples": [
+        "exec_error: g0 s8599 Index was outside the bounds of the array.",
+        "exec_error: g0 s24977 Index was outside the bounds of the array.",
+        "exec_error: g0 s27995 Index was outside the bounds of the array.",
+        "exec_error: g0 s47950 Index was outside the bounds of the array."
+      ]
+    },
+    "EatAction / unit_missing": {
+      "count": 10,
+      "traces": [
+        "domination100_lakes",
+        "long_perfection_continents",
+        "might100_waterworld"
+      ],
+      "examples": [
+        "unit_missing: g0 s15493 unit @(17,10): mine=<none> truth={\"unit_id_native\": 700, \"owner\": 16, \"unit_type\": 34, \"hp\": 100, \"promotion_level\": 0, \"is_veteran\": false, \"xp\": 0, \"moved\": true, \"attacked\": true, \"created_turn\": 16, \"x\": 17, \"y\": 10, \"home\": {\"x\": -1, \"y\": -1}, \"prev_end\": {\"x\": 0, \"y\": 0}, \"leader\": 630, \"follower\": 0, \"temp_explorer\": false, \"effects\": [], \"passenger\": null}",
+        "unit_missing: g0 s16654 unit @(18,11): mine=<none> truth={\"unit_id_native\": 774, \"owner\": 16, \"unit_type\": 34, \"hp\": 100, \"promotion_level\": 0, \"is_veteran\": false, \"xp\": 0, \"moved\": true, \"attacked\": true, \"created_turn\": 17, \"x\": 18, \"y\": 11, \"home\": {\"x\": -1, \"y\": -1}, \"prev_end\": {\"x\": 0, \"y\": 0}, \"leader\": 700, \"follower\": 0, \"temp_explorer\": false, \"effects\": [], \"passenger\": null}",
+        "unit_missing: g0 s8471 unit @(19,25): mine=<none> truth={\"unit_id_native\": 412, \"owner\": 16, \"unit_type\": 34, \"hp\": 100, \"promotion_level\": 0, \"is_veteran\": false, \"xp\": 0, \"moved\": true, \"attacked\": true, \"created_turn\": 13, \"x\": 19, \"y\": 25, \"home\": {\"x\": -1, \"y\": -1}, \"prev_end\": {\"x\": 0, \"y\": 0}, \"leader\": 369, \"follower\": 0, \"temp_explorer\": false, \"effects\": [], \"passenger\": null}",
+        "unit_missing: g0 s30946 unit @(24,14): mine=<none> truth={\"unit_id_native\": 1807, \"owner\": 16, \"unit_type\": 34, \"hp\": 100, \"promotion_level\": 0, \"is_veteran\": false, \"xp\": 0, \"moved\": true, \"attacked\": true, \"created_turn\": 40, \"x\": 24, \"y\": 14, \"home\": {\"x\": -1, \"y\": -1}, \"prev_end\": {\"x\": 0, \"y\": 0}, \"leader\": 1759, \"follower\": 0, \"temp_explorer\": false, \"effects\": [], \"passenger\": null}"
+      ]
+    },
+    "EatAction / untouched_unit": {
+      "count": 10,
+      "traces": [
+        "domination100_lakes",
+        "long_perfection_continents",
+        "might100_waterworld"
+      ],
+      "examples": [
+        "untouched_unit: g0 s15493 tile (18,12) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s8471 tile (20,25) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s30946 tile (26,16) outside the engine's delta changed: unit"
+      ]
+    },
+    "UpgradeAction / unit_hp": {
+      "count": 9,
+      "traces": [
+        "domination100_lakes",
+        "long_perfection_continents",
+        "perfection100_continents"
+      ],
+      "examples": [
+        "unit_hp: g0 s10887 unit_details.hp @(5,21): mine=150 truth=140",
+        "unit_hp: g0 s35133 unit_details.hp @(3,15): mine=200 truth=180",
+        "unit_hp: g0 s30087 unit_details.hp @(26,15): mine=100 truth=20",
+        "unit_hp: g0 s34031 unit_details.hp @(27,13): mine=100 truth=90"
+      ]
+    },
+    "RevealAction / passenger_effects": {
+      "count": 8,
+      "traces": [
+        "domination100_lakes",
+        "domination100_pangea",
+        "perfection100_continents"
+      ],
+      "examples": [
+        "passenger_effects: g0 s27900 unit_details.passenger.effects @(26,7): mine=[3] truth=[]",
+        "passenger_effects: g0 s45751 unit_details.passenger.effects @(9,24): mine=[3] truth=[]",
+        "passenger_effects: g0 s33748 unit_details.passenger.effects @(23,20): mine=[3] truth=[]",
+        "passenger_effects: g0 s41062 unit_details.passenger.effects @(24,26): mine=[3] truth=[]"
+      ]
+    },
+    "HideAction / passenger_effects": {
+      "count": 6,
+      "traces": [
+        "domination100_lakes",
+        "long_might_lakes",
+        "perfection100_continents"
+      ],
+      "examples": [
+        "passenger_effects: g0 s28588 unit_details.passenger.effects @(26,7): mine=[] truth=[3]",
+        "passenger_effects: g0 s34511 unit_details.passenger.effects @(23,20): mine=[] truth=[3]",
+        "passenger_effects: g0 s61273 unit_details.passenger.effects @(13,8): mine=[] truth=[3]",
+        "passenger_effects: g0 s87729 unit_details.passenger.effects @(13,2): mine=[] truth=[3]"
+      ]
+    },
+    "HealAction / unit_hp": {
+      "count": 5,
+      "traces": [
+        "long_domination_pangea",
+        "perfection100_continents"
+      ],
+      "examples": [
+        "unit_hp: g0 s22218 unit_details.hp @(20,9): mine=120 truth=100",
+        "unit_hp: g0 s22224 unit_details.hp @(19,10): mine=110 truth=100",
+        "unit_hp: g0 s34077 unit_details.hp @(19,25): mine=110 truth=100",
+        "unit_hp: g0 s83973 unit_details.hp @(4,5): mine=120 truth=100"
+      ]
+    },
+    "CommandExecute(AttackCommand) / untouched_unit": {
+      "count": 4,
+      "traces": [
+        "domination100_pangea",
+        "glory_dryland"
+      ],
+      "examples": [
+        "untouched_unit: g0 s12426 tile (20,11) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s13042 tile (19,8) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s9262 tile (7,6) outside the engine's delta changed: unit"
+      ]
+    },
+    "CommandExecute(AttackCommand) / unit_moved": {
+      "count": 3,
+      "traces": [
+        "long_might_lakes",
+        "perfection100_archipelago"
+      ],
+      "examples": [
+        "unit_moved: g0 s43186 unit_details.moved @(17,16): mine=true truth=false",
+        "unit_moved: g0 s44890 unit_details.moved @(17,16): mine=true truth=false",
+        "unit_moved: g0 s29474 unit_details.moved @(10,27): mine=true truth=false"
+      ]
+    },
+    "CommandExecute(AttackCommand) / unit_attacked": {
+      "count": 2,
+      "traces": [
+        "domination100_pangea"
+      ],
+      "examples": []
+    },
+    "PromoteAction / unit_hp": {
+      "count": 2,
+      "traces": [
+        "domination100_pangea",
+        "long_glory_archipelago"
+      ],
+      "examples": [
+        "unit_hp: g0 s66426 unit_details.hp @(8,7): mine=150 truth=200",
+        "unit_hp: g0 s31770 unit_details.hp @(20,22): mine=150 truth=200"
+      ]
+    },
+    "CommandExecute(AttackCommand) / player_relations": {
+      "count": 1,
+      "traces": [
+        "long_domination_pangea"
+      ],
+      "examples": [
+        "player_relations: g0 s5795 players[10].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 7 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 8, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 5, EmbassyBuildTurn = -100, PreviousAttackTurn = 8 }"
+      ]
+    },
+    "MoveAction / unit_attacked": {
+      "count": 1,
+      "traces": [
+        "long_might_lakes"
+      ],
+      "examples": [
+        "unit_attacked: g0 s67499 unit_details.attacked @(18,23): mine=true truth=false"
+      ]
+    },
+    "EmbarkAction / unit_effects": {
+      "count": 1,
+      "traces": [
+        "long_might_lakes"
+      ],
+      "examples": [
+        "unit_effects: g0 s87153 unit_details.effects @(13,2): mine=[3] truth=[]"
+      ]
+    }
+  },
+  "actions": 681945,
+  "passed": false,
+  "scope": "Action-level replay of the shipped engine's own AI games (16 tribes, 30x30, Crazy) through the independent Core; compares the recorded fields after every action."
+}

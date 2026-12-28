@@ -1,0 +1,67 @@
+{
+  "cells": {
+    "duel16": {
+      "size": 16,
+      "bots": 1,
+      "mode": 2,
+      "turns": 60
+    },
+    "ffa4_14": {
+      "size": 14,
+      "bots": 3,
+      "mode": 2,
+      "turns": 60
+    },
+    "ffa6_18": {
+      "size": 18,
+      "bots": 5,
+      "mode": 2,
+      "turns": 75
+    }
+  },
+  "games_per_cell": 24,
+  "difficulty": 3,
+  "tribes": "all",
+  "seed": 20261008,
+  "temperature": 0.5,
+  "models": [
+    {
+      "name": "A18_m0.1",
+      "model": "models/league/mainA_g18.pt",
+      "search": {
+        "k": 8,
+        "margin": 0.1,
+        "personas": 0.3,
+        "search_temperature": 1.0,
+        "range_score": 0.625,
+        "cells": {
+          "duel16": {
+            "score": 0.9166666666666666,
+            "lo": 0.741507847985494,
+            "hi": 0.9768416721570266,
+            "games": 24,
+            "wins": 22,
+            "conquest": 0.875
+          },
+          "ffa4_14": {
+            "score": 0.5833333333333334,
+            "lo": 0.3883433764938864,
+            "hi": 0.7553265275346177,
+            "games": 24,
+            "wins": 14,
+            "conquest": 0.9583333333333334
+          },
+          "ffa6_18": {
+            "score": 0.375,
+            "lo": 0.21159133433631458,
+            "hi": 0.5729038096209293,
+            "games": 24,
+            "wins": 9,
+            "conquest": 0.875
+          }
+        },
+        "seconds": 3623
+      }
+    }
+  ]
+}

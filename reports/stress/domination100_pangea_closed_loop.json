@@ -1,0 +1,1186 @@
+{
+  "parity_rate": 0.06556866928941343,
+  "first_divergence": {
+    "0": "action 5901 (seq 5901, TrainAction): tile_effects: tile_effects @(2,19): mine=[] truth=[3]"
+  },
+  "actions_per_game": {
+    "0": 89982
+  },
+  "by_type": {
+    "CommandExecute(MoveCommand)": {
+      "diff_kinds": {
+        "untouched_tile_effects": 223008,
+        "tile_effects": 479,
+        "player_relations": 13184,
+        "untouched_unit": 5257,
+        "unit_home": 16,
+        "sequence": 6959,
+        "untouched_passenger": 61,
+        "unit_hp": 3,
+        "passenger_hp": 1
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6019 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6019 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6019 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 13431,
+      "ok": 313,
+      "diverged": 13118,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "MoveAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 248212,
+        "tile_effects": 1904,
+        "player_relations": 14782,
+        "untouched_unit": 6015,
+        "unit_home": 18,
+        "unit_attacked": 4,
+        "sequence": 7843,
+        "untouched_passenger": 69,
+        "unit_hp": 4,
+        "passenger_hp": 1
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6020 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6020 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6020 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 15061,
+      "ok": 351,
+      "diverged": 14710,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "TrainAction": {
+      "diff_kinds": {
+        "tile_effects": 126,
+        "untouched_tile_effects": 53529,
+        "player_relations": 3460,
+        "unit_home": 14,
+        "untouched_unit": 1510,
+        "sequence": 1823,
+        "untouched_passenger": 19
+      },
+      "examples": [
+        "tile_effects: g0 s5901 tile_effects @(2,19): mine=[] truth=[3]",
+        "tile_effects: g0 s5901 tile_effects @(3,19): mine=[] truth=[3]",
+        "tile_effects: g0 s5901 tile_effects @(4,19): mine=[] truth=[3]"
+      ],
+      "total": 3506,
+      "ok": 114,
+      "diverged": 3392,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "IncreaseScoreAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 228734,
+        "player_relations": 10315,
+        "untouched_unit": 5829,
+        "sequence": 4652,
+        "untouched_passenger": 40
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s5902 tile (2,19) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s5902 tile (3,19) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s5902 tile (4,19) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 13076,
+      "ok": 2053,
+      "diverged": 11023,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(EndTurnCommand)": {
+      "diff_kinds": {
+        "tile_effects": 691,
+        "untouched_tile_effects": 14713,
+        "player_relations": 602,
+        "unit_home": 39,
+        "untouched_unit": 297,
+        "sequence": 224,
+        "untouched_passenger": 2,
+        "unit_hp": 10,
+        "passenger_hp": 6
+      },
+      "examples": [
+        "tile_effects: g0 s6010 tile_effects @(4,21): mine=[] truth=[3]",
+        "untouched_tile_effects: g0 s6010 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6010 tile (6,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 765,
+      "ok": 129,
+      "diverged": 636,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "EndTurnAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 17265,
+        "player_relations": 693,
+        "untouched_unit": 388,
+        "unit_home": 4,
+        "sequence": 271,
+        "untouched_passenger": 2
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6011 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6011 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6011 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 870,
+      "ok": 137,
+      "diverged": 733,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "StartTurnAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 15,
+      "ok": 15,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BuildAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 27388,
+        "tile_effects": 30,
+        "player_relations": 930,
+        "untouched_unit": 423,
+        "sequence": 198
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s5903 tile (2,19) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s5903 tile (3,19) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s5903 tile (4,19) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 979,
+      "ok": 79,
+      "diverged": 900,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DestroyResourceAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 5395,
+        "tile_effects": 10,
+        "player_relations": 137,
+        "untouched_unit": 98,
+        "unit_home": 1,
+        "sequence": 28
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s5904 tile (2,19) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s5904 tile (3,19) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s5904 tile (4,19) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 197,
+      "ok": 47,
+      "diverged": 150,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "IncreasePopulationAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 38908,
+        "tile_effects": 38,
+        "player_relations": 1348,
+        "untouched_unit": 660,
+        "sequence": 339,
+        "unit_home": 4,
+        "untouched_passenger": 2
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s5905 tile (2,19) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s5905 tile (3,19) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s5905 tile (4,19) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 1432,
+      "ok": 107,
+      "diverged": 1325,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CityLevelUpAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 7872,
+        "player_relations": 224,
+        "tile_effects": 9,
+        "untouched_unit": 140,
+        "sequence": 36
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s5906 tile (2,19) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s5906 tile (3,19) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s5906 tile (4,19) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 266,
+      "ok": 37,
+      "diverged": 229,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CityRewardAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 7872,
+        "player_relations": 224,
+        "tile_effects": 9,
+        "untouched_unit": 140,
+        "sequence": 36
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s5907 tile (2,19) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s5907 tile (3,19) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s5907 tile (4,19) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 266,
+      "ok": 37,
+      "diverged": 229,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExploreAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 74235,
+        "tile_effects": 77,
+        "player_relations": 2218,
+        "untouched_unit": 1931,
+        "sequence": 692,
+        "unit_hp": 1
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s5908 tile (2,19) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s5908 tile (3,19) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s5908 tile (4,19) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 4208,
+      "ok": 1387,
+      "diverged": 2821,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "MeetAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 2363,
+        "player_relations": 24,
+        "untouched_unit": 55
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6307 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6307 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6307 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 163,
+      "ok": 93,
+      "diverged": 70,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "IncreaseCurrencyAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 118309,
+        "player_relations": 7171,
+        "untouched_unit": 3264,
+        "sequence": 3830,
+        "untouched_passenger": 34
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6012 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6012 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6012 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 7486,
+      "ok": 312,
+      "diverged": 7174,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ModifyProductionAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 741,
+        "tile_effects": 2,
+        "player_relations": 16,
+        "untouched_unit": 21
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s7147 tile (3,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s7147 tile (4,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s7147 tile (5,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 30,
+      "ok": 12,
+      "diverged": 18,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ResearchAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 4937,
+        "player_relations": 94,
+        "untouched_unit": 100,
+        "sequence": 1
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6108 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6108 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6108 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 250,
+      "ok": 117,
+      "diverged": 133,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "FreezeTileAction": {
+      "diff_kinds": {
+        "player_relations": 566,
+        "untouched_tile_effects": 10835,
+        "untouched_unit": 248,
+        "tile_effects": 21,
+        "sequence": 288
+      },
+      "examples": [
+        "player_relations: g0 s10019 players[2].relations[13]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 11, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 8, EmbassyBuildTurn = -100, PreviousAttackTurn = 12 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 12, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 8, EmbassyBuildTurn = -100, PreviousAttackTurn = 12 }",
+        "untouched_tile_effects: g0 s10019 tile (5,11) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s10019 tile (6,11) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 606,
+      "ok": 58,
+      "diverged": 548,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(StayCommand)": {
+      "diff_kinds": {
+        "untouched_tile_effects": 8691,
+        "player_relations": 666,
+        "untouched_unit": 299,
+        "tile_effects": 10,
+        "sequence": 413,
+        "untouched_passenger": 2
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6122 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6122 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6122 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 700,
+      "ok": 10,
+      "diverged": 690,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ImprovementLevelUpAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 16065,
+        "player_relations": 1192,
+        "untouched_unit": 401,
+        "tile_effects": 8,
+        "sequence": 661,
+        "untouched_passenger": 9,
+        "unit_hp": 1
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6913 tile (3,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6913 tile (4,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6913 tile (5,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 1157,
+      "ok": 8,
+      "diverged": 1149,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(AttackCommand)": {
+      "diff_kinds": {
+        "untouched_tile_effects": 85115,
+        "player_relations": 5194,
+        "untouched_unit": 2253,
+        "tile_effects": 125,
+        "unit_home": 7,
+        "unit_attacked": 2,
+        "untouched_passenger": 31,
+        "sequence": 2692,
+        "unit_hp": 5,
+        "passenger_hp": 4
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6015 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6015 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6015 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 5255,
+      "ok": 80,
+      "diverged": 5175,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "AttackAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 117005,
+        "tile_effects": 265,
+        "player_relations": 7318,
+        "untouched_unit": 3224,
+        "unit_attacked": 5,
+        "unit_home": 18,
+        "passenger_effects": 3,
+        "sequence": 3941,
+        "untouched_passenger": 45,
+        "unit_hp": 3,
+        "passenger_hp": 1
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6016 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6016 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6016 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 7418,
+      "ok": 126,
+      "diverged": 7292,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(CaptureCommand)": {
+      "diff_kinds": {
+        "untouched_tile_effects": 3124,
+        "player_relations": 118,
+        "tile_effects": 5,
+        "untouched_unit": 75,
+        "unit_home": 4,
+        "sequence": 58,
+        "untouched_passenger": 1,
+        "unit_hp": 1
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6654 tile (3,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6654 tile (4,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6654 tile (5,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 158,
+      "ok": 27,
+      "diverged": 131,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CaptureCityAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 3267,
+        "tile_effects": 74,
+        "player_relations": 122,
+        "untouched_unit": 81,
+        "unit_home": 5,
+        "sequence": 58,
+        "untouched_passenger": 1,
+        "unit_hp": 1
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6655 tile (3,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6655 tile (4,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6655 tile (5,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 165,
+      "ok": 28,
+      "diverged": 137,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ClimateChangeAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 10157,
+        "untouched_unit": 219,
+        "player_relations": 561,
+        "tile_effects": 14,
+        "sequence": 298,
+        "untouched_passenger": 8
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s7629 tile (3,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s7629 tile (4,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s7629 tile (5,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 573,
+      "ok": 27,
+      "diverged": 546,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "FreezeUnitAction": {
+      "diff_kinds": {
+        "player_relations": 66,
+        "untouched_tile_effects": 2824,
+        "untouched_unit": 18,
+        "tile_effects": 13,
+        "sequence": 10
+      },
+      "examples": [
+        "player_relations: g0 s18260 players[1].relations[2]: mine=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 17, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 17, EmbassyBuildTurn = -100, PreviousAttackTurn = 21 }",
+        "player_relations: g0 s18260 players[2].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 20, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 20, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "untouched_tile_effects: g0 s18260 tile (7,0) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 62,
+      "ok": 4,
+      "diverged": 58,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "KillUnitAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 46084,
+        "player_relations": 3180,
+        "untouched_unit": 1338,
+        "tile_effects": 68,
+        "sequence": 1815,
+        "untouched_passenger": 22
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6017 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6017 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6017 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 3216,
+      "ok": 43,
+      "diverged": 3173,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DecreaseScoreAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 81612,
+        "player_relations": 4895,
+        "untouched_unit": 2327,
+        "sequence": 2832,
+        "untouched_passenger": 34
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6018 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6018 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6018 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 5098,
+      "ok": 71,
+      "diverged": 5027,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "EmbarkAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 3464,
+        "player_relations": 474,
+        "untouched_unit": 192,
+        "tile_effects": 2,
+        "sequence": 360,
+        "untouched_passenger": 1,
+        "unit_hp": 1,
+        "passenger_hp": 1
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6190 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6190 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6190 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 488,
+      "ok": 8,
+      "diverged": 480,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExamineRuinsAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 453,
+        "tile_effects": 13,
+        "player_relations": 8,
+        "untouched_unit": 14
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6025 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6025 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6025 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 23,
+      "ok": 10,
+      "diverged": 13,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "PromoteAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 2980,
+        "untouched_unit": 88,
+        "player_relations": 226,
+        "tile_effects": 5,
+        "sequence": 130,
+        "untouched_passenger": 3,
+        "unit_hp": 1
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s8062 tile (6,13) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s8062 tile (7,13) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s8062 tile (8,13) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 224,
+      "ok": 6,
+      "diverged": 218,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "UpdateRoutesAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 3641,
+        "tile_effects": 50,
+        "player_relations": 176,
+        "untouched_unit": 64,
+        "sequence": 77,
+        "untouched_passenger": 1,
+        "unit_hp": 1
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6988 tile (3,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6988 tile (4,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6988 tile (5,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 171,
+      "ok": 8,
+      "diverged": 163,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExpandCityAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 1349,
+        "player_relations": 40,
+        "untouched_unit": 21,
+        "tile_effects": 2,
+        "sequence": 10
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6073 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6073 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6073 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 45,
+      "ok": 3,
+      "diverged": 42,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DisembarkAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 1932,
+        "player_relations": 224,
+        "untouched_unit": 108,
+        "sequence": 165,
+        "untouched_passenger": 2,
+        "unit_hp": 1
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6215 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6215 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6215 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 231,
+      "ok": 4,
+      "diverged": 227,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "UpgradeAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 1761,
+        "untouched_unit": 128,
+        "player_relations": 334,
+        "sequence": 280,
+        "untouched_passenger": 1,
+        "unit_hp": 2,
+        "passenger_hp": 1
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6199 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6199 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6199 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 342,
+      "ok": 5,
+      "diverged": 337,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "HealAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 6597,
+        "player_relations": 349,
+        "untouched_unit": 165,
+        "tile_effects": 13,
+        "sequence": 161,
+        "untouched_passenger": 1
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6197 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6197 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6197 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 365,
+      "ok": 6,
+      "diverged": 359,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "RecoverAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 6597,
+        "player_relations": 349,
+        "untouched_unit": 165,
+        "tile_effects": 13,
+        "sequence": 161,
+        "untouched_passenger": 1
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6198 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6198 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6198 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 365,
+      "ok": 6,
+      "diverged": 359,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "HideAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 1589,
+        "player_relations": 130,
+        "untouched_unit": 32,
+        "tile_effects": 1,
+        "sequence": 68
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s8279 tile (6,13) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s8279 tile (7,13) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s8279 tile (8,13) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 141,
+      "ok": 1,
+      "diverged": 140,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "RevealAction": {
+      "diff_kinds": {
+        "untouched_unit": 29,
+        "untouched_tile_effects": 268,
+        "player_relations": 52,
+        "passenger_effects": 2,
+        "exec_error": 4,
+        "sequence": 39,
+        "untouched_passenger": 3
+      },
+      "examples": [
+        "untouched_unit: g0 s10723 tile (19,2) outside the engine's delta changed: unit",
+        "untouched_tile_effects: g0 s10723 tile (6,10) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s10723 tile (7,10) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 58,
+      "ok": 1,
+      "diverged": 53,
+      "unchecked_only": 0,
+      "exec_errors": 4
+    },
+    "ConnectCityAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 2210,
+        "tile_effects": 7,
+        "player_relations": 102,
+        "untouched_unit": 64,
+        "sequence": 28,
+        "untouched_passenger": 1
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6989 tile (3,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6989 tile (4,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6989 tile (5,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 89,
+      "ok": 3,
+      "diverged": 86,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(BreakIceCommand)": {
+      "diff_kinds": {
+        "untouched_tile_effects": 290,
+        "player_relations": 23,
+        "sequence": 13,
+        "untouched_unit": 9,
+        "untouched_passenger": 1
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6434 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6434 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6434 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 28,
+      "ok": 4,
+      "diverged": 24,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BreakIceAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 354,
+        "player_relations": 25,
+        "sequence": 15,
+        "untouched_unit": 9,
+        "untouched_passenger": 1
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6435 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6435 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6435 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 42,
+      "ok": 12,
+      "diverged": 30,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "PeaceRequestResponseAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 663,
+        "player_relations": 20,
+        "untouched_unit": 10
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s7411 tile (3,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s7411 tile (4,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s7411 tile (5,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 18,
+      "ok": 1,
+      "diverged": 17,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BreakPeaceAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 80,
+        "player_relations": 4,
+        "untouched_unit": 5,
+        "sequence": 3
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6322 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6322 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6322 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 5,
+      "ok": 0,
+      "diverged": 5,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExplodeUnitAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 194,
+        "untouched_unit": 4,
+        "player_relations": 1
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6520 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6520 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6520 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 7,
+      "ok": 0,
+      "diverged": 7,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "PoisonUnitAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 489,
+        "untouched_unit": 12,
+        "player_relations": 12,
+        "sequence": 7
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6526 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6526 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6526 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 24,
+      "ok": 0,
+      "diverged": 24,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CreateResourceAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 501,
+        "player_relations": 16,
+        "untouched_unit": 12,
+        "sequence": 3
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s6527 tile (5,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6527 tile (6,16) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s6527 tile (7,16) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 18,
+      "ok": 0,
+      "diverged": 18,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "InfiltrateAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 983,
+        "player_relations": 78,
+        "untouched_unit": 39,
+        "sequence": 43
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s9116 tile (3,13) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s9116 tile (4,13) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s9116 tile (5,13) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 80,
+      "ok": 0,
+      "diverged": 80,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "InfiltrationRewardAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 983,
+        "player_relations": 78,
+        "untouched_unit": 39,
+        "sequence": 43
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s9117 tile (3,13) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s9117 tile (4,13) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s9117 tile (5,13) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 80,
+      "ok": 0,
+      "diverged": 80,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DisconnectCityAction": {
+      "diff_kinds": {
+        "untouched_unit": 21,
+        "untouched_tile_effects": 542,
+        "tile_effects": 1,
+        "player_relations": 40,
+        "sequence": 31
+      },
+      "examples": [
+        "untouched_unit: g0 s10265 tile (19,2) outside the engine's delta changed: unit",
+        "untouched_tile_effects: g0 s10265 tile (6,10) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s10265 tile (7,10) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 42,
+      "ok": 0,
+      "diverged": 42,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DecreasePopulationAction": {
+      "diff_kinds": {
+        "untouched_unit": 90,
+        "untouched_tile_effects": 3437,
+        "tile_effects": 1,
+        "player_relations": 217,
+        "sequence": 146,
+        "unit_home": 2
+      },
+      "examples": [
+        "untouched_unit: g0 s10266 tile (19,2) outside the engine's delta changed: unit",
+        "untouched_tile_effects: g0 s10266 tile (6,10) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s10266 tile (7,10) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 218,
+      "ok": 0,
+      "diverged": 218,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "WipePlayerAction": {
+      "diff_kinds": {
+        "untouched_unit": 12,
+        "untouched_tile_effects": 496,
+        "player_relations": 10,
+        "sequence": 1
+      },
+      "examples": [
+        "untouched_unit: g0 s10701 tile (19,2) outside the engine's delta changed: unit",
+        "untouched_tile_effects: g0 s10701 tile (6,10) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s10701 tile (7,10) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 12,
+      "ok": 0,
+      "diverged": 12,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DisbandUnitAction": {
+      "diff_kinds": {
+        "untouched_unit": 10,
+        "untouched_tile_effects": 408,
+        "player_relations": 7,
+        "sequence": 2
+      },
+      "examples": [
+        "untouched_unit: g0 s10702 tile (19,2) outside the engine's delta changed: unit",
+        "untouched_tile_effects: g0 s10702 tile (6,10) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s10702 tile (7,10) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 10,
+      "ok": 0,
+      "diverged": 10,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BuildRoadAction": {
+      "diff_kinds": {
+        "untouched_unit": 35,
+        "untouched_tile_effects": 1883,
+        "player_relations": 74,
+        "sequence": 7
+      },
+      "examples": [
+        "untouched_unit: g0 s10793 tile (19,2) outside the engine's delta changed: unit",
+        "untouched_tile_effects: g0 s10793 tile (6,10) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s10793 tile (7,10) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 65,
+      "ok": 0,
+      "diverged": 65,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ImprovementLevelDownAction": {
+      "diff_kinds": {
+        "player_relations": 203,
+        "untouched_unit": 71,
+        "untouched_tile_effects": 3824,
+        "sequence": 129
+      },
+      "examples": [
+        "player_relations: g0 s11497 players[2].relations[10]: mine=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 9, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 14, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 9, EmbassyBuildTurn = -100, PreviousAttackTurn = 14 }",
+        "player_relations: g0 s11497 players[10].relations[2]: mine=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 1, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 1, EmbassyBuildTurn = -100, PreviousAttackTurn = 14 }",
+        "untouched_unit: g0 s11497 tile (19,2) outside the engine's delta changed: unit"
+      ],
+      "total": 202,
+      "ok": 0,
+      "diverged": 202,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "EstablishEmbassyAction": {
+      "diff_kinds": {
+        "untouched_unit": 7,
+        "untouched_tile_effects": 583,
+        "player_relations": 14,
+        "sequence": 1
+      },
+      "examples": [
+        "untouched_unit: g0 s13114 tile (20,4) outside the engine's delta changed: unit",
+        "untouched_tile_effects: g0 s13114 tile (7,5) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s13114 tile (8,5) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 16,
+      "ok": 0,
+      "diverged": 16,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(FreezeAreaCommand)": {
+      "diff_kinds": {
+        "untouched_tile_effects": 1162,
+        "untouched_unit": 65,
+        "player_relations": 104,
+        "tile_effects": 1,
+        "sequence": 72
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s16401 tile (9,1) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s16401 tile (10,1) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s16401 tile (11,1) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 103,
+      "ok": 0,
+      "diverged": 103,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DestroyEmbassyAction": {
+      "diff_kinds": {
+        "untouched_tile_effects": 270,
+        "untouched_unit": 10,
+        "player_relations": 12,
+        "sequence": 9
+      },
+      "examples": [
+        "untouched_tile_effects: g0 s17240 tile (8,0) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s17240 tile (9,0) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s17240 tile (10,0) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 14,
+      "ok": 0,
+      "diverged": 14,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "FloodTileAction": {
+      "diff_kinds": {
+        "player_relations": 12,
+        "untouched_tile_effects": 700,
+        "untouched_unit": 9,
+        "tile_effects": 5
+      },
+      "examples": [
+        "player_relations: g0 s17702 players[1].relations[2]: mine=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 17, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 17, EmbassyBuildTurn = -100, PreviousAttackTurn = 21 }",
+        "player_relations: g0 s17702 players[2].relations[1]: mine=DiplomacyRelation { State = 0, LastAttackTurn = -100, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 20, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 21, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 20, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 }",
+        "untouched_tile_effects: g0 s17702 tile (7,0) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 13,
+      "ok": 0,
+      "diverged": 13,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ChangeCityConnectionAction": {
+      "diff_kinds": {
+        "player_relations": 34,
+        "untouched_tile_effects": 260,
+        "untouched_unit": 11,
+        "sequence": 27,
+        "unit_home": 2,
+        "unit_hp": 1
+      },
+      "examples": [
+        "player_relations: g0 s20445 players[2].relations[8]: mine=DiplomacyRelation { State = 0, LastAttackTurn = 24, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 3, EmbassyBuildTurn = -100, PreviousAttackTurn = -100 } truth=DiplomacyRelation { State = 0, LastAttackTurn = 24, EmbassyLevel = 0, LastPeaceBrokenTurn = -100, FirstMeet = 3, EmbassyBuildTurn = -100, PreviousAttackTurn = 23 }",
+        "untouched_tile_effects: g0 s20445 tile (8,3) outside the engine's delta changed: tile_effects",
+        "untouched_tile_effects: g0 s20445 tile (9,3) outside the engine's delta changed: tile_effects"
+      ],
+      "total": 34,
+      "ok": 0,
+      "diverged": 34,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    }
+  },
+  "trace": "traces/stress/domination100_pangea.jsonl",
+  "games": 1,
+  "actions": 89982,
+  "ok": 5900,
+  "diverged": 84078,
+  "unchecked_only": 0,
+  "exec_errors": 4
+}

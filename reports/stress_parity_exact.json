@@ -1,0 +1,413 @@
+{
+  "target": {
+    "client": "2.17.3.16375",
+    "rules": 123,
+    "data": 28
+  },
+  "runs": [
+    {
+      "trace": "traces/stress/perfection100_continents.jsonl",
+      "mode": "resync",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 37,
+        "is_over": true,
+        "winner": 6,
+        "records": 31314
+      },
+      "actions": 31314,
+      "ok": 31314,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1,
+      "first_divergence": {},
+      "seconds": 19.4,
+      "report": "reports/stress_exact/perfection100_continents_resync.json"
+    },
+    {
+      "trace": "traces/stress/perfection100_continents.jsonl",
+      "mode": "closed_loop",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 37,
+        "is_over": true,
+        "winner": 6,
+        "records": 31314
+      },
+      "actions": 31314,
+      "ok": 31314,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1,
+      "first_divergence": {},
+      "seconds": 15.7,
+      "report": "reports/stress_exact/perfection100_continents_closed_loop.json"
+    },
+    {
+      "trace": "traces/stress/perfection100_archipelago.jsonl",
+      "mode": "resync",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 56,
+        "is_over": true,
+        "winner": 2,
+        "records": 51003
+      },
+      "actions": 51003,
+      "ok": 51003,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1,
+      "first_divergence": {},
+      "seconds": 33.2,
+      "report": "reports/stress_exact/perfection100_archipelago_resync.json"
+    },
+    {
+      "trace": "traces/stress/perfection100_archipelago.jsonl",
+      "mode": "closed_loop",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 56,
+        "is_over": true,
+        "winner": 2,
+        "records": 51003
+      },
+      "actions": 51003,
+      "ok": 51003,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1,
+      "first_divergence": {},
+      "seconds": 26.7,
+      "report": "reports/stress_exact/perfection100_archipelago_closed_loop.json"
+    },
+    {
+      "trace": "traces/stress/domination100_pangea.jsonl",
+      "mode": "resync",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 100,
+        "is_over": false,
+        "winner": null,
+        "records": 89998
+      },
+      "actions": 89998,
+      "ok": 89998,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1,
+      "first_divergence": {},
+      "seconds": 53.2,
+      "report": "reports/stress_exact/domination100_pangea_resync.json"
+    },
+    {
+      "trace": "traces/stress/domination100_pangea.jsonl",
+      "mode": "closed_loop",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 100,
+        "is_over": false,
+        "winner": null,
+        "records": 89998
+      },
+      "actions": 89998,
+      "ok": 89998,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1,
+      "first_divergence": {},
+      "seconds": 40.9,
+      "report": "reports/stress_exact/domination100_pangea_closed_loop.json"
+    },
+    {
+      "trace": "traces/stress/domination100_lakes.jsonl",
+      "mode": "resync",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 100,
+        "is_over": false,
+        "winner": null,
+        "records": 91161
+      },
+      "actions": 91161,
+      "ok": 91161,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1,
+      "first_divergence": {},
+      "seconds": 56.0,
+      "report": "reports/stress_exact/domination100_lakes_resync.json"
+    },
+    {
+      "trace": "traces/stress/domination100_lakes.jsonl",
+      "mode": "closed_loop",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 100,
+        "is_over": false,
+        "winner": null,
+        "records": 91161
+      },
+      "actions": 91161,
+      "ok": 91161,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1,
+      "first_divergence": {},
+      "seconds": 43.1,
+      "report": "reports/stress_exact/domination100_lakes_closed_loop.json"
+    },
+    {
+      "trace": "traces/stress/glory_dryland.jsonl",
+      "mode": "resync",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 21,
+        "is_over": true,
+        "winner": 11,
+        "records": 20173
+      },
+      "actions": 20173,
+      "ok": 20173,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1,
+      "first_divergence": {},
+      "seconds": 12.1,
+      "report": "reports/stress_exact/glory_dryland_resync.json"
+    },
+    {
+      "trace": "traces/stress/glory_dryland.jsonl",
+      "mode": "closed_loop",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 21,
+        "is_over": true,
+        "winner": 11,
+        "records": 20173
+      },
+      "actions": 20173,
+      "ok": 20173,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1,
+      "first_divergence": {},
+      "seconds": 9.4,
+      "report": "reports/stress_exact/glory_dryland_closed_loop.json"
+    },
+    {
+      "trace": "traces/stress/might100_waterworld.jsonl",
+      "mode": "resync",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 48,
+        "is_over": true,
+        "winner": 2,
+        "records": 32004
+      },
+      "actions": 32004,
+      "ok": 32004,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1,
+      "first_divergence": {},
+      "seconds": 20.7,
+      "report": "reports/stress_exact/might100_waterworld_resync.json"
+    },
+    {
+      "trace": "traces/stress/might100_waterworld.jsonl",
+      "mode": "closed_loop",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 48,
+        "is_over": true,
+        "winner": 2,
+        "records": 32004
+      },
+      "actions": 32004,
+      "ok": 32004,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1,
+      "first_divergence": {},
+      "seconds": 16.9,
+      "report": "reports/stress_exact/might100_waterworld_closed_loop.json"
+    },
+    {
+      "trace": "traces/stress/long_perfection_continents.jsonl",
+      "mode": "resync",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 120,
+        "is_over": false,
+        "winner": null,
+        "records": 98161
+      },
+      "actions": 98161,
+      "ok": 98161,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1,
+      "first_divergence": {},
+      "seconds": 61.9,
+      "report": "reports/stress_exact/long_perfection_continents_resync.json"
+    },
+    {
+      "trace": "traces/stress/long_perfection_continents.jsonl",
+      "mode": "closed_loop",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 120,
+        "is_over": false,
+        "winner": null,
+        "records": 98161
+      },
+      "actions": 98161,
+      "ok": 98161,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1,
+      "first_divergence": {},
+      "seconds": 49.1,
+      "report": "reports/stress_exact/long_perfection_continents_closed_loop.json"
+    },
+    {
+      "trace": "traces/stress/long_domination_pangea.jsonl",
+      "mode": "resync",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 120,
+        "is_over": false,
+        "winner": null,
+        "records": 101962
+      },
+      "actions": 101962,
+      "ok": 101962,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1,
+      "first_divergence": {},
+      "seconds": 58.9,
+      "report": "reports/stress_exact/long_domination_pangea_resync.json"
+    },
+    {
+      "trace": "traces/stress/long_domination_pangea.jsonl",
+      "mode": "closed_loop",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 120,
+        "is_over": false,
+        "winner": null,
+        "records": 101962
+      },
+      "actions": 101962,
+      "ok": 101962,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1,
+      "first_divergence": {},
+      "seconds": 45.2,
+      "report": "reports/stress_exact/long_domination_pangea_closed_loop.json"
+    },
+    {
+      "trace": "traces/stress/long_glory_archipelago.jsonl",
+      "mode": "resync",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 66,
+        "is_over": true,
+        "winner": 2,
+        "records": 58021
+      },
+      "actions": 58021,
+      "ok": 58021,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1,
+      "first_divergence": {},
+      "seconds": 41.5,
+      "report": "reports/stress_exact/long_glory_archipelago_resync.json"
+    },
+    {
+      "trace": "traces/stress/long_glory_archipelago.jsonl",
+      "mode": "closed_loop",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 66,
+        "is_over": true,
+        "winner": 2,
+        "records": 58021
+      },
+      "actions": 58021,
+      "ok": 58021,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1,
+      "first_divergence": {},
+      "seconds": 33.3,
+      "report": "reports/stress_exact/long_glory_archipelago_closed_loop.json"
+    },
+    {
+      "trace": "traces/stress/long_might_lakes.jsonl",
+      "mode": "resync",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 120,
+        "is_over": false,
+        "winner": null,
+        "records": 108276
+      },
+      "actions": 108276,
+      "ok": 108276,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1,
+      "first_divergence": {},
+      "seconds": 62.0,
+      "report": "reports/stress_exact/long_might_lakes_resync.json"
+    },
+    {
+      "trace": "traces/stress/long_might_lakes.jsonl",
+      "mode": "closed_loop",
+      "end": {
+        "kind": "end",
+        "game": 0,
+        "turn": 120,
+        "is_over": false,
+        "winner": null,
+        "records": 108276
+      },
+      "actions": 108276,
+      "ok": 108276,
+      "diverged": 0,
+      "exec_errors": 0,
+      "parity_rate": 1,
+      "first_divergence": {},
+      "seconds": 48.3,
+      "report": "reports/stress_exact/long_might_lakes_closed_loop.json"
+    }
+  ],
+  "causes": {},
+  "actions": 682073,
+  "passed": true,
+  "scope": "Action-level replay of the shipped engine's own AI games (16 tribes, 30x30, Crazy) through the independent Core; compares the recorded fields after every action."
+}

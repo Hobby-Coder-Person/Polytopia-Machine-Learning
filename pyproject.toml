@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polytopia-ml"
+version = "0.2.0"
+description = "Reinforcement learning for The Battle of Polytopia on the game's own headless engine: Polysharp drivers, PolyNet, PPO league training and Polytopia Studio."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.0",
+    "torch>=2.4",
+    "psutil>=5.9",
+]
+
+[project.optional-dependencies]
+gym = ["gymnasium"]           # polysharp.gym_env adapter
+probes = ["capstone"]         # disassembly probes in tools/probes
+art = ["pillow"]              # tools/import_assets.py (game art for the Watch view)
+test = ["pytest"]
+
+[tool.setuptools]
+# The C# solution (polysharp/src), docs, tools and data are not part of the Python package;
+# use an editable install from a clone: pip install -e .
+packages = ["polylearn", "polysharp", "polyheadless"]
+
+[tool.pytest.ini_options]
+testpaths = ["polylearn/tests"]

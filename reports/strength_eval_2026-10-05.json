@@ -1,0 +1,97 @@
+{
+  "rows": [
+    {
+      "name": "self-play g24 (Regular tribes 11x11 anchor)",
+      "model": "logs/perpetual/perpetual_20261004_202627_2325a3/models/g00024.pt",
+      "games": 48,
+      "difficulty": 3,
+      "plain": {
+        "score": 0.0,
+        "lo": 0.0,
+        "hi": 0.0741026511527422,
+        "wins": 0,
+        "conquest": 1.0,
+        "seconds": 6.940011900034733
+      },
+      "search": {
+        "k": 8,
+        "score": 0.0,
+        "lo": 0.0,
+        "hi": 0.0741026511527422,
+        "wins": 0,
+        "conquest": 1.0,
+        "seconds": 19.92802769993432
+      }
+    },
+    {
+      "name": "imitation round 3",
+      "model": "models/imitation_crazy_48x4_r3.pt",
+      "games": 48,
+      "difficulty": 3,
+      "plain": {
+        "score": 0.22916666666666666,
+        "lo": 0.13307691028989044,
+        "hi": 0.36539535908451154,
+        "wins": 11,
+        "conquest": 0.9375,
+        "seconds": 26.831406399956904
+      },
+      "search": {
+        "k": 8,
+        "score": 0.1875,
+        "lo": 0.10191276348200173,
+        "hi": 0.31940139348846214,
+        "wins": 9,
+        "conquest": 0.8958333333333334,
+        "seconds": 128.26341460004915
+      }
+    },
+    {
+      "name": "imitation+self-play g18 (anchor)",
+      "model": "logs/perpetual/perpetual_20261005_034320_a981d4/models/g00018.pt",
+      "games": 48,
+      "difficulty": 3,
+      "plain": {
+        "score": 0.3125,
+        "lo": 0.19945512167731494,
+        "hi": 0.4533333725049633,
+        "wins": 15,
+        "conquest": 0.9791666666666666,
+        "seconds": 29.67263219994493
+      },
+      "search": {
+        "k": 8,
+        "score": 0.4791666666666667,
+        "lo": 0.34471090015787464,
+        "hi": 0.6167100436401562,
+        "wins": 23,
+        "conquest": 0.8958333333333334,
+        "seconds": 162.1421361999819
+      }
+    },
+    {
+      "name": "imitation+self-play g23 (latest)",
+      "model": "logs/perpetual/perpetual_20261005_034320_a981d4/models/g00023.pt",
+      "games": 48,
+      "difficulty": 3,
+      "plain": {
+        "score": 0.4375,
+        "lo": 0.3070105464041092,
+        "hi": 0.5772522849899835,
+        "wins": 21,
+        "conquest": 0.9583333333333334,
+        "seconds": 28.67978869995568
+      },
+      "search": {
+        "k": 8,
+        "score": 0.6041666666666666,
+        "lo": 0.4631015459693511,
+        "hi": 0.7297937350404942,
+        "wins": 29,
+        "conquest": 0.8125,
+        "seconds": 190.89619250001851
+      }
+    }
+  ],
+  "note": "Domination 11x11, 50-turn cap, regular tribes; same seeds for every model; bot plays seat 2; both seats share the difficulty handicap."
+}

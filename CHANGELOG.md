@@ -1,0 +1,68 @@
+# Changelog
+
+## Unreleased
+
+## 0.2.0 — stronger, faster, tidier (28 December 2026)
+
+- **Repository tidied:** a short README, documentation grouped into [guides, engine and research](docs/README.md), and
+  no more files extracted from the game (`gamedata/`, `dumps/`, test fixtures): the setup makes them from your own copy.
+- **Release downloads** contain the compiled engine driver, so they need the .NET runtime and not the SDK.
+- `tools/check_release.py` looks for personal details, game files and broken links; CI runs it on every push.
+- **Stronger model** `models/distilled_ens5_48x4.pt`: 60.0% against `mainA_g18` over 900 games at the same size
+  ([results](docs/research/strength.md#ensembles-and-distillation-the-first-gain-since-g18)). New: `model.Ensemble`, `tools/ensemble.py`, `tools/distill_ensemble.py`.
+- **A critic that predicts the result** ([measurements](docs/research/strength.md#why-training-had-stopped-helping-december-2026)):
+  - `value_lambda`: the critic can learn from the game's result instead of its own estimate half a turn ahead;
+  - `value_share`: only a random share of the decisions teaches it, because all ~1,000 decisions of a game share one result and it memorised them;
+  - `turn_lambda`: advantages can decay per turn rather than per decision;
+  - `tools/fit_critic.py` gives an existing model such a critic while a KL term holds its play still.
+- **Empire inputs** (`model.FEATURES` `empire`, 104 columns): standings, techs and tribe of the observing player, sent by
+  `Polysharp.Native`. They hold only what the player's own screen shows; new weights start at zero, so an old model plays as before.
+- **Parallel self-play and training** ([performance](docs/research/performance.md#processes-instead-of-threads-december-2026)):
+  `players` plays games in many single-threaded processes (`polylearn/fleet.py`), `trainers` computes gradients in them (`polylearn/parallel.py`).
+  `range_eval.py` and `strength_eval.py` take `--players`.
+- `TurnSearch` scores plans with the shaping of the run that trained the model, and a turn the engine ended by itself with the last value seen.
+- **Game update 2.18.0.16751 (game version 124)** ([write-up](docs/engine/game-update-2.18.md)):
+  - `tools/unitybundle.py` reads the new bundle layout;
+  - `Polysharp.Native` accepts rules 123 and 124;
+  - `Polysharp.Core` models both: `HoudiniAction` on a blocked spawn, and Explode running `CommandBase.Execute` from 124;
+  - trace headers record the game `build`;
+  - `tools/decompile/diff_builds.py` compares two decompiles method by method.
+- **Exploration injection** (`explore_fraction`, `explore_eps`, `explore_kinds`, `sil_coef`):
+  - a share of learner seats draws some decisions from a kind-stratified random proposal (attacks, research, training and abilities as often as moves);
+  - PPO uses the mixture's probability, cuts GAE traces at random moves (Retrace) and keeps KL statistics on-policy;
+  - optional self-imitation learns the random moves that paid off.
+- **Weight average** (`ema_decay`, `tools/average_models.py`): the perpetual loop keeps an EMA of the working line and measures it against the bot.
+- **Advantage filtering** (`adv_keep`): train on the decisions with the largest |advantage| only; on this CPU training is the slowest stage.
+- **Mixed free-for-all tables** (`ffa_bots`, `ffa_bot_difficulty`, `ffa_league`): the
+  learner's free-for-alls now include built-in bots and league opponents, not only
+  copies of itself; a free-for-all ends once every recorded seat is out.
+- **Auxiliary targets** (`aux_coef`, `aux_horizon`): territory a few turns ahead and at
+  the end of the game, and the final leads, learned beside PPO by new `aux` heads that
+  never change play.
+- Inference batches merge map sizes when that is cheaper (`arena.size_groups`).
+- Runs created earlier resume with their old behaviour (`perpetual.LEGACY`).
+- [Research roadmap](docs/research/roadmap.md) and two literature surveys.
+
+## 0.1.0 — first public release (October 2026)
+
+- **Engine access:** the shipped `GameAssembly.dll` driven headless from Python
+  (`polyheadless/`) and C# (`Polysharp.Native`), with fast legal-move
+  enumeration and batched binary transport for training.
+- **Polysharp.Core**, an independent rules engine, exact against the real
+  engine:
+  - on the acceptance corpus (106,943 actions in 23 games);
+  - on ten long 16-tribe 30×30 stress games (about 682,000 actions);
+  - in random-play fuzzing, on all but one of the 10.7M decisions of the final
+    round ([parity fuzzing](docs/engine/parity-fuzzing.md)).
+  It includes a forward simulator, ported from the decompiled engine code. Five
+  forward-parity campaigns checked it against the engine's full state at about
+  2.8M commands; every diverging game they kept is now exact.
+- **Training:** PolyNet, PPO self-play with a perpetual loop (anchors,
+  promotions, rollback), league training with personas and exploiters,
+  imitation of the game's Crazy AI, turn-level search, and an optional GPU
+  machine over SSH (training, Wine self-play, inference).
+- **Polytopia Studio** (`Dashboard-Polytopia.cmd`): guided setup, training runs,
+  models and game replays in the browser, on 127.0.0.1 only.
+- **Models:** the best checkpoints win about 90% of 1-vs-1 Domination games
+  and about 60% of free-for-alls against three Crazy bots, without search
+  ([models/README.md](models/README.md)).

@@ -1,0 +1,1026 @@
+{
+  "parity_rate": 0.27457367311745545,
+  "first_divergence": {
+    "0": "action 8599 (seq 8599, RevealAction): execution error: Index was outside the bounds of the array."
+  },
+  "actions_per_game": {
+    "0": 31314
+  },
+  "by_type": {
+    "CommandExecute(MoveCommand)": {
+      "diff_kinds": {
+        "sequence": 2974,
+        "untouched_unit": 3216,
+        "unit_hp": 22,
+        "passenger_hp": 6,
+        "untouched_passenger": 129,
+        "passenger_effects": 1
+      },
+      "examples": [
+        "sequence: g0 s8611 seq: mine=8610 truth=8611",
+        "sequence: g0 s8613 seq: mine=8612 truth=8613",
+        "sequence: g0 s8615 seq: mine=8614 truth=8615"
+      ],
+      "total": 3568,
+      "ok": 594,
+      "diverged": 2974,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "MoveAction": {
+      "diff_kinds": {
+        "sequence": 3347,
+        "untouched_unit": 3571,
+        "unit_hp": 25,
+        "passenger_hp": 6,
+        "untouched_passenger": 141
+      },
+      "examples": [
+        "sequence: g0 s8612 seq: mine=8611 truth=8612",
+        "sequence: g0 s8614 seq: mine=8613 truth=8614",
+        "sequence: g0 s8616 seq: mine=8615 truth=8616"
+      ],
+      "total": 4011,
+      "ok": 664,
+      "diverged": 3347,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "TrainAction": {
+      "diff_kinds": {
+        "sequence": 691,
+        "untouched_unit": 657,
+        "unit_home": 2,
+        "untouched_passenger": 14
+      },
+      "examples": [
+        "sequence: g0 s8631 seq: mine=8630 truth=8631",
+        "sequence: g0 s8648 seq: mine=8647 truth=8648",
+        "sequence: g0 s8692 seq: mine=8691 truth=8692"
+      ],
+      "total": 881,
+      "ok": 190,
+      "diverged": 691,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "IncreaseScoreAction": {
+      "diff_kinds": {
+        "sequence": 4042,
+        "untouched_unit": 3349,
+        "untouched_passenger": 62
+      },
+      "examples": [
+        "sequence: g0 s8632 seq: mine=8631 truth=8632",
+        "sequence: g0 s8636 seq: mine=8635 truth=8636",
+        "sequence: g0 s8640 seq: mine=8639 truth=8640"
+      ],
+      "total": 6695,
+      "ok": 2653,
+      "diverged": 4042,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(EndTurnCommand)": {
+      "diff_kinds": {
+        "sequence": 274,
+        "untouched_unit": 189,
+        "unit_hp": 22,
+        "unit_home": 3,
+        "passenger_hp": 6,
+        "untouched_passenger": 5
+      },
+      "examples": [
+        "sequence: g0 s8641 seq: mine=8640 truth=8641",
+        "sequence: g0 s8650 seq: mine=8649 truth=8650",
+        "sequence: g0 s8712 seq: mine=8711 truth=8712"
+      ],
+      "total": 465,
+      "ok": 191,
+      "diverged": 274,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "EndTurnAction": {
+      "diff_kinds": {
+        "sequence": 306,
+        "untouched_unit": 246,
+        "unit_home": 1,
+        "untouched_passenger": 6
+      },
+      "examples": [
+        "sequence: g0 s8642 seq: mine=8641 truth=8642",
+        "sequence: g0 s8651 seq: mine=8650 truth=8651",
+        "sequence: g0 s8713 seq: mine=8712 truth=8713"
+      ],
+      "total": 510,
+      "ok": 204,
+      "diverged": 306,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "StartTurnAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 15,
+      "ok": 15,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BuildAction": {
+      "diff_kinds": {
+        "sequence": 263,
+        "untouched_unit": 223,
+        "untouched_passenger": 12
+      },
+      "examples": [
+        "sequence: g0 s8633 seq: mine=8632 truth=8633",
+        "sequence: g0 s8637 seq: mine=8636 truth=8637",
+        "sequence: g0 s8698 seq: mine=8697 truth=8698"
+      ],
+      "total": 402,
+      "ok": 139,
+      "diverged": 263,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DestroyResourceAction": {
+      "diff_kinds": {
+        "sequence": 71,
+        "untouched_unit": 48,
+        "untouched_passenger": 3
+      },
+      "examples": [
+        "sequence: g0 s8921 seq: mine=8920 truth=8921",
+        "sequence: g0 s8993 seq: mine=8992 truth=8993",
+        "sequence: g0 s9717 seq: mine=9716 truth=9717"
+      ],
+      "total": 149,
+      "ok": 78,
+      "diverged": 71,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "IncreasePopulationAction": {
+      "diff_kinds": {
+        "sequence": 421,
+        "untouched_unit": 348,
+        "unit_home": 1,
+        "untouched_passenger": 21
+      },
+      "examples": [
+        "sequence: g0 s8635 seq: mine=8634 truth=8635",
+        "sequence: g0 s8639 seq: mine=8638 truth=8639",
+        "sequence: g0 s8699 seq: mine=8698 truth=8699"
+      ],
+      "total": 596,
+      "ok": 175,
+      "diverged": 421,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CityLevelUpAction": {
+      "diff_kinds": {
+        "sequence": 91,
+        "untouched_unit": 75,
+        "unit_home": 1,
+        "untouched_passenger": 3
+      },
+      "examples": [
+        "sequence: g0 s8702 seq: mine=8701 truth=8702",
+        "sequence: g0 s8830 seq: mine=8829 truth=8830",
+        "sequence: g0 s8923 seq: mine=8922 truth=8923"
+      ],
+      "total": 146,
+      "ok": 55,
+      "diverged": 91,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CityRewardAction": {
+      "diff_kinds": {
+        "sequence": 91,
+        "untouched_unit": 75,
+        "unit_home": 1,
+        "untouched_passenger": 3
+      },
+      "examples": [
+        "sequence: g0 s8703 seq: mine=8702 truth=8703",
+        "sequence: g0 s8831 seq: mine=8830 truth=8831",
+        "sequence: g0 s8924 seq: mine=8923 truth=8924"
+      ],
+      "total": 146,
+      "ok": 55,
+      "diverged": 91,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ModifyProductionAction": {
+      "diff_kinds": {
+        "sequence": 6,
+        "untouched_unit": 2
+      },
+      "examples": [
+        "sequence: g0 s8704 seq: mine=8703 truth=8704",
+        "sequence: g0 s9058 seq: mine=9057 truth=9058",
+        "sequence: g0 s15029 seq: mine=15028 truth=15029"
+      ],
+      "total": 20,
+      "ok": 14,
+      "diverged": 6,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ResearchAction": {
+      "diff_kinds": {
+        "sequence": 74,
+        "untouched_unit": 52,
+        "untouched_passenger": 2
+      },
+      "examples": [
+        "sequence: g0 s8841 seq: mine=8840 truth=8841",
+        "sequence: g0 s9358 seq: mine=9357 truth=9358",
+        "sequence: g0 s9415 seq: mine=9414 truth=9415"
+      ],
+      "total": 194,
+      "ok": 120,
+      "diverged": 74,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExploreAction": {
+      "diff_kinds": {
+        "sequence": 1795,
+        "untouched_unit": 1372,
+        "unit_home": 1,
+        "untouched_passenger": 16
+      },
+      "examples": [
+        "sequence: g0 s8663 seq: mine=8662 truth=8663",
+        "sequence: g0 s8665 seq: mine=8664 truth=8665",
+        "sequence: g0 s8667 seq: mine=8666 truth=8667"
+      ],
+      "total": 3505,
+      "ok": 1710,
+      "diverged": 1795,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "FreezeTileAction": {
+      "diff_kinds": {
+        "sequence": 117,
+        "untouched_unit": 66
+      },
+      "examples": [
+        "sequence: g0 s8938 seq: mine=8937 truth=8938",
+        "sequence: g0 s8942 seq: mine=8941 truth=8942",
+        "sequence: g0 s9840 seq: mine=9839 truth=9840"
+      ],
+      "total": 204,
+      "ok": 87,
+      "diverged": 117,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "IncreaseCurrencyAction": {
+      "diff_kinds": {
+        "sequence": 1407,
+        "untouched_unit": 1321,
+        "untouched_passenger": 47
+      },
+      "examples": [
+        "sequence: g0 s8601 seq: mine=8600 truth=8601",
+        "sequence: g0 s8602 seq: mine=8601 truth=8602",
+        "sequence: g0 s8603 seq: mine=8602 truth=8603"
+      ],
+      "total": 1900,
+      "ok": 493,
+      "diverged": 1407,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "MeetAction": {
+      "diff_kinds": {
+        "sequence": 58,
+        "untouched_unit": 38,
+        "untouched_passenger": 1
+      },
+      "examples": [
+        "sequence: g0 s9530 seq: mine=9529 truth=9530",
+        "sequence: g0 s9588 seq: mine=9587 truth=9588",
+        "sequence: g0 s9612 seq: mine=9611 truth=9612"
+      ],
+      "total": 126,
+      "ok": 68,
+      "diverged": 58,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(AttackCommand)": {
+      "diff_kinds": {
+        "sequence": 1180,
+        "untouched_unit": 1239,
+        "unit_hp": 7,
+        "untouched_passenger": 51,
+        "passenger_hp": 2
+      },
+      "examples": [
+        "sequence: g0 s8620 seq: mine=8619 truth=8620",
+        "sequence: g0 s8734 seq: mine=8733 truth=8734",
+        "sequence: g0 s8761 seq: mine=8760 truth=8761"
+      ],
+      "total": 1365,
+      "ok": 185,
+      "diverged": 1180,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "AttackAction": {
+      "diff_kinds": {
+        "sequence": 1586,
+        "untouched_unit": 1619,
+        "unit_hp": 2,
+        "unit_home": 3,
+        "untouched_passenger": 60
+      },
+      "examples": [
+        "sequence: g0 s8621 seq: mine=8620 truth=8621",
+        "sequence: g0 s8622 seq: mine=8621 truth=8622",
+        "sequence: g0 s8735 seq: mine=8734 truth=8735"
+      ],
+      "total": 1858,
+      "ok": 272,
+      "diverged": 1586,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "HealAction": {
+      "diff_kinds": {
+        "sequence": 152,
+        "untouched_unit": 165,
+        "unit_hp": 2,
+        "untouched_passenger": 1
+      },
+      "examples": [
+        "sequence: g0 s8625 seq: mine=8624 truth=8625",
+        "sequence: g0 s9135 seq: mine=9134 truth=9135",
+        "sequence: g0 s9156 seq: mine=9155 truth=9156"
+      ],
+      "total": 171,
+      "ok": 19,
+      "diverged": 152,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "RecoverAction": {
+      "diff_kinds": {
+        "sequence": 141,
+        "untouched_unit": 147,
+        "unit_hp": 2
+      },
+      "examples": [
+        "sequence: g0 s8626 seq: mine=8625 truth=8626",
+        "sequence: g0 s9136 seq: mine=9135 truth=9136",
+        "sequence: g0 s9157 seq: mine=9156 truth=9157"
+      ],
+      "total": 160,
+      "ok": 19,
+      "diverged": 141,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ImprovementLevelUpAction": {
+      "diff_kinds": {
+        "sequence": 87,
+        "untouched_unit": 93,
+        "untouched_passenger": 6
+      },
+      "examples": [
+        "sequence: g0 s9830 seq: mine=9829 truth=9830",
+        "sequence: g0 s9832 seq: mine=9831 truth=9832",
+        "sequence: g0 s10028 seq: mine=10027 truth=10028"
+      ],
+      "total": 101,
+      "ok": 14,
+      "diverged": 87,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "UpdateRoutesAction": {
+      "diff_kinds": {
+        "sequence": 116,
+        "untouched_unit": 97,
+        "untouched_passenger": 1
+      },
+      "examples": [
+        "sequence: g0 s8634 seq: mine=8633 truth=8634",
+        "sequence: g0 s8638 seq: mine=8637 truth=8638",
+        "sequence: g0 s8917 seq: mine=8916 truth=8917"
+      ],
+      "total": 141,
+      "ok": 25,
+      "diverged": 116,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(SwarmCommand)": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 1,
+      "ok": 1,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BoostAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 1,
+      "ok": 1,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(CaptureCommand)": {
+      "diff_kinds": {
+        "sequence": 55,
+        "untouched_unit": 46,
+        "unit_home": 1
+      },
+      "examples": [
+        "sequence: g0 s8669 seq: mine=8668 truth=8669",
+        "sequence: g0 s9035 seq: mine=9034 truth=9035",
+        "sequence: g0 s9106 seq: mine=9105 truth=9106"
+      ],
+      "total": 87,
+      "ok": 32,
+      "diverged": 55,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CaptureCityAction": {
+      "diff_kinds": {
+        "sequence": 55,
+        "untouched_unit": 46,
+        "unit_home": 1
+      },
+      "examples": [
+        "sequence: g0 s8670 seq: mine=8669 truth=8670",
+        "sequence: g0 s9036 seq: mine=9035 truth=9036",
+        "sequence: g0 s9107 seq: mine=9106 truth=9107"
+      ],
+      "total": 87,
+      "ok": 32,
+      "diverged": 55,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "KillUnitAction": {
+      "diff_kinds": {
+        "sequence": 570,
+        "untouched_unit": 554,
+        "untouched_passenger": 28
+      },
+      "examples": [
+        "sequence: g0 s8736 seq: mine=8735 truth=8736",
+        "sequence: g0 s8779 seq: mine=8778 truth=8779",
+        "sequence: g0 s8805 seq: mine=8804 truth=8805"
+      ],
+      "total": 665,
+      "ok": 95,
+      "diverged": 570,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DecreaseScoreAction": {
+      "diff_kinds": {
+        "sequence": 1196,
+        "untouched_unit": 1195,
+        "untouched_passenger": 30
+      },
+      "examples": [
+        "sequence: g0 s8671 seq: mine=8670 truth=8671",
+        "sequence: g0 s8672 seq: mine=8671 truth=8672",
+        "sequence: g0 s8674 seq: mine=8673 truth=8674"
+      ],
+      "total": 1416,
+      "ok": 220,
+      "diverged": 1196,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(BreakIceCommand)": {
+      "diff_kinds": {
+        "sequence": 59,
+        "untouched_unit": 54,
+        "untouched_passenger": 1
+      },
+      "examples": [
+        "sequence: g0 s9096 seq: mine=9095 truth=9096",
+        "sequence: g0 s9452 seq: mine=9451 truth=9452",
+        "sequence: g0 s9460 seq: mine=9459 truth=9460"
+      ],
+      "total": 71,
+      "ok": 12,
+      "diverged": 59,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BreakIceAction": {
+      "diff_kinds": {
+        "sequence": 104,
+        "untouched_unit": 92,
+        "untouched_passenger": 1
+      },
+      "examples": [
+        "sequence: g0 s9097 seq: mine=9096 truth=9097",
+        "sequence: g0 s9453 seq: mine=9452 truth=9453",
+        "sequence: g0 s9461 seq: mine=9460 truth=9461"
+      ],
+      "total": 133,
+      "ok": 29,
+      "diverged": 104,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(StayCommand)": {
+      "diff_kinds": {
+        "sequence": 257,
+        "untouched_unit": 303,
+        "unit_hp": 1,
+        "untouched_passenger": 9
+      },
+      "examples": [
+        "sequence: g0 s8617 seq: mine=8616 truth=8617",
+        "sequence: g0 s8799 seq: mine=8798 truth=8799",
+        "sequence: g0 s8846 seq: mine=8845 truth=8846"
+      ],
+      "total": 282,
+      "ok": 25,
+      "diverged": 257,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExamineRuinsAction": {
+      "diff_kinds": {
+        "sequence": 10,
+        "untouched_unit": 3
+      },
+      "examples": [
+        "sequence: g0 s8600 seq: mine=8599 truth=8600",
+        "sequence: g0 s8852 seq: mine=8851 truth=8852",
+        "sequence: g0 s9562 seq: mine=9561 truth=9562"
+      ],
+      "total": 23,
+      "ok": 13,
+      "diverged": 10,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "PromoteAction": {
+      "diff_kinds": {
+        "sequence": 31,
+        "untouched_unit": 27,
+        "untouched_passenger": 1
+      },
+      "examples": [
+        "sequence: g0 s8864 seq: mine=8863 truth=8864",
+        "sequence: g0 s9944 seq: mine=9943 truth=9944",
+        "sequence: g0 s9995 seq: mine=9994 truth=9995"
+      ],
+      "total": 37,
+      "ok": 6,
+      "diverged": 31,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ConnectCityAction": {
+      "diff_kinds": {
+        "sequence": 35,
+        "untouched_unit": 21
+      },
+      "examples": [
+        "sequence: g0 s9050 seq: mine=9049 truth=9050",
+        "sequence: g0 s10934 seq: mine=10933 truth=10934",
+        "untouched_unit: g0 s10934 tile (5,21) outside the engine's delta changed: unit"
+      ],
+      "total": 41,
+      "ok": 6,
+      "diverged": 35,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "EmbarkAction": {
+      "diff_kinds": {
+        "sequence": 328,
+        "untouched_unit": 348,
+        "unit_hp": 1,
+        "passenger_hp": 1,
+        "untouched_passenger": 19
+      },
+      "examples": [
+        "sequence: g0 s8740 seq: mine=8739 truth=8740",
+        "sequence: g0 s8786 seq: mine=8785 truth=8786",
+        "sequence: g0 s8908 seq: mine=8907 truth=8908"
+      ],
+      "total": 348,
+      "ok": 20,
+      "diverged": 328,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "UpgradeAction": {
+      "diff_kinds": {
+        "sequence": 190,
+        "unit_hp": 1,
+        "untouched_unit": 201,
+        "untouched_passenger": 4
+      },
+      "examples": [
+        "sequence: g0 s8749 seq: mine=8748 truth=8749",
+        "sequence: g0 s8793 seq: mine=8792 truth=8793",
+        "sequence: g0 s9269 seq: mine=9268 truth=9269"
+      ],
+      "total": 206,
+      "ok": 16,
+      "diverged": 190,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExpandCityAction": {
+      "diff_kinds": {
+        "sequence": 19,
+        "untouched_unit": 13,
+        "untouched_passenger": 1
+      },
+      "examples": [
+        "sequence: g0 s9721 seq: mine=9720 truth=9721",
+        "sequence: g0 s9739 seq: mine=9738 truth=9739",
+        "sequence: g0 s10587 seq: mine=10586 truth=10587"
+      ],
+      "total": 24,
+      "ok": 5,
+      "diverged": 19,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "FreezeUnitAction": {
+      "diff_kinds": {
+        "sequence": 51,
+        "untouched_unit": 47
+      },
+      "examples": [
+        "sequence: g0 s8939 seq: mine=8938 truth=8939",
+        "sequence: g0 s9838 seq: mine=9837 truth=9838",
+        "sequence: g0 s9839 seq: mine=9838 truth=9839"
+      ],
+      "total": 59,
+      "ok": 8,
+      "diverged": 51,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ClimateChangeAction": {
+      "diff_kinds": {
+        "sequence": 63,
+        "untouched_unit": 59
+      },
+      "examples": [
+        "sequence: g0 s8757 seq: mine=8756 truth=8757",
+        "sequence: g0 s8759 seq: mine=8758 truth=8759",
+        "sequence: g0 s8760 seq: mine=8759 truth=8760"
+      ],
+      "total": 77,
+      "ok": 14,
+      "diverged": 63,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ConvertAction": {
+      "diff_kinds": {},
+      "examples": [],
+      "total": 2,
+      "ok": 2,
+      "diverged": 0,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "WipePlayerAction": {
+      "diff_kinds": {
+        "sequence": 9,
+        "untouched_unit": 13
+      },
+      "examples": [
+        "sequence: g0 s9948 seq: mine=9947 truth=9948",
+        "sequence: g0 s11243 seq: mine=11242 truth=11243",
+        "untouched_unit: g0 s11243 tile (5,21) outside the engine's delta changed: unit"
+      ],
+      "total": 10,
+      "ok": 1,
+      "diverged": 9,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DisbandUnitAction": {
+      "diff_kinds": {
+        "sequence": 2,
+        "untouched_unit": 4
+      },
+      "examples": [
+        "sequence: g0 s23547 seq: mine=23546 truth=23547",
+        "untouched_unit: g0 s23547 tile (19,9) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s23547 tile (20,9) outside the engine's delta changed: unit"
+      ],
+      "total": 4,
+      "ok": 2,
+      "diverged": 2,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DisembarkAction": {
+      "diff_kinds": {
+        "sequence": 152,
+        "untouched_unit": 166,
+        "unit_hp": 1,
+        "untouched_passenger": 4
+      },
+      "examples": [
+        "sequence: g0 s8902 seq: mine=8901 truth=8902",
+        "sequence: g0 s9267 seq: mine=9266 truth=9267",
+        "sequence: g0 s9475 seq: mine=9474 truth=9475"
+      ],
+      "total": 157,
+      "ok": 5,
+      "diverged": 152,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "HideAction": {
+      "diff_kinds": {
+        "sequence": 31,
+        "untouched_unit": 20,
+        "untouched_passenger": 2
+      },
+      "examples": [
+        "sequence: g0 s9300 seq: mine=9299 truth=9300",
+        "sequence: g0 s9332 seq: mine=9331 truth=9332",
+        "sequence: g0 s11857 seq: mine=11856 truth=11857"
+      ],
+      "total": 33,
+      "ok": 2,
+      "diverged": 31,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ExplodeUnitAction": {
+      "diff_kinds": {
+        "sequence": 1
+      },
+      "examples": [
+        "sequence: g0 s9900 seq: mine=9899 truth=9900"
+      ],
+      "total": 2,
+      "ok": 1,
+      "diverged": 1,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CreateResourceAction": {
+      "diff_kinds": {
+        "sequence": 9,
+        "untouched_unit": 10,
+        "untouched_passenger": 2
+      },
+      "examples": [
+        "sequence: g0 s9905 seq: mine=9904 truth=9905",
+        "sequence: g0 s15897 seq: mine=15896 truth=15897",
+        "sequence: g0 s15898 seq: mine=15897 truth=15898"
+      ],
+      "total": 14,
+      "ok": 5,
+      "diverged": 9,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "InfiltrateAction": {
+      "diff_kinds": {
+        "sequence": 16,
+        "untouched_unit": 15
+      },
+      "examples": [
+        "sequence: g0 s11878 seq: mine=11877 truth=11878",
+        "untouched_unit: g0 s11878 tile (9,17) outside the engine's delta changed: unit",
+        "sequence: g0 s13705 seq: mine=13704 truth=13705"
+      ],
+      "total": 17,
+      "ok": 1,
+      "diverged": 16,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "InfiltrationRewardAction": {
+      "diff_kinds": {
+        "sequence": 16,
+        "untouched_unit": 15
+      },
+      "examples": [
+        "sequence: g0 s11879 seq: mine=11878 truth=11879",
+        "untouched_unit: g0 s11879 tile (9,17) outside the engine's delta changed: unit",
+        "sequence: g0 s13706 seq: mine=13705 truth=13706"
+      ],
+      "total": 17,
+      "ok": 1,
+      "diverged": 16,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "PeaceRequestResponseAction": {
+      "diff_kinds": {
+        "sequence": 10,
+        "untouched_unit": 10
+      },
+      "examples": [
+        "sequence: g0 s9423 seq: mine=9422 truth=9423",
+        "sequence: g0 s10411 seq: mine=10410 truth=10411",
+        "sequence: g0 s15472 seq: mine=15471 truth=15472"
+      ],
+      "total": 11,
+      "ok": 1,
+      "diverged": 10,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DisconnectCityAction": {
+      "diff_kinds": {
+        "sequence": 37,
+        "untouched_unit": 35
+      },
+      "examples": [
+        "sequence: g0 s11512 seq: mine=11511 truth=11512",
+        "untouched_unit: g0 s11512 tile (5,21) outside the engine's delta changed: unit",
+        "sequence: g0 s12441 seq: mine=12440 truth=12441"
+      ],
+      "total": 38,
+      "ok": 1,
+      "diverged": 37,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DecreasePopulationAction": {
+      "diff_kinds": {
+        "sequence": 76,
+        "untouched_unit": 74
+      },
+      "examples": [
+        "sequence: g0 s11513 seq: mine=11512 truth=11513",
+        "untouched_unit: g0 s11513 tile (5,21) outside the engine's delta changed: unit",
+        "sequence: g0 s11514 seq: mine=11513 truth=11514"
+      ],
+      "total": 78,
+      "ok": 2,
+      "diverged": 76,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "RevealAction": {
+      "diff_kinds": {
+        "exec_error": 1,
+        "sequence": 11,
+        "untouched_unit": 14,
+        "passenger_effects": 1
+      },
+      "examples": [
+        "exec_error: g0 s8599 Index was outside the bounds of the array.",
+        "sequence: g0 s14025 seq: mine=14024 truth=14025",
+        "sequence: g0 s16820 seq: mine=16819 truth=16820"
+      ],
+      "total": 12,
+      "ok": 0,
+      "diverged": 11,
+      "unchecked_only": 0,
+      "exec_errors": 1
+    },
+    "EstablishEmbassyAction": {
+      "diff_kinds": {
+        "sequence": 3,
+        "untouched_unit": 4
+      },
+      "examples": [
+        "sequence: g0 s10321 seq: mine=10320 truth=10321",
+        "sequence: g0 s23670 seq: mine=23669 truth=23670",
+        "untouched_unit: g0 s23670 tile (19,9) outside the engine's delta changed: unit"
+      ],
+      "total": 3,
+      "ok": 0,
+      "diverged": 3,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "PoisonUnitAction": {
+      "diff_kinds": {
+        "sequence": 6,
+        "untouched_unit": 4
+      },
+      "examples": [
+        "sequence: g0 s14835 seq: mine=14834 truth=14835",
+        "sequence: g0 s14845 seq: mine=14844 truth=14845",
+        "sequence: g0 s19315 seq: mine=19314 truth=19315"
+      ],
+      "total": 6,
+      "ok": 0,
+      "diverged": 6,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "DestroyEmbassyAction": {
+      "diff_kinds": {
+        "sequence": 3,
+        "untouched_unit": 4
+      },
+      "examples": [
+        "sequence: g0 s15356 seq: mine=15355 truth=15356",
+        "sequence: g0 s26543 seq: mine=26542 truth=26543",
+        "untouched_unit: g0 s26543 tile (19,7) outside the engine's delta changed: unit"
+      ],
+      "total": 3,
+      "ok": 0,
+      "diverged": 3,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "CommandExecute(FreezeAreaCommand)": {
+      "diff_kinds": {
+        "sequence": 7,
+        "untouched_unit": 8
+      },
+      "examples": [
+        "sequence: g0 s18983 seq: mine=18982 truth=18983",
+        "untouched_unit: g0 s18983 tile (5,27) outside the engine's delta changed: unit",
+        "sequence: g0 s20100 seq: mine=20099 truth=20100"
+      ],
+      "total": 7,
+      "ok": 0,
+      "diverged": 7,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BuildRoadAction": {
+      "diff_kinds": {
+        "sequence": 6,
+        "untouched_unit": 10
+      },
+      "examples": [
+        "sequence: g0 s19855 seq: mine=19854 truth=19855",
+        "untouched_unit: g0 s19855 tile (5,27) outside the engine's delta changed: unit",
+        "sequence: g0 s19857 seq: mine=19856 truth=19857"
+      ],
+      "total": 6,
+      "ok": 0,
+      "diverged": 6,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "BreakPeaceAction": {
+      "diff_kinds": {
+        "sequence": 5,
+        "unit_hp": 4,
+        "untouched_unit": 2,
+        "passenger_hp": 1
+      },
+      "examples": [
+        "sequence: g0 s20692 seq: mine=20691 truth=20692",
+        "sequence: g0 s21031 seq: mine=21030 truth=21031",
+        "sequence: g0 s23272 seq: mine=23271 truth=23272"
+      ],
+      "total": 5,
+      "ok": 0,
+      "diverged": 5,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    },
+    "ImprovementLevelDownAction": {
+      "diff_kinds": {
+        "sequence": 2,
+        "untouched_unit": 4
+      },
+      "examples": [
+        "sequence: g0 s27534 seq: mine=27533 truth=27534",
+        "untouched_unit: g0 s27534 tile (15,9) outside the engine's delta changed: unit",
+        "untouched_unit: g0 s27534 tile (16,9) outside the engine's delta changed: unit"
+      ],
+      "total": 2,
+      "ok": 0,
+      "diverged": 2,
+      "unchecked_only": 0,
+      "exec_errors": 0
+    }
+  },
+  "trace": "traces/stress/perfection100_continents.jsonl",
+  "games": 1,
+  "actions": 31314,
+  "ok": 8598,
+  "diverged": 22715,
+  "unchecked_only": 0,
+  "exec_errors": 1
+}

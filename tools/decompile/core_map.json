@@ -1,0 +1,1037 @@
+{
+ "about": "Which game methods each Polysharp.Core function ports. Engine names are Class.Method as in decompiled/methods.tsv (namespace optional); * matches any suffix. Version branches: Execute dispatches by GameState.Version to ExecuteDefault or ExecuteVnnn, where Vnnn is the behaviour for versions up to nnn. Check with: python tools/decompile/lookup.py --check",
+ "game_build": "2.17.3.16375 (version 123)",
+ "areas": [
+  {
+   "area": "Combat",
+   "core": [
+    "Rules/Combat.cs"
+   ],
+   "entries": [
+    {
+     "core": "Combat.AttackDamage",
+     "engine": [
+      "BattleHelpers.GetBattleResults",
+      "UnitDataExtensions.GetAttack",
+      "UnitDataExtensions.GetDefence",
+      "BattleHelpers.Round"
+     ],
+     "note": "hundredths scale; Round snaps to tens, halves up"
+    },
+    {
+     "core": "Combat.RetaliationDamage",
+     "engine": [
+      "BattleHelpers.GetBattleResults",
+      "BattleHelpers.CanDefenderRetaliate"
+     ]
+    },
+    {
+     "core": "Combat.MaxHealth",
+     "engine": [
+      "UnitDataExtensions.GetMaxHealth"
+     ]
+    },
+    {
+     "core": "Combat.DefenceBonus",
+     "engine": [
+      "UnitDataExtensions.GetDefenceBonus",
+      "PlayerExtensions.GetDefenceBonus"
+     ],
+     "note": "10/15/40; poison halves it (before version 115 poison returned 7 outright)"
+    },
+    {
+     "core": "ActionExecutor.RecordAreaDamage",
+     "engine": [
+      "ActionUtils.AreaDamage*"
+     ],
+     "note": "AreaDamage dispatches by version to AreaDamageDefault/V120/V107/V105"
+    },
+    {
+     "core": "ForwardSimulator.AreaDamage",
+     "engine": [
+      "ActionUtils.AreaDamage*"
+     ]
+    },
+    {
+     "core": "Movement.ShouldMoveToTarget",
+     "engine": [
+      "BattleHelpers.GetBattleResults",
+      "AttackCommand.ExecuteDefault"
+     ],
+     "note": "BattleResults.shouldMoveToDefeatedEnemyTile"
+    }
+   ]
+  },
+  {
+   "area": "Movement and pathfinding",
+   "core": [
+    "Rules/Movement.cs",
+    "Rules/PathFinder.cs"
+   ],
+   "entries": [
+    {
+     "core": "Movement.CreateForUnit",
+     "engine": [
+      "PathFinderSettings.CreateForUnit"
+     ]
+    },
+    {
+     "core": "Movement.AllowedTerrain",
+     "engine": [
+      "UnitDataExtensions.GetAllowedTerrain",
+      "GameLogicData.GetUnlockedMovements",
+      "GameLogicData.HasUnlockedMovementOnTerrain"
+     ]
+    },
+    {
+     "core": "Movement.IsTileAccessible",
+     "engine": [
+      "PathFinder.IsTileAccessible"
+     ]
+    },
+    {
+     "core": "Movement.IsAllowedToFinishOnTile",
+     "engine": [
+      "PathFinder.IsAllowedToFinishOnTile"
+     ]
+    },
+    {
+     "core": "Movement.EnterCost",
+     "engine": [
+      "TileData.GetMovementCost",
+      "TileData.getMovementCostDefault",
+      "TileData.getMovementCostV114"
+     ]
+    },
+    {
+     "core": "Movement.UnitMovement",
+     "engine": [
+      "UnitDataExtensions.GetMovement"
+     ]
+    },
+    {
+     "core": "Movement.IsWater",
+     "engine": [
+      "TerrainDataExtensions.IsWater"
+     ]
+    },
+    {
+     "core": "Movement.IsWetland",
+     "engine": [
+      "TileData.IsWetland"
+     ]
+    },
+    {
+     "core": "Movement.MatchesAnyTerrain",
+     "engine": [
+      "TileData.matchesAnyTerrain"
+     ]
+    },
+    {
+     "core": "Movement.HasActivePeaceTreaty",
+     "engine": [
+      "UnitState.HasActivePeaceTreaty",
+      "PlayerDiplomacyExtensions.HasPeaceWith",
+      "PlayerDiplomacyExtensions.HasCoolDownWith"
+     ]
+    },
+    {
+     "core": "Movement.IsInvisible",
+     "engine": [
+      "UnitState.IsInvisible"
+     ]
+    },
+    {
+     "core": "Movement.VisibleUnit",
+     "engine": [
+      "ActionUtils.ActionIsBlockedByInvisibleUnit",
+      "UnitState.IsInvisible"
+     ]
+    },
+    {
+     "core": "Movement.PossibleBridgeDirection",
+     "engine": [
+      "TileData.GetPossibleBridgeDirection"
+     ]
+    },
+    {
+     "core": "Movement.NonAllowedBridgeDirection",
+     "engine": [
+      "TileData.GetNonAllowedBridgeDirection"
+     ]
+    },
+    {
+     "core": "Movement.HasEmbarkImprovement",
+     "engine": [
+      "TileDataExtensions.HasEmbarkImprovement"
+     ]
+    },
+    {
+     "core": "Movement.CanPlayerEmbark",
+     "engine": [
+      "ActionUtils.CanPlayerEmbark",
+      "ActionUtils.WillUnitEmbark"
+     ]
+    },
+    {
+     "core": "Movement.AttackOptionsAtPosition",
+     "engine": [
+      "UnitDataExtensions.GetAttackOptionsAtPosition",
+      "UnitDataExtensions.GetAttackOptions"
+     ]
+    },
+    {
+     "core": "Movement.SightRange",
+     "engine": [
+      "UnitDataExtensions.GetSightRange"
+     ]
+    },
+    {
+     "core": "PathFinder.GetPath",
+     "engine": [
+      "PathFinder.GetPath",
+      "MinHeap`1.*"
+     ],
+     "note": "A* over MinHeap; tie order matters"
+    },
+    {
+     "core": "Movement.EmbarkStatus",
+     "engine": [
+      "ActionUtils.WillUnitEmbark",
+      "UnitDataExtensions.IsAquatic",
+      "UnitDataExtensions.IsVehicle"
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Bridges",
+   "core": [
+    "Rules/BuildGeometry.cs"
+   ],
+   "entries": [
+    {
+     "core": "BuildGeometry.BridgeSpan",
+     "engine": [
+      "TileData.isValidBridgeAnchor",
+      "ImprovementState.GetIsBridgeHorizontal",
+      "ImprovementState.SetIsBridgeHorizontal"
+     ]
+    },
+    {
+     "core": "BuildGeometry.BridgeLevel",
+     "engine": [
+      "ImprovementState.SetIsBridgeHorizontal",
+      "BuildAction.ExecuteDefault"
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Water routes and city connections",
+   "core": [
+    "Rules/Routes.cs"
+   ],
+   "entries": [
+    {
+     "core": "Routes.Update",
+     "engine": [
+      "MapDataExtensions.UpdateRoutes",
+      "MapDataExtensions.ResetRoutes",
+      "PathFinderSettings.CreateRouterSettings",
+      "TileData.IsRouteOpener",
+      "ImprovementDataExtensions.IsRouteOpener",
+      "TileData.IsConnectable"
+     ]
+    },
+    {
+     "core": "ActionExecutor.ConnectCityAction",
+     "engine": [
+      "ConnectCityAction.Execute*",
+      "ActionUtils.UpdateCityConnections",
+      "ActionUtils.PerformConnectedCityChanges",
+      "MapDataExtensions.FindConnectedCities"
+     ]
+    },
+    {
+     "core": "ActionExecutor.ChangeCityConnectionAction",
+     "engine": [
+      "ChangeCityConnectionAction.Execute*",
+      "ActionUtils.CheckTribeConnection*"
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Economy",
+   "core": [
+    "Rules/Economy.cs"
+   ],
+   "entries": [
+    {
+     "core": "Economy.ResearchCost",
+     "engine": [
+      "GameLogicData.GetTechPrice"
+     ],
+     "note": "Literacy: exact two-thirds rounded up"
+    },
+    {
+     "core": "Economy.EmbassyCost",
+     "engine": [
+      "DiplomacyData.GetEmbassyCostForPlayer"
+     ]
+    },
+    {
+     "core": "ForwardSimulator.EmbassyIncome",
+     "engine": [
+      "PlayerDiplomacyExtensions.GetIncomeFromEmbassy",
+      "PlayerDiplomacyExtensions.GetTotalIncomeFromEmbassiesAndDividend",
+      "ActionUtils.CalculateEmbassyLevel"
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Diplomacy",
+   "core": [
+    "Rules/Diplomacy.cs"
+   ],
+   "entries": [
+    {
+     "core": "Diplomacy.RecordAttack",
+     "engine": [
+      "PlayerDiplomacyExtensions.ModifyDiplomacyRelationsFromAttack"
+     ]
+    },
+    {
+     "core": "Diplomacy.SetPeace",
+     "engine": [
+      "PeaceTreatyCommand.Execute*",
+      "BreakPeaceCommand.Execute*",
+      "PeaceRequestResponseCommand.Execute*"
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Resources and lost cities",
+   "core": [
+    "Rules/Resources.cs"
+   ],
+   "entries": [
+    {
+     "core": "Resources.Modifier",
+     "engine": [
+      "WorldContinent.GetModifier",
+      "WorldContinent.SetResourceModifiers"
+     ]
+    },
+    {
+     "core": "Resources.Add",
+     "engine": [
+      "MapGenerator.AddResource",
+      "XXHash.GetHash"
+     ],
+     "note": "placement driven by the match's coordinate hash"
+    },
+    {
+     "core": "Resources.LostCity",
+     "engine": [
+      "ExamineRuinsAction.Execute*",
+      "ExamineRuinsCommand.ValidLostCityLocation",
+      "MapGenerator.AddResource"
+     ]
+    },
+    {
+     "core": "ForwardSimulator.Spores",
+     "engine": [
+      "ActionUtils.SpawnSporeResource",
+      "ActionUtils.SpawnSporeResourceV114"
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Randomness",
+   "core": [
+    "Rng/XxHash32.cs",
+    "Rng/GameRandom.cs"
+   ],
+   "entries": [
+    {
+     "core": "XxHash32",
+     "engine": [
+      "XXHash.GetHash",
+      "XXHash.CalcSubHash",
+      "HashFunction.Value",
+      "HashFunction.GetHash",
+      "RandomGeneratorUtils.Value"
+     ]
+    },
+    {
+     "core": "GameRandom",
+     "engine": [
+      "GameState.get_RandomHash",
+      "GameState.set_Seed"
+     ],
+     "note": "System.Random(seed); see where the engine seeds it"
+    }
+   ]
+  },
+  {
+   "area": "Actions (one engine action each)",
+   "core": [
+    "Actions/ActionExecutor.cs",
+    "Actions/GameAction.cs"
+   ],
+   "entries": [
+    {
+     "core": "ActionExecutor.ExecuteAttack",
+     "engine": [
+      "AttackAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.BreakIceAction",
+     "engine": [
+      "BreakIceAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.BreakIceAreaAction",
+     "engine": [
+      "BreakIceAreaAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.BubbleAction",
+     "engine": [
+      "BubbleAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.ExecuteBuild",
+     "engine": [
+      "BuildAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.ExecuteCapture",
+     "engine": [
+      "CaptureCityAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.ChangeCityConnectionAction",
+     "engine": [
+      "ChangeCityConnectionAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.CityLevelUpAction",
+     "engine": [
+      "CityLevelUpAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.CityRewardAction",
+     "engine": [
+      "CityRewardAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.ClearTileEffectAction",
+     "engine": [
+      "ClearTileEffectAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.ClimateChangeAction",
+     "engine": [
+      "ClimateChangeAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.ConnectCityAction",
+     "engine": [
+      "ConnectCityAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.ConvertAction",
+     "engine": [
+      "ConvertAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.CreateResourceAction",
+     "engine": [
+      "CreateResourceAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.DecreasePopulationAction",
+     "engine": [
+      "DecreasePopulationAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.DecreaseScoreAction",
+     "engine": [
+      "DecreaseScoreAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.DestroyResourceAction",
+     "engine": [
+      "DestroyResourceAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.DisconnectCityAction",
+     "engine": [
+      "DisconnectCityAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.DisembarkAction",
+     "engine": [
+      "DisembarkAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.ExecuteEat",
+     "engine": [
+      "EatAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.EmbarkAction",
+     "engine": [
+      "EmbarkAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.ExecuteEndTurn",
+     "engine": [
+      "EndTurnAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.EstablishEmbassyAction",
+     "engine": [
+      "EstablishEmbassyAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.ExamineRuinsAction",
+     "engine": [
+      "ExamineRuinsAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.ExpandCityAction",
+     "engine": [
+      "ExpandCityAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.ExploreAction",
+     "engine": [
+      "ExploreAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.FreezeTileAction",
+     "engine": [
+      "FreezeTileAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.FreezeUnitAction",
+     "engine": [
+      "FreezeUnitAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.HealAction",
+     "engine": [
+      "HealAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.ImprovementLevelDownAction",
+     "engine": [
+      "ImprovementLevelDownAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.ImprovementLevelUpAction",
+     "engine": [
+      "ImprovementLevelUpAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.IncreaseCurrencyAction",
+     "engine": [
+      "IncreaseCurrencyAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.IncreasePopulationAction",
+     "engine": [
+      "IncreasePopulationAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.IncreaseScoreAction",
+     "engine": [
+      "IncreaseScoreAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.InfiltrateAction",
+     "engine": [
+      "InfiltrateAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.InfiltrationRewardAction",
+     "engine": [
+      "InfiltrationRewardAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.KillUnitAction",
+     "engine": [
+      "KillUnitAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.MeetAction",
+     "engine": [
+      "MeetAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.ModifyProductionAction",
+     "engine": [
+      "ModifyProductionAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.ModifyScoreAction",
+     "engine": [
+      "ModifyScoreAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.ExecuteMove",
+     "engine": [
+      "MoveAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.PeaceResponseAction",
+     "engine": [
+      "PeaceRequestResponseCommand.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.PoisonUnitAction",
+     "engine": [
+      "PoisonUnitAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.PromoteAction",
+     "engine": [
+      "PromoteAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.RecoverAction",
+     "engine": [
+      "RecoverAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.ResearchAction",
+     "engine": [
+      "ResearchAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.RevealAction",
+     "engine": [
+      "RevealAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.TrainAction",
+     "engine": [
+      "TrainAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.UpgradeAction",
+     "engine": [
+      "UpgradeAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.WipePlayerAction",
+     "engine": [
+      "WipePlayerAction.Execute*"
+     ]
+    },
+    {
+     "core": "ActionExecutor.UpdateTentacles",
+     "engine": [
+      "ActionUtils.UpdateTentacles",
+      "ActionUtils.getTentacleOwner",
+      "ActionUtils.getFirstTentacleOwner"
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Commands",
+   "core": [
+    "Commands/CommandExecutor.cs",
+    "Commands/CommandExpansion.cs"
+   ],
+   "entries": [
+    {
+     "core": "CommandExecutor.AttackCommand",
+     "engine": [
+      "AttackCommand.Execute*",
+      "AttackCommand.IsValid"
+     ]
+    },
+    {
+     "core": "CommandExecutor.BreakIceCommand",
+     "engine": [
+      "BreakIceCommand.Execute*",
+      "BreakIceCommand.IsValid"
+     ]
+    },
+    {
+     "core": "CommandExecutor.CaptureCommand",
+     "engine": [
+      "CaptureCommand.Execute*",
+      "CaptureCommand.IsValid"
+     ]
+    },
+    {
+     "core": "CommandExecutor.EndTurnCommand",
+     "engine": [
+      "EndTurnCommand.Execute*",
+      "EndTurnCommand.IsValid"
+     ]
+    },
+    {
+     "core": "CommandExecutor.FreezeAreaCommand",
+     "engine": [
+      "FreezeAreaCommand.Execute*",
+      "FreezeAreaCommand.IsValid"
+     ]
+    },
+    {
+     "core": "CommandExecutor.HealOthersCommand",
+     "engine": [
+      "HealOthersCommand.Execute*",
+      "HealOthersCommand.IsValid"
+     ]
+    },
+    {
+     "core": "CommandExecutor.MoveCommand",
+     "engine": [
+      "MoveCommand.Execute*",
+      "MoveCommand.IsValid"
+     ]
+    },
+    {
+     "core": "CommandExecutor.StayCommand",
+     "engine": [
+      "StayCommand.Execute*",
+      "StayCommand.IsValid"
+     ]
+    },
+    {
+     "core": "CommandExecutor.SwarmCommand",
+     "engine": [
+      "SwarmCommand.Execute*",
+      "SwarmCommand.IsValid"
+     ]
+    },
+    {
+     "core": "CommandExpansion.RootActions",
+     "engine": [
+      "CommandBase.Execute",
+      "AttackCommand.ExecuteDefault",
+      "MoveCommand.Execute",
+      "EndTurnCommand.ExecuteDefault"
+     ],
+     "note": "the actions a command pushes, before they run"
+    },
+    {
+     "core": "CommandExpansion.Embassy",
+     "engine": [
+      "EstablishEmbassyCommand.Execute*"
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Forward simulator",
+   "core": [
+    "Forward/*.cs"
+   ],
+   "entries": [
+    {
+     "core": "ForwardSimulator.Execute",
+     "engine": [
+      "CommandBase.Execute",
+      "ActionManager.ExecuteCommand",
+      "ActionManagerUtils.PerformAllQueuedActions",
+      "ExamineRuinsCommand.Execute",
+      "MoveCommand.Execute",
+      "AttackCommand.ExecuteDefault",
+      "BreakIceCommand.Execute",
+      "BreakPeaceCommand.Execute",
+      "SwarmCommand.Execute"
+     ]
+    },
+    {
+     "core": "ForwardSimulator.UnlockableTech",
+     "engine": [
+      "GameLogicData.GetUnlockableTech",
+      "GameLogicData.GetUnlockableTect_default",
+      "GameLogicData.GetAllTechForTribe"
+     ]
+    },
+    {
+     "core": "ForwardSimulator.RuinsReward",
+     "engine": [
+      "ExamineRuinsCommand.GetRuinsReward*"
+     ],
+     "note": "GetRuinsReward dispatches to Default or V119"
+    },
+    {
+     "core": "ForwardSimulator.ImprovementLevel",
+     "engine": [
+      "ActionUtils.CalculateImprovementLevel*",
+      "ActionUtils.GetAdjacencyBonusAt",
+      "ActionUtils.CalculateImprovementLevel"
+     ]
+    },
+    {
+     "core": "ForwardSimulator.TaskChildren",
+     "engine": [
+      "GameState.CheckTasks",
+      "GameState.CheckTask",
+      "TaskBase.*",
+      "*Task.IsTaskCompleted",
+      "ActionUtils.EnableTask"
+     ]
+    },
+    {
+     "core": "ForwardSimulator.ScoutChildren",
+     "engine": [
+      "ScoutMoveAction.*"
+     ]
+    },
+    {
+     "core": "ForwardSimulator.InfiltrationChildren",
+     "engine": [
+      "InfiltrationRewardAction.Execute*",
+      "InfiltrateAction.Execute*",
+      "InfiltrationRewardAction.ExecuteDefault",
+      "PathFinder.IsTileAccessible",
+      "ActionUtils.KillUnit",
+      "ActionUtils.SpawnSporeResource",
+      "ActionUtils.RemoveBubble"
+     ]
+    },
+    {
+     "core": "ForwardSimulator.Sight",
+     "engine": [
+      "ActionUtils.ExploreFromTile",
+      "ActionUtils.ExploreTile",
+      "UnitDataExtensions.GetSightRange"
+     ]
+    },
+    {
+     "core": "ForwardSimulator.Area",
+     "engine": [
+      "MapDataExtensions.GetArea",
+      "WorldCoordinates.GetArea"
+     ]
+    },
+    {
+     "core": "ForwardSimulator.SurroundingLevels",
+     "engine": [
+      "ActionUtils.CheckIceBankLevels",
+      "ActionUtils.GetIceBankLevel"
+     ]
+    },
+    {
+     "core": "ForwardSimulator.Connections",
+     "engine": [
+      "ActionUtils.UpdateCityConnections",
+      "MapDataExtensions.FindConnectedCities",
+      "ActionUtils.PerformConnectedCityChanges",
+      "MapDataExtensions.GetPlayerCityTiles"
+     ]
+    },
+    {
+     "core": "ForwardSimulator.SpawnOnOccupiedTile",
+     "engine": [
+      "TrainAction.Execute*",
+      "ExamineRuinsAction.Execute*",
+      "ActionUtils.TrainUnitOnOccupiedSpace",
+      "ActionUtils.TryPushUnitDefault",
+      "UnitState.LeaderDirection",
+      "UnitState.FollowerDirection",
+      "GridDirections.Average"
+     ]
+    },
+    {
+     "core": "ForwardSimulator.OverrideUnit",
+     "engine": [
+      "GameLogicData.*"
+     ],
+     "note": "tribe unit overrides in gamedata"
+    },
+    {
+     "core": "ForwardSimulator.WorldChildren",
+     "engine": [
+      "FreezeAreaAction.ExecuteDefault",
+      "BreakIceAreaAction.ExecuteDefault",
+      "BreakIceAction.ExecuteDefault",
+      "BoostOthersAction.Execute",
+      "TileDataExtensions.GetBoostOptions",
+      "CaptureCityAction.ExecuteDefault",
+      "CaptureCityAction.RemoveEmbassies",
+      "ExpandCityAction.ExecuteDefault",
+      "ActionUtils.AddPopulationForTiles",
+      "CityRewardAction.AddBorderGrowthActions",
+      "DisbandUnitAction.ExecuteDefault",
+      "DisembarkAction.ExecuteDefault",
+      "MoveAction.ExecuteDefault",
+      "MeetAction.GetReward",
+      "StartTurnAction.ExecuteDefault",
+      "StartTurnAction.CheckDiplomacy",
+      "ActionUtils.OnRevealLighthouseTile",
+      "PeaceRequestResponseAction.Execute",
+      "FreezeUnitAction.ExecuteDefault",
+      "ActionUtils.CheckStepOnPoison",
+      "BattleHelpers.CanDefenderRetaliate",
+      "UnitDataExtensions.GetAttackOptions",
+      "PlayerDiplomacyExtensions.ModifyDiplomacyRelationsFromAttack",
+      "DestroyResourceAction.Execute",
+      "ActionUtils.CheckIceBankLevels",
+      "ActionUtils.AreaDamage*",
+      "ActionUtils.getTentacleOwner",
+      "TileData.HasOpponentUnit",
+      "ActionUtils.GetCityArea",
+      "ActionUtils.GetCityAreaSorted",
+      "ActionUtils.CheckSurroundingArea",
+      "ActionUtils.RestoreClimate",
+      "TileData.IsSpreadingClimate",
+      "ActionUtils.UpdateImprovementLevel",
+      "AttackCommand.ExecuteDefault",
+      "BattleHelpers.GetBattleResults",
+      "ActionUtils.PerformAttackDefault",
+      "ActionUtils.SpawnSporeResource",
+      "ChangeCityConnectionAction.ExecuteDefault",
+      "NetworkTask.IsTaskCompleted",
+      "MetropolisTask.IsTaskCompleted",
+      "GameState.CheckTask",
+      "RunDeferredAction.Execute",
+      "ExploreAction.ExecuteDefault"
+     ],
+     "note": "per-action children in execution order (pushes reversed); validity drops in Apply"
+    },
+    {
+     "core": "ForwardSimulator.FreezableUnit",
+     "engine": [
+      "UnitState.IsFreezable"
+     ]
+    },
+    {
+     "core": "ForwardSimulator.FreezableTile",
+     "engine": [
+      "TileData.IsFreezable"
+     ],
+     "note": "skins are not traced; the oracle's games use none"
+    },
+    {
+     "core": "ForwardSimulator.IsAlive",
+     "engine": [
+      "PlayerExtensions.IsAlive"
+     ]
+    },
+    {
+     "core": "ForwardSimulator.HasWinner",
+     "engine": [
+      "GameState.TryGetWinner",
+      "GameStateUtils.CountAlivePlayers",
+      "GameStateUtils.CountRealAlivePlayers",
+      "ActionUtils.AddScore"
+     ]
+    },
+    {
+     "core": "ForwardSimulator.CurrentCapital",
+     "engine": [
+      "PlayerExtensions.GetCurrentCapitalCoordinates"
+     ]
+    },
+    {
+     "core": "ForwardSimulator.ImprovementPopulation",
+     "engine": [
+      "ImprovementExtensions.CalculateImprovementPopulationAtLevel*"
+     ]
+    },
+    {
+     "core": "ForwardSimulator.ResourceVisible",
+     "engine": [
+      "GameLogicData.IsResourceVisibleToPlayer",
+      "GameLogicDataUtils.ContainsImprovementRequiredForResource",
+      "GameLogicData.GetUnlockedImprovements",
+      "GameLogicData.GetUnlockableImprovements",
+      "TileData.GetResource"
+     ]
+    },
+    {
+     "core": "ForwardSimulator.ScoutTarget",
+     "engine": [
+      "ScoutMoveAction.GetNextTargetDefault",
+      "FastPath.PopulateLookupDefault",
+      "FastPath.PopulateFogDistanceMapDefault",
+      "FastPath.GetScoreFromSurroundingFogTiles",
+      "FastPath.ApplyBacktrackingPenaltyDefault",
+      "FastPath.TemporaryPathFinderAdapter.CanMoveFromTo",
+      "HashFunction.Range*"
+     ],
+     "note": "radius 5 window; ties broken by RandomHash.Range(seed)"
+    },
+    {
+     "core": "ForwardSimulator.Children",
+     "engine": [
+      "BuildAction.ExecuteDefault",
+      "EndTurnAction.Execute*",
+      "ConnectCityAction.IsValid",
+      "DisconnectCityAction.IsValid",
+      "TrainAction.ExecuteDefault",
+      "UpgradeAction.ExecuteDefault",
+      "BreakIceAction.ExecuteDefault",
+      "ActionUtils.ActionIsBlockedByInvisibleUnit",
+      "UpdateRoutesAction.Execute"
+     ]
+    }
+   ]
+  }
+ ]
+}

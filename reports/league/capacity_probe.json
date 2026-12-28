@@ -1,0 +1,45 @@
+{
+  "rows": [
+    {
+      "shape": "48x4",
+      "parameters": 288850,
+      "seconds": 225.628588499967,
+      "train_accuracy": 0.4649315848714466,
+      "held_accuracy": 0.45606629447351527,
+      "held_nll": 1.849774872324241,
+      "held_value_loss": 17.591366713509004
+    },
+    {
+      "shape": "48x6",
+      "parameters": 371986,
+      "seconds": 215.7362320999382,
+      "train_accuracy": 0.46938326342083586,
+      "held_accuracy": 0.45785593401676816,
+      "held_nll": 1.8361366172982128,
+      "held_value_loss": 15.845110784667883
+    },
+    {
+      "shape": "64x6",
+      "parameters": 575490,
+      "seconds": 365.83285130001605,
+      "train_accuracy": 0.5259290905756371,
+      "held_accuracy": 0.5033361215398681,
+      "held_nll": 1.6630811325264099,
+      "held_value_loss": 16.258953647389795
+    },
+    {
+      "shape": "96x6",
+      "parameters": 1148386,
+      "seconds": 475.0062780000735,
+      "train_accuracy": 0.5913126565214258,
+      "held_accuracy": 0.546579259633902,
+      "held_nll": 1.5146288091769482,
+      "held_value_loss": 15.67061174905351
+    }
+  ],
+  "games": 400,
+  "holdout": 60,
+  "epochs": 4,
+  "decisions": 328397,
+  "held_decisions": 51407
+}

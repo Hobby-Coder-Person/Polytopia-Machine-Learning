@@ -1,0 +1,276 @@
+{
+  "cases": 5427,
+  "invalid_commands": 228,
+  "native_errors": [
+    {
+      "attacker": 58,
+      "defender": 2,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 3,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 4,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 5,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 8,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 9,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 10,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 11,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 12,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 13,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 15,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 17,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 18,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 19,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 20,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 21,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 22,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 23,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 24,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 25,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 26,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 27,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 28,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 29,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 30,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 31,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 32,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 33,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 34,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 36,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 37,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 38,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 46,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 47,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 48,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 49,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 50,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 51,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 54,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 56,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 58,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 59,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 60,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 61,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "attacker": 58,
+      "defender": 62,
+      "damaged": true,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    }
+  ]
+}

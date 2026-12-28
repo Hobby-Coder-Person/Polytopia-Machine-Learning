@@ -1,0 +1,37 @@
+{
+  "target": {
+    "client": "2.17.3.16375",
+    "rules": 123,
+    "data": 28
+  },
+  "runs": [
+    {
+      "round": 1,
+      "commands": 573,
+      "core_seconds": 0.1748091,
+      "native_seconds": 0.0450562,
+      "core_clone_seconds": 0.0162101,
+      "core_commands_per_second": 3277.861392799345,
+      "native_commands_per_second": 12717.450650520905
+    },
+    {
+      "round": 2,
+      "commands": 573,
+      "core_seconds": 0.2842682,
+      "native_seconds": 0.044801,
+      "core_clone_seconds": 0.0203153,
+      "core_commands_per_second": 2015.7020729015767,
+      "native_commands_per_second": 12789.893082743689
+    },
+    {
+      "round": 3,
+      "commands": 573,
+      "core_seconds": 0.1055554,
+      "native_seconds": 0.0448684,
+      "core_clone_seconds": 0.0106756,
+      "core_commands_per_second": 5428.429052421761,
+      "native_commands_per_second": 12770.680478911661
+    }
+  ],
+  "scope": "Identical 573 captured command scenarios, three measured rounds after warmup. Core command expansion and mutation versus original ActionManager.ExecuteCommand with decoded input. Excludes state loading, JSON, native decoding, legality enumeration, AI, observation and IPC. Core initial clone cost is reported separately; per-action snapshots inside Execute are included. Timings are specific to these scenarios and this host."
+}

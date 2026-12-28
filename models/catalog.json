@@ -1,0 +1,41 @@
+{
+  "_about": "Descriptions shown by Polytopia Studio's model library (see README.md here). Paths are relative to models/. 'recommended' marks the model new users are steered to.",
+  "distilled_ens5_48x4.pt": {
+  "name": "Distilled ensemble",
+  "recommended": true,
+  "summary": "Strongest single network (December 2026): learned from five earlier models. 60% against League main g18 over 900 games, 75.3% on the range grid (League main g18: 70.8%). Play it at temperature 0."
+ },
+ "ensemble5.pt": {
+  "name": "Ensemble of five",
+  "summary": "Five models that vote on every move, the teacher of the distilled ensemble. 58.7% against League main g18 (600 games), 76.0% on the range grid; more than three times slower. Cannot be trained."
+ },
+ "league/mainA_g18.pt": {
+    "name": "League main g18",
+    "summary": "The best model until December 2026: all tribes, 11 and 14 maps, PFSP league with personas. 88.5% vs Crazy 1v1, 61.5% vs three Crazy bots.",
+    "bot": {"score": 0.885, "difficulty": "Crazy", "games": 96}
+  },
+  "league/main_g16.pt": {
+    "name": "Self-play after Crazy imitation g16",
+    "summary": "The reference model of 5 October (imitation, then PPO self-play). 91.7% vs Crazy 1v1, 58.3% vs three Crazy bots.",
+    "bot": {"score": 0.917, "difficulty": "Crazy", "games": 96}
+  },
+  "league/mainB_g15.pt": {
+    "name": "League B g15",
+    "summary": "Regular tribes on 11x11 with personas. 90.6% vs Crazy 1v1, 60.4% vs three Crazy bots.",
+    "bot": {"score": 0.906, "difficulty": "Crazy", "games": 96}
+  },
+  "league/wide96_from_A_g18.pt": {
+    "name": "Wide 96x6 from League main g18",
+    "summary": "League main g18 grown four times wider by distillation. 100% vs Crazy 1v1 (96 games); slower to run.",
+    "bot": {"score": 1.0, "difficulty": "Crazy", "games": 96}
+  },
+  "imitation_crazy_48x4_r3.pt": {
+    "name": "Imitation of the Crazy bot, round 3",
+    "summary": "Copies the game's Crazy AI (52% move agreement) before any self-play. A good origin for new training; 23% vs Crazy.",
+    "bot": {"score": 0.23, "difficulty": "Crazy", "games": 48}
+  },
+  "league/selfplay_g10.pt": {"name": "League opponent: self-play g10", "summary": "A league snapshot that runs list as an opponent. Keep it where it is."},
+  "league/imitation_selfplay_g36.pt": {"name": "League opponent: imitation + self-play g36", "summary": "A league snapshot that runs list as an opponent. Keep it where it is."},
+  "league/mainB_g6.pt": {"name": "League opponent: League B g6", "summary": "A league snapshot that runs list as an opponent. Keep it where it is."},
+  "league/mainB_g26.pt": {"name": "League opponent: League B g26", "summary": "A league snapshot that runs list as an opponent. Keep it where it is."}
+}
