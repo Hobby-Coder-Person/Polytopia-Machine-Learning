@@ -1,6 +1,6 @@
 name: release
 
-# Pushing a tag such as v0.2.0 builds the engine driver and publishes a ready-to-run download.
+# Pushing a tag such as v0.2.0 runs the tests, builds the engine driver and publishes a ready-to-run download.
 on:
   push:
     tags: ["v*"]
@@ -9,7 +9,13 @@ permissions:
   contents: write
 
 jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+    permissions:
+      contents: read
+
   release:
+    needs: tests
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
