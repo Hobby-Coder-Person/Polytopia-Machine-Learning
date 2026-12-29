@@ -133,7 +133,7 @@
           <form id="perpetual-form">
             <label data-new>Run name <input name="name" maxlength="80" placeholder="e.g. Domination · 11×11"></label>
             <label data-new>Starting model <select name="init" id="perpetual-init"></select><small>A saved model starts a new anchor line; its network shape is kept.</small></label>
-            <label data-new>Recipe <select id="perpetual-preset"><option value="standard" selected>Standard · 144 games / generation</option><option value="quick">Quick workflow check · tiny budgets</option><option value="custom">Custom recipe</option></select></label>
+            <label data-new>Recipe <select id="perpetual-preset"><option value="continue" selected>Continue the best model</option><option value="standard">Standard · for a new network</option><option value="quick">Quick workflow check · tiny budgets</option><option value="custom">Custom recipe</option></select></label>
             <p class="field-note" data-new id="perpetual-note">Two PPO epochs per generation at a constant 3e-4 learning rate, Adam moments carried across generations. Training exposure per generation is capped to keep the network plastic.</p>
             <div class="form-grid">
               <label>Generation limit <input name="generations" type="number" value="0" min="0" max="1000000" required><small>0 runs until you stop it</small></label>
@@ -163,13 +163,20 @@
               <label>League fraction <input name="league_fraction" type="number" value="0.2" min="0" max="1" step="any" required><small>Games against older anchors</small></label>
               <label>Self-play temperature <input name="temperature" type="number" value="1" min="0.05" max="5" step="any" required></label>
               <label>Game economy <select name="difficulty"><option value="0">Easy</option><option value="1" selected>Normal</option><option value="2">Hard</option><option value="3">Crazy</option></select><small>Star handicap of self-play games</small></label>
+              <label>Value learns from results <input name="value_lambda" type="number" value="0" min="0" max="1" step="any" required><small>1: the game's result; 0: its own next estimate</small></label>
+              <label>Decisions that teach the value <input name="value_share" type="number" value="1" min="0.001" max="1" step="any" required><small>A small share stops it memorising games</small></label>
+              <label>Credit fades per turn <input name="turn_lambda" type="number" value="0" min="0" max="1" step="any" required><small>0: per decision</small></label>
               <label>Teacher pull <input name="teacher_coef" type="number" value="0" min="0" max="10" step="any" required><small>KL to the starting model (imitation)</small></label>
               <label>Teacher fade <input name="teacher_decay" type="number" value="0.85" min="0" max="1" step="any" required><small>Multiplier per generation</small></label>
               <label>Network width <input name="width" type="number" value="48" min="8" max="256" required></label>
               <label>Residual blocks <input name="blocks" type="number" value="4" min="1" max="16" required></label>
               <label>Game workers <input name="workers" type="number" value="3" min="1" max="16" required><small>C# engine processes</small></label>
               <label>Episodes per worker <input name="envs_per_worker" type="number" value="24" min="1" max="128" required></label>
-            </div><label class="check-label"><input name="persist_optimizer" type="checkbox" checked><span>Carry Adam moments across generations<small>No optimizer restart each generation.</small></span></label></details>
+              <label>Player processes <input name="players" type="number" value="0" min="0" max="64" required><small>Fastest: one per core. 0: none</small></label>
+              <label>Training processes <input name="trainers" type="number" value="0" min="0" max="64" required><small>Fastest: one per core. 0: none</small></label>
+            </div><label class="check-label"><input name="symmetry" type="checkbox"><span>Value learns on turned and mirrored boards<small>Predicts unseen games better.</small></span></label>
+            <label class="check-label"><input name="lead_reward" type="checkbox" checked><span>The final score lead counts as reward<small>Off: only the result counts at the end.</small></span></label>
+            <label class="check-label"><input name="persist_optimizer" type="checkbox" checked><span>Carry Adam moments across generations<small>No optimizer restart each generation.</small></span></label></details>
             <details class="advanced"><summary>Measurement &amp; promotion</summary><div class="form-grid">
               <label>Anchor games / generation <input name="telemetry_games" type="number" value="48" min="2" max="10000" step="2" required></label>
               <label>Older-anchor games <input name="panel_games" type="number" value="24" min="0" max="10000" step="2" required></label>

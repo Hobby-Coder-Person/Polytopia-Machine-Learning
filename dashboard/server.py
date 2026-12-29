@@ -10,7 +10,9 @@ import json
 import mimetypes
 import os
 from pathlib import Path
+import re
 import secrets
+import socket
 import subprocess
 import sys
 import threading
@@ -29,7 +31,7 @@ import version  # noqa: E402
 from process_control import process_identity  # noqa: E402
 from polylearn.artifact_io import atomic_json  # noqa: E402
 from polylearn import jobs as job_rules  # noqa: E402
-from polylearn.recipes import FROZEN, PERPETUAL, SMOKE, changes, validate  # noqa: E402
+from polylearn.recipes import FROZEN, PERPETUAL, PRESETS, SMOKE, changes, validate  # noqa: E402
 from polylearn.perpetual import LEGACY, PATCH, terminate  # noqa: E402
 from polysharp import locate  # noqa: E402
 
@@ -40,15 +42,17 @@ STATIC = {'/': 'index.html', '/index.html': 'index.html', '/style.css': 'style.c
           '/training.js': 'training.js', '/models.js': 'models.js', '/watch.js': 'watch.js', '/start.js': 'start.js'}
 FLAGS = subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP if os.name == 'nt' else 0
 APP = 'polytopia-studio'
+ASSET = re.compile(r'(?:[\w-]+/)*[\w-]+\.(?:webp|json)', re.ASCII)       # never a drive, a share or a parent folder
 
 
-def spawn(args, log_path, record=None, mode='a'):
+def spawn(args, log_path, record=None, mode='a', **notes):
+    """Start a worker; ``record``: a file that gets its process identity and ``notes``."""
     log_path.parent.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, 'PYTHONIOENCODING': 'utf-8', 'POLYTOPIA_DIR': str(locate.game_dir()[0])}   # the folder chosen on the Start page
     with log_path.open(mode, encoding='utf-8') as log:
         process = subprocess.Popen(args, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, creationflags=FLAGS, env=env)
     if record:
-        atomic_json(record, dict(pid=process.pid, identity=process_identity(process.pid)))
+        atomic_json(record, dict(pid=process.pid, identity=process_identity(process.pid), started=time.time(), **notes))
     return process
 
 
@@ -82,10 +86,12 @@ def recipe_flags(values):
 
 
 def run_changes(run, body):
-    """Validated {key: new value} for the settings ``body`` changes in ``run``'s saved recipe."""
+    """Validated {key: new value} for the settings ``body`` changes in ``run``'s saved recipe, together with
+    the changes that are still waiting for the next generation (``body`` wins)."""
     saved = store.read_json(store.PERPETUAL / run['id'] / 'config.json', {})
     current = validate(dict(LEGACY, **saved), PERPETUAL)
-    given = {k: v for k, v in body.items() if k in PERPETUAL and k not in FROZEN}
+    waiting = store.store_patch(store.PERPETUAL / run['id']) or {}
+    given = {k: v for k, v in {**waiting, **body}.items() if k in PERPETUAL and k not in FROZEN}
     diff = changes(current, validate(dict(current, **given), PERPETUAL))
     generations = diff.get('generations', [None, current['generations']])[1]
     if generations and generations <= run['generation']:
@@ -180,16 +186,18 @@ class Studio:
                 if not run or not run['can_resume']:
                     raise ValueError('This run cannot be resumed')
                 args = [sys.executable, '-u', script, '--resume', run['id'], *recipe_flags(run_changes(run, b))]
+                (store.PERPETUAL / run['id'] / PATCH).unlink(missing_ok=True)       # its changes are among the flags now
                 run_id = run['id']
             else:
                 smoke = b.get('smoke') is True
                 given = {k: v for k, v in b.items() if k in PERPETUAL and k != 'seed'}
-                config = validate(given, dict(PERPETUAL, **(SMOKE if smoke else {})))
+                preset = PRESETS.get(str(b.get('preset')), {})              # for the settings that the form does not show
+                config = validate(given, {**PERPETUAL, **preset, **(SMOKE if smoke else {})})
                 name = b.get('name', '')
                 if not isinstance(name, str) or len(name) > 80:
                     raise ValueError('Run name must be at most 80 characters')
                 run_id = 'perpetual_' + datetime.now().strftime('%Y%m%d_%H%M%S_') + secrets.token_hex(3)
-                args = [sys.executable, '-u', script, '--run-id', run_id, '--name', name.strip() or 'Perpetual self-play']
+                args = [sys.executable, '-u', script, '--run-id', run_id, '--name=' + (name.strip() or 'Perpetual self-play')]
                 if smoke:
                     args.append('--smoke')
                 if b.get('init'):
@@ -197,7 +205,8 @@ class Studio:
                     args += ['--init', str(init)]
                 args += recipe_flags(config)
             folder = store.PERPETUAL / run_id
-            self.processes[run_id] = spawn(args, folder / 'console.log')
+            self.processes[run_id] = spawn(args, folder / 'console.log', folder / 'worker.json',
+                                           name=run['name'] if b.get('resume') else name.strip())
             return dict(id=run_id)
 
     def perpetual_recipe(self, b):
@@ -209,9 +218,13 @@ class Studio:
             if not run['live']:
                 raise ValueError('This run is not running; use Resume with these settings')
             values = run_changes(run, b)
+            patch = store.PERPETUAL / run['id'] / PATCH
             if not values:
+                if patch.exists():                       # back to the settings in use: withdraw the waiting change
+                    patch.unlink()
+                    return dict(ok=True, changes={})
                 raise ValueError('Nothing changed')
-            atomic_json(store.PERPETUAL / run['id'] / PATCH, values)
+            atomic_json(patch, values)
             return dict(ok=True, changes=values)
 
     def perpetual_control(self, b):
@@ -265,7 +278,7 @@ class Studio:
             spawn([sys.executable, '-u', '-m', 'polylearn.spectate', '--a', str(a_path), '--b', b_arg,
                    '--difficulty', str(difficulty), '--turns', str(turns), '--size', str(size), '--seed', str(seed),
                    '--mode', str(mode), '--search', str(search),
-                   '--out', str(folder), '--label-a', a_model['name'], '--label-b', b_label], folder / 'console.log')
+                   '--out', str(folder), '--label-a', a_model['name'], '--label-b', b_label], folder / 'console.log', folder / 'worker.json')
             return dict(id=watch_id)
 
     # ------------------------------------------------------------ first-run setup
@@ -339,7 +352,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(dict(app=APP, root=str(ROOT), version=version.API_VERSION, code=CODE,
                                        port=self.server.server_port))
             if path == '/api/bootstrap':
-                return self.reply(dict(token=studio.token, models=studio.models(), defaults=PERPETUAL, smoke=SMOKE,
+                return self.reply(dict(token=studio.token, models=studio.models(), defaults=PERPETUAL, smoke=SMOKE, presets=PRESETS,
                                        frozen=FROZEN, legacy=LEGACY,
                                        job_defaults=job_rules.JOB, setup=readiness.summary(studio.models()), **studio.state()))
             if path == '/api/setup':
@@ -362,9 +375,9 @@ class Handler(BaseHTTPRequestHandler):
             if path == '/assets/manifest.json' and not (WEB / 'assets/manifest.json').is_file():
                 return self.reply(None)          # no game art imported: the Watch view draws vectors
             if path.startswith('/assets/'):     # game art from tools/import_assets.py (only files inside web/assets)
-                base = (WEB / 'assets').resolve()
-                f = (base / path[len('/assets/'):]).resolve()
-                if not f.is_relative_to(base) or not f.is_file() or f.suffix not in ('.webp', '.json'):
+                name = path[len('/assets/'):]
+                f = WEB / 'assets' / name
+                if not ASSET.fullmatch(name) or not f.is_file():
                     return self.reply({'error': 'Not found'}, 404)
                 return self.reply(f.read_bytes(), content_type='image/webp' if f.suffix == '.webp' else 'application/json')
             if path in STATIC:
@@ -425,11 +438,21 @@ class Handler(BaseHTTPRequestHandler):
             self.reply({'error': str(error)}, 500)
 
 
+class Server(ThreadingHTTPServer):
+    """Windows lets a second program bind a port "in reuse" and take part of its requests: ask for it alone."""
+    allow_reuse_address = os.name != 'nt'
+
+    def server_bind(self):
+        if hasattr(socket, 'SO_EXCLUSIVEADDRUSE'):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--port', type=int, default=8780)
     a = ap.parse_args()
-    server = ThreadingHTTPServer(('127.0.0.1', a.port), Handler)
+    server = Server(('127.0.0.1', a.port), Handler)
     server.studio = Studio()
     print(f'Polytopia Studio http://127.0.0.1:{server.server_port}', flush=True)
     try:

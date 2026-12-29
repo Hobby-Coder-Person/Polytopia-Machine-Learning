@@ -16,8 +16,8 @@ import ctypes as C
 
 import numpy as np
 
-from .game import Engine, Match, NATURE_PLAYER_ID, ENDED, _arr_ptr
-from .runtime import Obj, i32, u8, u32, enum, ret_i32, ret_u32, ret_u8, ret_obj
+from .game import Engine, NATURE_PLAYER_ID, _arr_ptr
+from .runtime import ret_i32, ret_obj
 
 # observation planes
 PLANES = ("terrain", "owner_self", "owner_enemy", "capital", "road", "route",

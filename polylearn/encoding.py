@@ -139,16 +139,16 @@ def merge(parts):
     out = {k: np.concatenate([p[k] if k in p else fill[k](p) if k in fill else p[k] for p in parts]) for k in keys}
     h = max(p['planes'].shape[-2] for p in parts)
     w = max(p['planes'].shape[-1] for p in parts)
-    planes = []
-    for p in parts:
+    first = parts[0]['planes']
+    out['planes'] = planes = np.zeros((len(out['action']), first.shape[1], h, w), np.result_type(*(p['planes'].dtype for p in parts)))
+    start = 0
+    for p in parts:                                              # straight into place: they are gigabytes
         block = p['planes']
+        place = planes[start:start + len(block)]
         if block.shape[-2:] != (h, w):
-            padded = np.zeros(block.shape[:2] + (h, w), dtype=block.dtype)
-            padded[:, INDEX['terrain']] = OFF_BOARD
-            padded[:, :, :block.shape[-2], :block.shape[-1]] = block
-            block = padded
-        planes.append(block)
-    out['planes'] = np.concatenate(planes)
+            place[:, INDEX['terrain']] = OFF_BOARD
+        place[:, :, :block.shape[-2], :block.shape[-1]] = block
+        start += len(block)
     out['extent'] = np.concatenate([extent_of(p) for p in parts])
     counts = np.concatenate([np.diff(p['offsets']) for p in parts])
     out['offsets'] = np.zeros(len(counts) + 1, dtype=np.int64)
@@ -156,13 +156,30 @@ def merge(parts):
     return out
 
 
-def subset(data, rows):
-    """The decisions ``rows`` (a mask or indices) of a finished rollout, as a finished rollout."""
+class Picked:
+    """The rows ``rows`` of ``array`` without a copy of them (the boards of a generation take gigabytes)."""
+
+    def __init__(self, array, rows):
+        self.array, self.rows = array, rows
+        self.dtype, self.shape = array.dtype, (len(rows), *array.shape[1:])
+        self.nbytes = int(np.prod(self.shape, dtype=np.int64)) * array.itemsize
+
+    def write(self, out):
+        for start in range(0, len(self.rows), 4096):
+            out[start:start + 4096] = self.array[self.rows[start:start + 4096]]
+
+    def copy(self):
+        return self.array[self.rows]
+
+
+def subset(data, rows, lazy=False):
+    """The decisions ``rows`` (a mask or indices) of a finished rollout, as a finished rollout.
+    ``lazy`` leaves the boards where they are (``Picked``)."""
     rows = np.flatnonzero(rows) if np.asarray(rows).dtype == bool else np.asarray(rows)
     counts = np.diff(data['offsets'])[rows]
     offsets = np.concatenate([[0], np.cumsum(counts)])
     picks = np.repeat(data['offsets'][rows] - offsets[:-1], counts) + np.arange(offsets[-1])
-    out = {k: v[rows] for k, v in data.items() if k not in ('offsets', 'features')}
+    out = {k: Picked(v, rows) if lazy and k == 'planes' else v[rows] for k, v in data.items() if k not in ('offsets', 'features')}
     return dict(out, features=data['features'][picks], offsets=offsets)
 
 
@@ -174,6 +191,36 @@ def pad_features(feature_list, minimum=1):
     if len(feature_list):
         out[mask] = np.concatenate(feature_list)
     return out, mask
+
+
+SYMMETRIES = 8          # the ways to turn and mirror a square board; the rules of the game are the same in all of them
+
+
+def turned(planes, k):
+    """Boards ``[..., H, W]`` (NumPy or PyTorch) seen in symmetry ``k``: 4 swaps x and y, then 1 mirrors x and 2 mirrors y."""
+    if isinstance(planes, np.ndarray):
+        if k & 4:
+            planes = planes.swapaxes(-1, -2)
+        return planes[..., ::-1 if k & 2 else 1, ::-1 if k & 1 else 1]
+    if k & 4:
+        planes = planes.transpose(-1, -2)
+    axes = [axis for axis, bit in ((-1, 1), (-2, 2)) if k & bit]
+    return planes.flip(axes) if axes else planes
+
+
+def turned_actions(features, k, height, width):
+    """Action features ``[..., 7]`` (NumPy or PyTorch) for the board ``turned(planes, k)``; ``height`` and ``width`` are those
+    before turning. A tile an action does not have (-1) stays absent. No other feature has a direction."""
+    out = features.copy() if isinstance(features, np.ndarray) else features.clone()
+    if k & 4:
+        out[..., 1], out[..., 2], out[..., 3], out[..., 4] = features[..., 2], features[..., 1], features[..., 4], features[..., 3]
+        height, width = width, height
+    for bit, columns, last in ((1, (1, 3), width - 1), (2, (2, 4), height - 1)):
+        if k & bit:
+            for c in columns:
+                x = out[..., c]
+                out[..., c] = last - x + (x < 0) * (2 * x - last)        # x < 0 stays x
+    return out
 
 
 def ragged(data, indices):

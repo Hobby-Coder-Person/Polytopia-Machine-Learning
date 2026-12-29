@@ -2,8 +2,8 @@ import sys, os, ctypes as C
 from pathlib import Path
 PROJECT = str(Path(__file__).resolve().parents[2])   # the project root
 sys.path.insert(0, PROJECT)
-from polyheadless.runtime import (Runtime, Obj, i32, u8, u32, enum, boolean, out,
-                                  ret_i32, ret_u8, ret_u32, ret_bool, ret_obj,
+from polyheadless.runtime import (Runtime, Obj, i32, u8, enum, boolean, out,
+                                  ret_i32, ret_u8, ret_bool, ret_obj,
                                   Il2CppError)
 ROOT = PROJECT
 GL = "GameLogicAssembly.dll"

@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "calib"))
 from parity_cases import records
-from oracle_fixture import Fixture, GL, ret_obj, i32, u8, boolean
+from oracle_fixture import Fixture, GL, ret_obj, i32, boolean
 from polyheadless.runtime import Class
 
 root = Path(__file__).resolve().parents[2]

@@ -2,7 +2,6 @@
 import unittest
 
 import numpy as np
-import torch
 
 import polylearn  # noqa: F401
 from polylearn import imitate, ppo

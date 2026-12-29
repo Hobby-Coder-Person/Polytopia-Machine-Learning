@@ -1,7 +1,7 @@
 import sys, os, ctypes as C
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from polyheadless.game import Engine, _arr_ptr
-from polyheadless.runtime import Obj, i32, ret_i32, ret_obj
+from polyheadless.runtime import ret_obj
 eng = Engine(); rt = eng.rt
 m = eng.new_match(opponents=1, map_size=11, seed=2024)
 print("before start:")

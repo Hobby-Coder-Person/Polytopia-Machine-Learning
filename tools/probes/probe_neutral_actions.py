@@ -5,8 +5,8 @@ from pathlib import Path
 import sys
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
-from polyheadless.game import Engine,GL,_arr_ptr
-from polyheadless.runtime import Obj,enum,boolean,ret_obj,ret_i32,u8,i32
+from polyheadless.game import Engine,_arr_ptr
+from polyheadless.runtime import Obj,enum,boolean,ret_obj,u8,i32
 
 eng=Engine();m=eng.new_match(seed=86001,tribes=[4,17],map_size=11,game_mode=1);m.start()
 player=m.current_player();pid=m.player_id(player)

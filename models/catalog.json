@@ -1,9 +1,13 @@
 {
   "_about": "Descriptions shown by Polytopia Studio's model library (see README.md here). Paths are relative to models/. 'recommended' marks the model new users are steered to.",
-  "distilled_ens5_48x4.pt": {
-  "name": "Distilled ensemble",
+  "sharp_48x4.pt": {
+  "name": "Sharp self-play",
   "recommended": true,
-  "summary": "Strongest single network (December 2026): learned from five earlier models. 60% against League main g18 over 900 games, 75.3% on the range grid (League main g18: 70.8%). Play it at temperature 0."
+  "summary": "Strongest model (29 December 2026): the distilled ensemble after 60 generations of self-play. 59% against it over 600 fresh games, 65% against League main g18, 80.2% on the range grid. Play it at temperature 0."
+ },
+ "distilled_ens5_48x4.pt": {
+  "name": "Distilled ensemble",
+  "summary": "The strongest single network until 29 December 2026: learned from five earlier models. 60% against League main g18 over 900 games, 75.3% on the range grid (League main g18: 70.8%). Play it at temperature 0."
  },
  "ensemble5.pt": {
   "name": "Ensemble of five",

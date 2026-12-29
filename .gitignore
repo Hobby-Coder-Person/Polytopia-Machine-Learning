@@ -48,6 +48,7 @@ models/archive/
 models/experiments/
 !models/imitation_crazy_48x4_r3.pt
 !models/distilled_ens5_48x4.pt
+!models/sharp_48x4.pt
 !models/ensemble5.pt
 !models/league/main_g16.pt
 !models/league/mainA_g18.pt

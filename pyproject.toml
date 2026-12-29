@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "polytopia-ml"
-version = "0.3.0"
+version = "0.4.0"
 description = "Reinforcement learning for The Battle of Polytopia on the game's own headless engine: Polysharp drivers, PolyNet, PPO league training and Polytopia Studio."
 readme = "README.md"
 license = {text = "MIT"}
@@ -21,10 +21,32 @@ probes = ["capstone"]         # disassembly probes in tools/probes
 art = ["pillow"]              # tools/import_assets.py (game art for the Watch view)
 test = ["pytest"]
 
+[project.scripts]
+polytopia = "polylearn.__main__:main"      # the same as: python -m polylearn
+
 [tool.setuptools]
 # The C# solution (polysharp/src), docs, tools and data are not part of the Python package;
 # use an editable install from a clone: pip install -e .
 packages = ["polylearn", "polysharp", "polyheadless"]
+
+[tool.ruff]
+line-length = 180
+target-version = "py310"
+extend-exclude = ["dashboard/web"]
+
+[tool.ruff.lint]
+# Mistakes, not taste: undefined and unused names, syntax the oldest supported Python lacks, common bugs.
+select = ["E9", "F", "B", "PLE"]
+ignore = [
+    "B007",    # an unused loop variable names what is looped over
+    "B023",    # closures over loop variables: every one here is called inside its iteration
+    "B028",    # warnings without a stacklevel
+    "B904",    # raising in an except clause already chains the cause
+    "B905",    # zip(strict=...)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]       # the package's public names
 
 [tool.pytest.ini_options]
 testpaths = ["polylearn/tests"]

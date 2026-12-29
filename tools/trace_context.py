@@ -16,13 +16,12 @@ def main():
     ap.add_argument('--radius', type=int, default=1)
     ap.add_argument('--records', type=int, default=3, help='records to show from the start of the command')
     a = ap.parse_args()
-    tiles, players, window = {}, {}, []
+    tiles, window = {}, []
     with open(a.trace, encoding='utf-8') as source:
         for line in source:
             if line.startswith('{"kind": "init"'):
                 r = json.loads(line)
                 tiles = {(t['x'], t['y']): t for t in r['snapshot']['map_grid']}
-                players = {p['id']: p for p in r['snapshot']['players']}
                 continue
             if not line.startswith('{"kind": "action"'):
                 continue
@@ -33,7 +32,6 @@ def main():
                 window.append(r)
                 for t in r['map_delta']:
                     tiles[(t['x'], t['y'])] = t
-                players = {p['id']: p for p in r['players']}
                 continue
             window.append(r)
             break

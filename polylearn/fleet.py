@@ -119,6 +119,7 @@ def _player(conn, counter, stop, played, steps, envs, size, seed, threads):
                 arena.strategy_choices.clear()
                 if record and len(rollout):
                     send_arrays(conn, rollout.finish())
+                rollout = None                                   # not kept until the next request: training needs the memory
             except Exception:  # noqa: BLE001 - reported to the caller, which closes the fleet
                 conn.send(('error', traceback.format_exc()))
                 return

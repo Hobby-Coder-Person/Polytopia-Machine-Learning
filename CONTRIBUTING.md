@@ -1,7 +1,7 @@
 # Contributing
 
 Set the project up with the [setup guide](docs/guides/setup.md) and run `Test-Polytopia.cmd` before you send a change. Tests that need the game
-skip themselves when it is not installed.
+skip themselves when it is not installed. CI also runs `ruff check .`.
 
 ## Never commit
 

@@ -27,7 +27,7 @@ def python_run(games,ml):
         if not ok: raise RuntimeError(error)
         while not m.is_over:
             if ml and m.player_id(m.current_player())!=255:
-                legal=m.legal_commands()
+                m.legal_commands()                       # timed: the agent needs the list
                 env.m=m;env.agent_pid=m.player_id(m.current_player())
                 env.observe()
             _,ok,error=m.step_ai()

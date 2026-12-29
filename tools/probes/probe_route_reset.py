@@ -1,6 +1,5 @@
 """Observe route reset, path marking, and movement costs separately."""
 import ctypes as C
-import json
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "calib"))

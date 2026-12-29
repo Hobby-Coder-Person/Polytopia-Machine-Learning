@@ -75,7 +75,8 @@ def layout_comment(t, cnames, meta, ns):
     if st:
         lines.append("  static (klass->static_fields):")
         for n, off, ty in st:
-            lines.append(f"    0x{off:03X}  {re.sub(r'(?:[A-Za-z_][A-Za-z0-9_]*\.)+(?=[A-Za-z_])', '', ty):<28} {n}")
+            kind = re.sub(r"(?:[A-Za-z_][A-Za-z0-9_]*\.)+(?=[A-Za-z_])", "", ty)
+            lines.append(f"    0x{off:03X}  {kind:<28} {n}")
     vt = meta["vtables"].get(t["name"])
     if vt and not all(n.startswith("System.Object.") for n in vt):
         lines.append(f"  vtable (klass + 0x{meta['layout']['vtable']:X}, 16 bytes per slot):")

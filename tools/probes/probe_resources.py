@@ -3,8 +3,8 @@ import ctypes as C
 import json
 import sys
 from pathlib import Path
-from oracle_fixture import Fixture,GL,ret_obj,i32,enum,u8,coords,boolean
-from polyheadless.runtime import ret_f32,ret_u32
+from oracle_fixture import Fixture,GL,ret_obj,i32,enum,coords,boolean
+from polyheadless.runtime import ret_f32
 root=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(root/"tools/calib"))
 from parity_cases import records

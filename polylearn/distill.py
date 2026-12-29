@@ -32,7 +32,7 @@ import torch  # noqa: E402
 from . import ROOT, loop, ppo  # noqa: E402
 from .arena import Policy  # noqa: E402
 from .encoding import Rollout  # noqa: E402
-from .imitate import fit, merge, value_targets  # noqa: E402
+from .imitate import fit, value_targets  # noqa: E402
 from .jobs import Report, display  # noqa: E402
 from .model import load, save  # noqa: E402
 from .recipes import CLASSIC, RECIPE, validate  # noqa: E402

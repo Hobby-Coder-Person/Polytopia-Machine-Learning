@@ -40,7 +40,7 @@ import torch  # noqa: E402
 from . import ROOT, loop, ppo, strategy  # noqa: E402
 from .arena import EXPERT, Game, Policy, tribe_pool, tribes_for, seed_of  # noqa: E402
 from .encoding import STRATEGY_COLUMNS, Rollout  # noqa: E402
-from .imitate import measure, merge, subset, value_targets  # noqa: E402
+from .imitate import merge, value_targets  # noqa: E402
 from .jobs import Report, display  # noqa: E402
 from .locking import Lock  # noqa: E402
 from .model import load, masked_log_softmax, save  # noqa: E402

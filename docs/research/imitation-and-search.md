@@ -70,7 +70,10 @@ opponent's reply. The search plans whole turns instead.
    then lets the opponent move.
 
 The opponent's reply is never simulated, and observations respect fog, so the
-search uses only what the player could know.
+search uses only what the player could know. (Not quite, it turned out: until
+version 0.4 a sampled plan went on after an action that lifted the fog, and could
+be chosen for what it had found. Plans now stop there:
+[fair turn search](strength.md#turn-search-made-fair).)
 
 Commands:
 

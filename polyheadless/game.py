@@ -15,9 +15,8 @@ engine, window, GPU or game loop. Intended as an RL environment backend.
 import ctypes as C
 import os
 
-from .runtime import (Runtime, Obj, Class, Il2CppError, i32, u8, u16, u32, f32,
-                      enum, boolean, out, ret_i32, ret_u8, ret_u16, ret_u32,
-                      ret_bool, ret_str, ret_obj, ARRAY_DATA_OFFSET)
+from .runtime import (Runtime, Obj, Il2CppError, i32, u8, u32, enum, boolean, out, ret_i32, ret_u8, ret_u32,
+                      ret_bool, ret_obj, ARRAY_DATA_OFFSET)
 
 GL = "GameLogicAssembly.dll"
 BB = "PolytopiaBackendBase.dll"
@@ -541,7 +540,6 @@ class Match:
         out_cmds = []
         for u, ux, uy in self.units_of(pid):
             unit = Obj(rt, u)
-            ud = unit.get_obj("UnitData")
             stats = rt.cls(GL,"","UnitDataExtensions")
             mv = ret_i32(rt,stats.call("GetMovement",unit,self.state))
             rng = ret_i32(rt,stats.call("GetRange",unit,self.state))

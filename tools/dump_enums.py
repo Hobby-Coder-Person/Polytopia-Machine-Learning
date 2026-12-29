@@ -1,4 +1,4 @@
-import sys, os, json
+import sys, json
 from pathlib import Path
 PROJECT = str(Path(__file__).resolve().parents[1])   # the project root
 sys.path.insert(0, PROJECT)

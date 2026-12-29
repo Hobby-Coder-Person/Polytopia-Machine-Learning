@@ -1,11 +1,10 @@
 """Observe MinHeap tie order through public Push/Pop methods."""
 import ctypes as C
-import json
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from polyheadless.game import Engine, GL, coords
-from polyheadless.runtime import Class, Obj, ret_obj, ret_bool, f32, i32
+from polyheadless.runtime import Class, ret_obj, ret_bool, f32
 
 e = Engine()
 rt = e.rt

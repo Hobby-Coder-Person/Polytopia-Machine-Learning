@@ -25,11 +25,11 @@ Everything stays on your PC. Prefer the command line? See the [setup guide](docs
 
 ## How strong is it?
 
-The recommended model, `models/distilled_ens5_48x4.pt`, against the game's hardest bot (Crazy), 48 games each, all 16 tribes:
+The recommended model, `models/sharp_48x4.pt`, against the game's hardest bot (Crazy), 48 games each, all 16 tribes:
 
 | 1v1, 11×11 | 1v1, 16×16 | 1v1, 20×20 | 3 players | 4 players | 6 players | Perfection | Glory |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 85% | 98% | 85% | 60% | 58% | 38% | 88% | 90% |
+| 94% | 94% | 92% | 65% | 67% | 44% | 92% | 96% |
 
 It is a small network (326,000 parameters) that runs on an ordinary CPU. Large free-for-alls are its weak spot.
 [How this was measured, and what helped](docs/research/strength.md).

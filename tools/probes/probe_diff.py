@@ -1,7 +1,6 @@
-import sys, os, ctypes as C
+import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from polyheadless.game import Engine
-from polyheadless.runtime import Obj, i32, ret_i32, ret_obj
 eng = Engine(); rt = eng.rt
 
 def runs(blob_a, blob_b, label):

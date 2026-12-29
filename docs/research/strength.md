@@ -165,6 +165,81 @@ greedy games against `distilled_ens5_48x4.pt`, and the best one 300 pairs on fre
 Nothing was gained, and the model was left alone. The 52.5% was the luck of the best of seven, which is why only the fresh games count.
 The network's overall taste for each of these kinds of action is about right; what it lacks is in the single decisions.
 
+## A critic that learns on turned boards
+
+The rules do not care which way a map is turned, but the network does not know that. Showing the critic its boards in one of eight random
+turns and mirror images (`symmetry`) makes a game's result much harder to memorise. Fitted with `ppo.fit_critic` on 770 games and
+measured on 190 others (42,788 decisions; self-play of `distilled_ens5_48x4.pt`), squared error against the result:
+
+| Critic | Error | Correlation |
+|---|---:|---:|
+| always the mean | 0.562 | |
+| before fitting | 0.339 | 0.65 |
+| fitted, 1 pass, two seeds | 0.332, 0.313 | 0.67, 0.68 |
+| fitted, 3 passes | 0.358 | 0.64 |
+| **turned, 1 pass, two seeds** | **0.276, 0.264** | 0.72, 0.73 |
+| turned, 3 passes | 0.269 | 0.73 |
+| turned, 3 passes, a quarter of the decisions | 0.270 | 0.72 |
+
+Without turning, three passes reached 0.044 on the training games: memorised. Only the value and auxiliary losses use turned boards. The policy
+does not: turned, it is measurably a different player, and averaging it over all eight views won only 47.0 ± 2.1% against a single view.
+
+## Self-play works again: `sharp_48x4`
+
+`sharp_20261229` trained on from `distilled_ens5_48x4.pt`, its critic first refitted as above: 160 games per generation, settings of
+`--preset continue`. Score of each generation against the start, 48 games each, pooled:
+
+| Generations | 1–10 | 11–20 | 21–30 | 31–40 | 41–50 | 51–60 | 61–70 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Score (480 games each) | 48% | 52% | 55% | 56% | 62% | 62% | 63% |
+
+The weight average at generation 60, a point fixed before the test, then played fresh games, greedily, with sides swapped, all tribes, on 11, 14
+and 16 maps in all three modes:
+
+| Opponent | Score | Games |
+|---|---:|---:|
+| **`distilled_ens5_48x4.pt`** | **59.2 ± 1.5%** | 600 |
+| `mainA_g18` | 65.0 ± 2.2% | 300 |
+| `ensemble5.pt` (five networks) | 56.3 ± 2.5% | 200 |
+
+On the range grid against Crazy (48 games per cell, seed 90001) it scores 80.2%, the older model 77.3% on the same games. That difference is
+[within chance](../../reports/range/sharp_20261229.json); the head-to-head result carries the claim. Six-player games did not improve (44% and 52%).
+
+**What made the difference?** Not isolated. `horizon_20261222` also rewarded only the result, but lost ground (45%). New here are the critic on
+turned boards, self-play at temperature 0.3 with the matching gradient, a learning rate of 1e-4 instead of 3e-4 with batches of 4,096, and
+games against Crazy bots. At temperature 1 the model plays far below its strength (38.8% against its own greedy play, 160 games), so earlier runs were
+improving a player that is never used. Twenty generations showed nothing (51.9 ± 1.7%); moving the weights three times as far along the
+same direction made it worse (44.4 ± 2.3%). Patience, not larger steps. Since generation 41 the gain has levelled off.
+
+## Promotion tests were too short
+
+A promotion rung played at most 240 pairs. How often would it have passed a candidate that truly scores 55%? 150 simulated ladders per cell:
+
+| Pairs per rung | Rung 1 | Rung 10 | A candidate that is no better |
+|---|---:|---:|---:|
+| 240 (before) | 29% | 3% | 0 to 3% |
+| 480 | 59% | 7% | 0 to 3% |
+| **960** | **93%** | **57%** | 0 to 3% |
+
+A long run could hardly ever recognise progress. `rung_max_pairs` is now 960, and a rung stops at 240 pairs when the candidate is not ahead,
+so poor candidates cost what they did. The bound on false promotions is unchanged.
+
+## Turn search made fair
+
+A sampled plan used to continue after an action that lifted the fog, so the search could compare what different scouting moves would find and
+then play the luckiest. A plan now ends at its first discovery, and the search plans again from there. `distilled_ens5_48x4.pt` with a critic
+fitted as above, 96 games against three Crazy bots on 14×14, the same games in every row, 8 plans, margin 0.1:
+
+| Play | Score | Against greedy, paired |
+|---|---:|---:|
+| greedy | 50.0% | |
+| search, fair | 58.3% | +8.3 ± 4.3 |
+| search, fair, plans valued as the mean of eight views | 58.3% | +8.3 ± 3.8 |
+| search, looking under the fog (before) | 53.1% | +3.1 ± 4.0 |
+
+Peeking had not even helped. The fair search looks better than greedy play, but at two standard errors and as the best of several settings this
+is a lead to follow, not a result; and it takes about eight times as long. Eight views gave nothing more, so that option was not kept.
+
 ## Checks on game 2.18.3
 
 The engine tests and training were run on 2.18.3.16970 (game version 124). `native-golden`, `native-differential` and

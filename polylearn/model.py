@@ -43,7 +43,7 @@ import torch.nn.functional as F
 
 from . import kernel
 from .encoding import (BITMASKS, CATEGORICAL, EMPIRE, INDEX, INPUTS, KINDS, NUMERIC,
-                       OPPONENTS, PARAMETERS, SCALARS)
+                       OPPONENTS, PARAMETERS, SCALARS, SYMMETRIES, turned, turned_actions)
 from .units import table as unit_table
 
 ARCHITECTURE = 'polynet-v4'   # v2: mode context; v3: strategy code; v4: optional global/threat/geometry parts
@@ -263,14 +263,22 @@ class PolyNet(nn.Module):
 class Ensemble(nn.Module):
     """Several networks that decide together: the mean of their log-probabilities (so an action one of them
     is sure is wrong is not played). The value is member ``critic``'s, the last by default: critics of
-    different runs predict different things (ppo.targets). Plays wherever a PolyNet does; not trained."""
+    different runs predict different things (ppo.targets). Plays wherever a PolyNet does; not trained.
 
-    def __init__(self, members, critic=-1):
+    With ``symmetries`` 8 every member also sees the board turned and mirrored in all eight ways
+    (encoding.turned). The rules know no direction, but a network that learned from one view of every
+    position does not quite know that, so its eight answers differ a little and their mean is better."""
+
+    def __init__(self, members, critic=-1, symmetries=1):
         super().__init__()
+        if symmetries not in (1, SYMMETRIES):
+            raise ValueError(f'symmetries must be 1 or {SYMMETRIES}')
+        self.symmetries = symmetries
         self.members = nn.ModuleList(members)
         self.critic = critic % len(members)
         first = members[0].config
-        self.config = dict(members=[m.config for m in members], critic=self.critic, width=first['width'], blocks=first['blocks'], features=[])
+        self.config = dict(members=[m.config for m in members], critic=self.critic, symmetries=symmetries, width=first['width'], blocks=first['blocks'],
+                           features=[])
 
     def channels_last(self):
         for m in self.members:
@@ -278,18 +286,20 @@ class Ensemble(nn.Module):
         return self
 
     def forward(self, planes, scalars, features, mask):
-        return self.combine([m(planes, scalars, features, mask) for m in self.members], mask)
+        h, w = planes.shape[-2:]
+        views = [(turned(planes, k), turned_actions(features, k, h, w)) for k in range(self.symmetries)]
+        return self.combine([m(p, scalars, f, mask) for p, f in views for m in self.members], mask)
 
     def combine(self, outs, mask):
-        """The ensemble's answer from its members' (logits, value)."""
+        """The ensemble's answer from its members' (logits, value), symmetry by symmetry."""
         logits = torch.stack([masked_log_softmax(o[0], mask) for o in outs]).mean(0)
-        return logits.masked_fill(~mask, -1e9), outs[self.critic][1]
+        return logits.masked_fill(~mask, -1e9), torch.stack([o[1] for o in outs[self.critic::len(self.members)]]).mean(0)
 
 
 def build(config):
     """An untrained network of a saved ``config``."""
     if 'members' in config:
-        return Ensemble([build(c) for c in config['members']], config['critic'])
+        return Ensemble([build(c) for c in config['members']], config['critic'], config.get('symmetries', 1))
     return PolyNet(**config)
 
 

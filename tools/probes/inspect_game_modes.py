@@ -4,7 +4,6 @@ import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from polyheadless.game import Engine
-from polyheadless.runtime import enum
 e=Engine();rt=e.rt
 for name in ('GameMode','GameType'):
     cls=rt.cls('PolytopiaBackendBase.dll','PolytopiaBackendBase.Game',name)

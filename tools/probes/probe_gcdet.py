@@ -1,4 +1,4 @@
-import sys, os, gc, ctypes as C
+import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from polyheadless.game import Engine
 eng = Engine(); rt = eng.rt

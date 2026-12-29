@@ -24,7 +24,7 @@ function renderHero(d) {
   if (gain != null) { sub.append(' · '); const b = document.createElement('b'); b.textContent = signed(gain) + ' over the last 10 generations'; sub.append(b); }
   Charts.spark($('#hero-spark'), h.map(r => r.elo));
   const cells = [['Games played', compact(d.run.totals?.games)], ['Decisions trained', compact(d.run.totals?.decisions)],
-    ['Anchor promotions', number(d.run.promotions ? d.events.filter(e => e.type === 'promoted').length : 0)], ['Compute time', duration(d.run.wall_s)]];
+    ['Anchor promotions', number(d.run.promoted ?? 0)], ['Compute time', duration(d.run.wall_s)]];
   $('#hero-row').replaceChildren(...cells.map(([label, value]) => {
     const div = document.createElement('div'), s = document.createElement('span'), strong = document.createElement('strong');
     s.textContent = label; strong.textContent = value; div.append(s, strong); return div;

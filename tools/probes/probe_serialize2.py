@@ -1,7 +1,7 @@
 import sys, os, ctypes as C
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from polyheadless.game import Engine, GL
-from polyheadless.runtime import (Obj, i32, u8, out, ret_i32, ret_bool, ret_obj,
+from polyheadless.runtime import (i32, ret_i32, ret_bool, ret_obj,
                                   Il2CppError, ARRAY_DATA_OFFSET)
 
 eng = Engine(); rt = eng.rt

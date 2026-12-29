@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "calib"))
 from parity_cases import records
-from oracle_fixture import Fixture, coords, i32, u8, u16, u32, enum, boolean, ret_obj, ret_i32, GL
+from oracle_fixture import Fixture, coords, i32, u8, enum, boolean, ret_obj, ret_i32, GL
 from polyheadless.oracle import Oracle
 
 

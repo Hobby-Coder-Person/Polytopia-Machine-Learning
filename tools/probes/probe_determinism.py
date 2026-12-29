@@ -1,8 +1,7 @@
-import sys, os, ctypes as C
+import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from polyheadless.game import Engine, GL
-from polyheadless.runtime import (Obj, i32, u8, u32, enum, boolean, out,
-                                  ret_i32, ret_u32, ret_bool, ret_obj)
+from polyheadless.runtime import (i32, ret_i32, ret_obj)
 
 eng = Engine(); rt = eng.rt
 GSU, MS = eng.GameStateUtils, "mscorlib.dll"

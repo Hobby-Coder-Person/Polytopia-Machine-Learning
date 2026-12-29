@@ -3,7 +3,7 @@
 Every candidate is validated by the original engine before capture. Synthetic
 boards isolate combat/status descendants that normal bot policies rarely choose.
 """
-import argparse,ctypes as C,json,sys
+import argparse,json,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'tools/probes'))
 from oracle_fixture import Fixture

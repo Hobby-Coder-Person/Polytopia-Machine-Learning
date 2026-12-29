@@ -43,14 +43,15 @@ else from your Steam libraries. The launchers look for Python themselves; set `P
 | Do this | Command |
 |---|---|
 | Open the studio | `Dashboard-Polytopia.cmd` |
-| Start a training run | `Perpetual-Polytopia.cmd --init models/distilled_ens5_48x4.pt --name "My run" --players 14 --trainers 14 --shaping 0 --city-shaping 0 --value-lambda 1 --value-share 0.05` |
+| Is everything ready? | `python -m polylearn doctor` |
+| Start a training run | `Perpetual-Polytopia.cmd --preset continue --init models/sharp_48x4.pt --name "My run" --cores 12` |
 | Measure a model against the Crazy bot | `python tools/range_eval.py NAME=MODEL.pt --temperature 0 --players 14` |
 | Compare two models | `Playtest-Polytopia.cmd compare A.pt B.pt --pairs 100` |
 | See how a model plays | `python tools/profile_play.py MODEL.pt --games 48` |
 | Imitate the Crazy bot from scratch | `python polylearn/imitate.py --rounds 3 --out models/imitation.pt` |
 
-`--players` and `--trainers` are numbers of processes; use about as many as your CPU has cores. The recommended model needs the four reward
-settings shown, because it learned to predict results only.
+`--players` and `--cores` are numbers of processes; use about as many as your CPU has cores. `--preset continue` holds the settings that suit
+the recommended model, which learned to predict results only; anything you add to the command wins over it. `python -m polylearn` lists every command.
 
 ## What is not in the repository
 

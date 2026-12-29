@@ -96,7 +96,8 @@ def collect_search(cfg, games, block, model, progress=None):
 def value_targets(data, finals, cfg):
     """Monte-Carlo return of every decision under the PPO reward (result + shaping)."""
     zero = dict(data, value=np.zeros_like(data['value']))
-    _, _, mc = ppo.targets(zero, finals, cfg['shaping'], cfg['gae_lambda'], cfg['city_shaping'])
+    _, _, mc = ppo.targets(zero, finals, cfg['shaping'], cfg['gae_lambda'], cfg['city_shaping'],
+                           lead=cfg.get('lead_reward', True))
     return mc.astype(np.float32)
 
 

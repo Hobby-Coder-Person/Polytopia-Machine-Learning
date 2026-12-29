@@ -12,8 +12,12 @@ value there (or the real result if the game ended during the turn). The best
 candidate's actions are then replayed on the real episode, which ends the turn
 and lets the opponent move.
 
-The opponent's reply is never simulated, so the search sees nothing the player
-could not: candidates stop before End turn, and observations respect fog.
+The search uses nothing the player could not know. The opponent's reply is never
+simulated: candidates stop before End turn. And because the candidates play on
+copies of the real game, a plan also stops at the first action that uncovers
+something (tiles under the fog, the contents of a ruin) and is scored without
+looking at it; after that action has been played for real, the rest of the turn
+is searched again.
 
   python polylearn/search.py MODEL.pt [--games 48] [--difficulty 3] [--k 8] [--baseline]
 """
@@ -29,19 +33,23 @@ if __package__ in (None, ''):
 import numpy as np  # noqa: E402
 import torch  # noqa: E402
 
-from .arena import (END_TURN, TURN_STEP_GUARD, Game, Policy, city_diff, ending, finished, inputs, score_diff,  # noqa: E402
-                    tribe_pool, tribes_for, seed_of)
-
+from .arena import END_TURN, TURN_STEP_GUARD, Policy, city_diff, ending, finished, inputs, score_diff, seed_of, tribe_pool  # noqa: E402
+from .encoding import INDEX  # noqa: E402
 from .strategy import persona  # noqa: E402
 
 WIN = 100.0
+
+
+def known(reply):
+    """How many tiles the acting player has uncovered."""
+    return int((reply['observation']['planes'][INDEX['visible']] > 0).sum())
 
 
 class TurnSearch:
     """Searching games against the built-in bot over ``workers`` Polysharp processes."""
 
     def __init__(self, model, cfg, k=8, temperature=1.0, workers=3, size=11, seed=0, pool=None, strategies=None,
-                 personas=0.0, margin=0.2):
+                 personas=0.0, margin=0.2, fair=True):
         """``pool``: existing Polysharp workers to use (and not close) instead of starting ``workers`` new ones.
         ``strategies``: strategy codes for the candidates (candidate j follows ``strategies[j % n]``), so the
         search also compares strategies, each plan scored by the value under its own code (strategic search).
@@ -49,7 +57,9 @@ class TurnSearch:
         (strategy.persona: bonuses for some units and techs), so the search also weighs strategic detours.
         ``margin``: a sampled plan replaces the greedy one only if it scores at least this much more. Plan
         scores are noisy value estimates, and the best of k noisy scores is biased upwards (the winner's
-        curse), the more so the larger k is."""
+        curse), the more so the larger k is.
+        ``fair=False`` lets the plans look at what their actions uncover, as versions before 0.4 did: only for
+        measuring how much of an older result came from that."""
         from polysharp.client import Worker
         from concurrent.futures import ThreadPoolExecutor
         self.policy = Policy(model, temperature, 'search')
@@ -67,7 +77,9 @@ class TurnSearch:
         self.persona_rng = np.random.default_rng(seed + 17)
         self.strategies = None if strategies is None else [np.asarray(z, np.float32) for z in strategies]
         self.rollout = None      # an encoding.Rollout to record the chosen plans' decisions (search distillation)
-        self.stats = dict(turns=0, candidates=0, decisions=0, replayed=0, changed=0)
+        kinds = self.workers[0].metadata['action_kinds'] if self.workers else ()
+        self.fair, self.ruins = bool(fair), {i for i, name in enumerate(kinds) if name.removesuffix('Command') == 'ExamineRuins'}
+        self.stats = dict(turns=0, uncovered=0, candidates=0, decisions=0, replayed=0, changed=0)
 
     def close(self):
         for w in self.workers if self.owned else []:
@@ -150,7 +162,7 @@ class TurnSearch:
         return finished(s['game'], s['reply'], over, s['steps'], {}, s['game'].size or self.size)
 
     def turn(self, active):
-        """Search and play one turn of the model's seat in every active game."""
+        """Search and play one turn of the model's seat in every active game, or its part up to a discovery."""
         plans = [[s, actions] for s, actions in self.plan(active)]
         while plans:
             # A plan replays exactly on the live episode; should a legal list ever differ, stop and search again.
@@ -200,7 +212,7 @@ class TurnSearch:
                                                 styles if any(x is not None for x in styles) else None)
                 self.stats['decisions'] += len(group)
                 for c, action, value in zip(group, actions, values):
-                    c['value'] = float(value)
+                    c['value'], c['before'] = float(value), self.potential(c['reply'], c['seat'])
                     kinds = c['reply']['action_features'][:, 0]
                     if len(c['actions']) >= TURN_STEP_GUARD and (kinds == END_TURN).any():
                         action = int(np.flatnonzero(kinds == END_TURN)[0])
@@ -209,7 +221,7 @@ class TurnSearch:
                         c.setdefault('trace', []).append((r['observation']['planes'], r['inputs'], r['action_features'], int(action),
                                                           score_diff(r, c['seat']), city_diff(r, c['seat'])))
                     if kinds[int(action)] == END_TURN:
-                        c['score'] = self.potential(c['reply'], c['seat']) + float(value) - c['root']
+                        c['score'] = c['before'] + c['value'] - c['root']
                         c['actions'].append(int(action))
                     else:
                         c['actions'].append(int(action))
@@ -228,6 +240,11 @@ class TurnSearch:
                     # The turn ended without an explicit End turn (engine forced it): score where it stopped,
                     # with the last value seen (without one it would compare 0 to the other plans' values).
                     c['score'] = self.potential(reply, c['seat']) + c['value'] - c['root']
+                    continue
+                last = c['reply']['action_features'][c['actions'][-1]][0]
+                if self.fair and (last in self.ruins or known(reply) > known(c['reply'])):
+                    c['score'] = c['before'] + c['value'] - c['root']      # as it looked before the discovery
+                    self.stats['uncovered'] += 1
                     continue
                 c['reply'] = self.inputs(reply, game, c['code'])
                 running.append(c)

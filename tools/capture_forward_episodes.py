@@ -24,7 +24,9 @@ def main():
         for game in range(args.games):
             match=engine.new_match(opponents=3,tribes=list(range(2+4*(game%4),6+4*(game%4))),seed=args.seed+game,
                 map_size=args.map_size,map_preset=(1,3,5,6)[game%4],game_mode=args.mode,difficulty=3,score_limit=args.score_limit)
-            match=engine.load_match(match.serialize());match.start();step=0
+            match=engine.load_match(match.serialize())
+            match.start()
+            step=0
             while not match.is_over and match.turn<args.turns:
                 player=match.current_player();pid=match.player_id(player)
                 command=match.trigger_command() if pid!=255 else None

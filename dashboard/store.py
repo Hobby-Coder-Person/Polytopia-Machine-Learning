@@ -64,7 +64,9 @@ def lock_owner():
 def run_summary(path):
     s = read_json(path / 'state.json')
     if not s:
-        return None
+        s = stillborn(path)
+        if not s:
+            return None
     live = alive(s.get('owner')) and s.get('status') in ACTIVE
     status = s.get('status', 'unknown')
     if status in ACTIVE and not live:
@@ -78,13 +80,24 @@ def run_summary(path):
                 stage=s.get('stage'), progress=s.get('progress') if live else None, created=s.get('created', 0),
                 updated=s.get('updated'), generation=s.get('generation', 0), active_generation=s.get('active_generation'),
                 anchor=s.get('anchor'), working=s.get('working'), config=s.get('config', {}),
-                promotions=len(s.get('promotions', [])), rollbacks=len(s.get('rollbacks', [])),
+                promotions=len(s.get('promotions', [])), promoted=sum(p['verdict']['status'] == 'PASS' for p in s.get('promotions', [])),
+                rollbacks=len(s.get('rollbacks', [])),
                 recipe_changes=len(s.get('recipe_changes', [])), origin=s.get('origin'),
                 pending_changes=store_patch(path),
                 elo=latest.get('elo'), anchor_score=latest.get('anchor_score'), bot_score=latest.get('bot_score'),
                 bot=latest.get('bot'), wall_s=s.get('wall_s', 0), totals=s.get('totals', {}), error=s.get('error'),
-                can_resume=not live and status in ('stopped', 'interrupted', 'failed', 'complete', 'paused', 'terminated'),
+                can_resume=not live and not s.get('stillborn') and status in ('stopped', 'interrupted', 'failed', 'complete', 'paused', 'terminated'),
                 path=path.relative_to(ROOT).as_posix())
+
+
+def stillborn(path):
+    """A state for a run whose process exited before it wrote one (a bad model, a missing package), or None."""
+    worker = read_json(path / 'worker.json')
+    if not worker or alive(worker):
+        return None
+    words = [line for line in tail(path / 'console.log', 4000).splitlines() if line.strip()]
+    return dict(status='failed', stillborn=True, name=worker.get('name') or path.name, stage='Did not start', created=worker.get('started', 0),
+                error='The run ended before it started: ' + (words[-1] if words else 'no output') + ' (see console.log in its folder)')
 
 
 def store_patch(path):
@@ -103,6 +116,7 @@ def run_detail(run_id):
         raise ValueError('Run not found')
     s = read_json(path / 'state.json', {})
     events = []
+    log = tail(path / 'run.log', 14000) or tail(path / 'console.log', 14000)
     for p in s.get('promotions', []):
         v = p['verdict']
         events.append(dict(generation=p['generation'], type='promoted' if v['status'] == 'PASS' else 'inconclusive',
@@ -119,7 +133,7 @@ def run_detail(run_id):
     events.sort(key=lambda e: -e['generation'])
     return dict(run=summary, ratings=s.get('ratings', [])[-2000:], events=events[:60],
                 rungs=s.get('rungs', [])[-60:], panel=s.get('panel', []), origin=s.get('origin'),
-                last=s.get('last', {}), log=tail(path / 'run.log', 14000))
+                last=s.get('last', {}), log=log)
 
 
 # ---------------------------------------------------------------- jobs
@@ -215,10 +229,21 @@ def model_path(models, ident):
 
 
 # ---------------------------------------------------------------- watch recordings
+def watch_meta(folder):
+    """A recording's meta.json. One whose recorder has exited without saying so counts as failed."""
+    meta, worker = read_json(folder / 'meta.json'), read_json(folder / 'worker.json')
+    if (not meta or meta.get('status') == 'running') and worker and not alive(worker):
+        meta = read_json(folder / 'meta.json') or dict(status='running', frames=0)        # it may just have finished
+        if meta.get('status') == 'running':
+            words = [line for line in tail(folder / 'console.log', 4000).splitlines() if line.strip()]
+            return dict(meta, status='failed', error='The recording stopped unexpectedly: ' + (words[-1] if words else 'no output'))
+    return meta
+
+
 def watches():
     out = []
     for folder in sorted(WATCH.iterdir() if WATCH.exists() else [], reverse=True)[:30]:
-        meta = read_json(folder / 'meta.json')
+        meta = watch_meta(folder)
         if meta:
             out.append(dict(id=folder.name, **{k: meta.get(k) for k in
                        ('status', 'a', 'b', 'bot', 'difficulty', 'seed', 'turns', 'size', 'tribe_names', 'frames',
@@ -228,7 +253,7 @@ def watches():
 
 def watch_frames(watch_id, start=0):
     folder = WATCH / safe_id(watch_id, 'game')
-    meta = read_json(folder / 'meta.json')
+    meta = watch_meta(folder)
     if not meta:
         if folder.is_dir():
             return dict(meta=dict(status='starting', frames=0), frames=[], start=start)   # recorder still loading

@@ -7,15 +7,19 @@ uses the network's own games. The game's built-in bot is a measuring
 instrument and, since 5 October 2026, may also be imitated before self-play
 starts ([imitation and turn search](../research/imitation-and-search.md)).
 
-## Launchers
+## Commands
+
+`python -m polylearn` lists every command: `studio`, `doctor` (is this PC ready, and what is missing?), `run`, `train`,
+`imitate`, `ensemble`, `distill`, `fit-critic`, `compare`, `bot`, `range`, `search`, `watch`, `capacity`. Each explains its own
+options with `--help`. After `pip install -e .` the same thing is called `polytopia`. The launchers below are shortcuts to them:
 
 | Launcher | What it does |
 |---|---|
 | `Dashboard-Polytopia.cmd` | Opens **Polytopia Studio** at `http://127.0.0.1:8780` (ports 8780–8789). Reuses a running studio, restarts one whose code changed. `--stop`, `--restart`, `--no-browser`. |
-| `Perpetual-Polytopia.cmd` | Starts an open-ended run: `--name`, `--generations N` (0 = until stopped), `--init MODEL.pt` (start from a saved model), `--smoke`, any recipe key (`--modes 2 --bot-difficulty 1 ...`). `--resume RUN_ID [--<key> VALUE ...]` continues one, with any changed settings recorded; `--terminate RUN_ID` kills a live run now. |
+| `Perpetual-Polytopia.cmd` | Starts an open-ended run: `--name`, `--generations N` (0 = until stopped), `--init MODEL.pt` (start from a saved model), `--preset continue` (the settings for training on from the recommended model), `--smoke`, any recipe key (`--modes 2 --bot-difficulty 1 ...`). `--resume RUN_ID [--<key> VALUE ...]` continues one, with any changed settings recorded; `--terminate RUN_ID` kills a live run now. |
 | `Train-Polytopia.cmd` | Trains a separate candidate: `--model PATH` (default: random), `--rounds`, `--games`, then a paired screen against the start and a bot benchmark. Outputs in `logs/manual/`. |
 | `Playtest-Polytopia.cmd` | `compare A.pt B.pt --pairs N` (seat-reversed pairs) or `bot MODEL.pt --games N --difficulty 0-3`. |
-| `Test-Polytopia.cmd` | 95 unit and integration tests (about a minute): statistics, PPO targets, end rules, recipe changes, growth, the network, imitation and the teacher term, real-engine games (including bot-labelled seats and turn search), terminate, dashboard guards, first-run setup. |
+| `Test-Polytopia.cmd` | The unit and integration tests (under a minute): statistics, PPO targets, end rules, recipe changes, growth, the network, imitation and the teacher term, real-engine games (including bot-labelled seats and turn search), terminate, recovery after crashes, dashboard guards, first-run setup. |
 | `python -m polylearn.capacity` | Capacity diagnostics for a saved model and a cost table of network shapes; see [model sizing](../research/model-sizing.md). |
 
 All launchers find Python through `tools/find-python.cmd` (`POLY_PYTHON`, a
@@ -40,8 +44,8 @@ page (`polytopia.local.json`), else the Steam libraries (`polysharp/locate.py`).
   the current generation's pipeline and progress, score against the anchor,
   score against the built-in bot, prequential value loss, policy entropy, time
   per stage, per-CPU load, the promotion/rollback feed and full history.
-- **Perpetual** — start a run (Standard or Quick-check preset, or a custom
-  recipe) from a random network or any saved model, list every run (dashboard
+- **Perpetual** — start a run (continue the best model, a standard recipe for a new network,
+  a quick check, or a custom recipe) from a random network or any saved model, list every run (dashboard
   and CLI alike), pause / continue / stop at the next generation boundary,
   **Terminate now** (immediately, see below), resume a stopped, terminated or
   interrupted run, and **Change settings…** of a run (see below).
@@ -148,7 +152,8 @@ recipe keys support that:
 
 `polylearn/search.py` adds turn-level search on the real engine: several
 sampled plans per turn, scored by shaping potential plus value, with the best
-one played. It is available in the bot benchmark (`--search K`, Training page
+one played. A plan stops at the first action that uncovers something, so the
+search never uses what the player could not know. It is available in the bot benchmark (`--search K`, Training page
 **Turn search**) and in Watch (**Turn search**). Details and measurements are
 in [docs/research/imitation-and-search.md](../research/imitation-and-search.md).
 
@@ -200,6 +205,8 @@ duels alone:
 | `aux_horizon` | 5 | turns ahead for the near territory target |
 | `value_lambda` | 0 | what the critic learns: 1 = the game's return, 0 = its own estimate a few decisions ahead (the old way) |
 | `value_share` | 1 | share of the decisions that teach the critic; use about 0.05 with `value_lambda` 1, or it memorises the games |
+| `symmetry` | off | the critic and the auxiliary heads see their boards turned or mirrored at random, one of eight ways ([why](../research/strength.md#a-critic-that-learns-on-turned-boards)) |
+| `temperature` | 1 | how sharply self-play follows the network; the policy that is trained is the one that played, softmax(logits / temperature) |
 | `turn_lambda` | 0 | decay of the advantage trace where a turn ends, with `gae_lambda` inside a turn; 0 = `gae_lambda` everywhere |
 | `players`, `player_envs` | 0, 4 | self-play in this many single-threaded processes with this many games each (0 = one process) |
 | `trainers` | 0 | gradients in this many single-threaded processes (0 = one process) |
@@ -263,10 +270,14 @@ Each generation (`polylearn/perpetual.py`):
    spends one rung of the lifetime ladder: rung k is tested at
    `alpha × 6 / (π² k²)` with an anytime-valid betting test (`polylearn/evidence.py`) on
    fresh pairs, so the chance that *any* promotion of an unbounded run is false
-   stays below `alpha`. A PASS makes the candidate the new anchor.
+   stays below `alpha`. A PASS makes the candidate the new anchor. A rung ends early
+   if the candidate is not ahead after 240 pairs, and otherwise after `rung_max_pairs`
+   (960; it was 240 until December 2026, which missed most real improvements:
+   [how likely a rung is to pass](../research/strength.md#promotion-tests-were-too-short)).
 7. **Rollback** — if pooled telemetry over `rollback_window` generations
    against the same anchor falls below `rollback_score` with an upper bound
-   under 50%, the working line returns to the anchor.
+   under 50%, the working line returns to the anchor. The scores of a line that was
+   rolled back do not count against its successor.
 8. **Commit** — model file, then ledger, then `state.json`, atomically. A crash
    leaves the previous generation intact; resume discards the uncommitted one.
 
@@ -290,7 +301,14 @@ promotion rung counts as abandoned with its alpha still spent. Dashboard:
 **Terminate now** (asks for confirmation). Command line:
 `Perpetual-Polytopia.cmd --terminate RUN_ID`.
 
-## Default recipe
+## Recipes
+
+`--preset continue` (`recipes.PRESETS`) trains on from a model whose critic predicts the result, like the recommended one: no shaping, value
+learned from results on turned boards, learning rate 1e-4, self-play temperature 0.3, half of the decisions (the most surprising ones), a fifth
+of the games against Crazy bots, and a weight average (`models/ema_gNNNNN.pt` in the run's folder) that is usually the model to test.
+Expect to need dozens of generations of 160 games or more: one generation's step is mostly noise.
+
+The defaults below suit a new network:
 
 | Setting | Default | Notes |
 |---|---|---|
@@ -302,7 +320,7 @@ promotion rung counts as abandoned with its alpha still spent. Dashboard:
 | Network | width 48, 4 blocks, global pooling, threat planes, action distance (310,034 parameters) | see [model sizing](../research/model-sizing.md); plus the auxiliary heads, used only in training |
 | PPO | 2 epochs, LR 3e-4, clip 0.2, entropy 0.01 | persistent Adam; from an imitation model use LR 1e-4, entropy 0.003, teacher 1.0 × 0.93ⁿ (5 October run) |
 | Telemetry | 48 anchor + 24 panel + 24 Easy-bot games | per mode |
-| Promotion | trigger 55%, lifetime α 0.05, rungs of 24 pairs up to 240 | |
+| Promotion | trigger 55%, lifetime α 0.05, rungs of 24 pairs up to 960 | |
 | Rollback | below 42% over 3 generations | |
 | Compute | 6 cores: 3 engine workers + 3 inference threads; training uses all 6 | |
 

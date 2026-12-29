@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from polyheadless.game import Engine,GL,_arr_ptr
 from polyheadless.oracle import Oracle
-from polyheadless.runtime import Obj,i32,u8,ret_obj,ret_bool,ret_i32
+from polyheadless.runtime import Obj,u8,ret_obj,ret_bool,ret_i32
 
 case=int(sys.argv[1]);row=None
 fixture=Path(sys.argv[sys.argv.index('--fixture')+1]) if '--fixture' in sys.argv else ROOT/'polysharp/tests/fixtures/forward_full_episodes.jsonl'
@@ -20,7 +20,8 @@ assert row is not None
 game=row['game'];engine=Engine();oracle=Oracle(engine);rt=engine.rt
 match=engine.new_match(opponents=3,tribes=list(range(2+4*(game%4),6+4*(game%4))),seed=seed+game,
     map_size=width,map_preset=(1,3,5,6)[game%4],game_mode=mode,difficulty=3)
-match=engine.load_match(match.serialize());match.start()
+match=engine.load_match(match.serialize())
+match.start()
 for step in range(row['step']):
     player=match.current_player();pid=match.player_id(player)
     command=match.trigger_command() if pid!=255 else None

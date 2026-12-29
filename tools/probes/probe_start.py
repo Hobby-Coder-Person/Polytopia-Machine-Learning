@@ -1,7 +1,7 @@
 import sys, os, ctypes as C
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from polyheadless.game import Engine, _arr_ptr
-from polyheadless.runtime import Obj, i32, ret_i32, ret_obj, ret_u8
+from polyheadless.runtime import i32, ret_i32, ret_obj
 eng = Engine(); rt = eng.rt
 soff = rt.field_get_offset(eng.PlayerState.field("startTile"))
 print("PlayerState.startTile offset =", hex(soff))

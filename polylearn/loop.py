@@ -283,7 +283,8 @@ def learn(model, optimizer, data, finals, cfg, seed=0, progress=None, should_sto
                         target_kl=cfg['target_kl'], seed=seed, progress=progress, should_stop=should_stop,
                         teacher=teacher, teacher_coef=teacher_coef, device=device, aux=aux, aux_coef=aux_coef,
                         sil_coef=cfg.get('sil_coef', 0.0), adv_keep=cfg.get('adv_keep', 1.0),
-                        processes=cfg.get('trainers', 0) if device == 'cpu' else 0, value_share=cfg.get('value_share', 1.0))
+                        processes=cfg.get('trainers', 0) if device == 'cpu' else 0, value_share=cfg.get('value_share', 1.0),
+                        symmetry=cfg.get('symmetry', False), temperature=cfg.get('temperature', 1.0))
     last = history[-1] if history else {}
     return dict(prequential=before, epochs=history, seconds=time.perf_counter() - started,
                 entropy=last.get('entropy'), kl=last.get('kl'), clipfrac=last.get('clipfrac'),

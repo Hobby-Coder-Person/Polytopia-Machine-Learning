@@ -21,7 +21,8 @@ def main():
             for death in range(3):
                 for remaining in (False,True):
                     match=engine.new_match(opponents=1,tribes=[4,5],seed=118000,map_size=11,game_mode=mode)
-                    match.start();match.state.call('set_CurrentTurn',u32(3))
+                    match.start()
+                    match.state.call('set_CurrentTurn',u32(3))
                     settings=ret_obj(engine.rt,match.state.call('get_Settings'))
                     settings.get_obj('rules').call('set_PlayerDeathCondition',enum(death))
                     snapshot=oracle.snapshot(match,sequence=0)

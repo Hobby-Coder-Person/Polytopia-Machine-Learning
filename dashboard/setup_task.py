@@ -94,7 +94,6 @@ def engine(step):
     folder = locate.apply()
     step.stage('Booting the engine')
     started = time.time()
-    import numpy as np
     import torch
     torch.set_num_threads(1)
     from polysharp.client import Worker

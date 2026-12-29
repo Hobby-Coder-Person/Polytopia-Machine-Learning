@@ -2,9 +2,8 @@
 import json
 import sys
 from pathlib import Path
-from oracle_fixture import Fixture, coords, enum, i32, u8, u16, ret_obj, ret_i32, GL
+from oracle_fixture import Fixture, coords, enum, i32, u8, ret_obj, ret_i32, GL
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "calib"))
-from parity_cases import records
 
 root = Path(__file__).resolve().parents[2]
 snap = next(json.loads(l)["snapshot"] for l in (root/"traces/holdout_v22.jsonl").open() if json.loads(l)["kind"] == "init")

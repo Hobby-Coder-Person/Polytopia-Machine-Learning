@@ -118,7 +118,7 @@ function absorb(state) {
 async function boot() {
   try {
     const b = await api('/api/bootstrap');
-    S.token = b.token; S.models = b.models; S.defaults = b.defaults; S.smoke = b.smoke; S.jobDefaults = b.job_defaults; S.frozen = b.frozen; S.legacy = b.legacy; S.setup = b.setup;
+    S.token = b.token; S.models = b.models; S.defaults = b.defaults; S.smoke = b.smoke; S.presets = b.presets; S.jobDefaults = b.job_defaults; S.frozen = b.frozen; S.legacy = b.legacy; S.setup = b.setup;
     setupBadge();
     $('#spec-net').textContent = `PolyNet-${b.defaults.width}×${b.defaults.blocks}`;
     absorb(b); connected(true); navigate();

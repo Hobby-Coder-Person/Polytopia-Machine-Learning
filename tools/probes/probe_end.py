@@ -3,8 +3,8 @@ from pathlib import Path
 PROJECT = str(Path(__file__).resolve().parents[2])   # the project root
 sys.path.insert(0, PROJECT)
 from polyheadless.game import Engine, NATURE_PLAYER_ID
-from polyheadless.runtime import (Obj, i32, u8, enum, boolean, out,
-                                  ret_i32, ret_u8, ret_u32, ret_bool, ret_obj)
+from polyheadless.runtime import (u8, boolean, out,
+                                  ret_i32, ret_bool)
 
 eng = Engine(); rt = eng.rt
 PX = rt.cls("GameLogicAssembly.dll", "", "PlayerExtensions")

@@ -1,8 +1,7 @@
 """Measure tile terrain matching with flood and algae effects."""
-import ctypes as C
 import json
 from pathlib import Path
-from oracle_fixture import Fixture, enum, ret_obj, i32, GL
+from oracle_fixture import Fixture, enum, ret_obj
 from polyheadless.runtime import ret_bool
 root=Path(__file__).resolve().parents[2]
 snap=json.loads((root/"reports/route_case_g2_16914.json").read_text())

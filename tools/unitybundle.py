@@ -1,5 +1,5 @@
 """Dependency-free UnityFS bundle reader (pure-Python LZ4 block decoder)."""
-import struct, sys, io, os
+import struct, sys
 
 
 def lz4_decompress(src: bytes, out_size: int) -> bytes:

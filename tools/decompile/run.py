@@ -22,7 +22,6 @@ folder; Ghidra from --ghidra or $GHIDRA_INSTALL_DIR. Neither is downloaded.
 import argparse
 import datetime
 import hashlib
-import json
 import os
 import shutil
 import subprocess

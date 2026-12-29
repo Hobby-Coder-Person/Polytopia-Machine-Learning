@@ -33,5 +33,5 @@ $('#model-rows').addEventListener('click', e => {
   const train = e.target.closest('[data-train]');
   if (watch) openWatch(watch.dataset.watch);
   if (bench) openBenchmark(bench.dataset.bench, {bot_difficulty: 3});
-  if (train) openPerpetual({preset: 'standard', init: train.dataset.train, name: 'From ' + (S.models.find(m => m.id === train.dataset.train)?.name || 'model')});
+  if (train) openPerpetual({preset: 'continue', init: train.dataset.train, name: 'From ' + (S.models.find(m => m.id === train.dataset.train)?.name || 'model')});
 });

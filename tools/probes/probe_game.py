@@ -1,11 +1,9 @@
 """Step-by-step bootstrap of a real headless Polytopia match."""
-import sys, os, ctypes as C, json
+import sys, os, ctypes as C
 from pathlib import Path
 PROJECT = str(Path(__file__).resolve().parents[2])   # the project root
 sys.path.insert(0, PROJECT)
-from polyheadless.runtime import (Runtime, Obj, Class, i32, u8, u32, f32,
-                                  enum, boolean, out, ret_i32, ret_u8, ret_bool,
-                                  ret_str, ret_obj, Il2CppError)
+from polyheadless.runtime import (Runtime, i32, enum, ret_i32, ret_obj, Il2CppError)
 
 ROOT = PROJECT
 GL, BB = "GameLogicAssembly.dll", "PolytopiaBackendBase.dll"

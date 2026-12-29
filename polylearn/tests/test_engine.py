@@ -77,6 +77,8 @@ class Engine(unittest.TestCase):
             results = search.play(bot_games(dict(CONFIG, modes='2'), 2, 0, 3), rollout=rollout)
         self.assertEqual(len(results), 2)
         self.assertGreater(search.stats['candidates'], 0)
+        self.assertGreater(search.stats['uncovered'], 0)          # plans that lift the fog stop there
+        self.assertEqual(len(search.ruins), 1)
         data = rollout.finish()                     # search distillation: the chosen plans, labelled
         counts = data['offsets'][1:] - data['offsets'][:-1]
         self.assertGreater(len(data['action']), 5)

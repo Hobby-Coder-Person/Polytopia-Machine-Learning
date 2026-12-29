@@ -48,7 +48,7 @@ def padded(boards, inputs, features):
 SIZES = [(5, 5), (11, 11), (4, 7), (9, 6), (1, 1)]
 
 
-@unittest.skipUnless(kernel.functions(), f'no compiled kernel: {kernel.why()}')
+@unittest.skipIf(kernel.why(), f'no compiled kernel: {kernel.why()}')
 class KernelTests(unittest.TestCase):
     def close(self, a, b, tolerance=2e-4):
         self.assertLess(float((a - b).detach().abs().max()), tolerance)

@@ -1,7 +1,7 @@
 """Play N full AI-vs-AI matches headlessly and report throughput."""
 import sys, os, time, argparse, collections
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from polyheadless.game import Engine, NATURE_PLAYER_ID
+from polyheadless.game import Engine
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--games", type=int, default=3)

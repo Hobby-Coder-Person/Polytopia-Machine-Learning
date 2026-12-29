@@ -21,6 +21,7 @@ What was built when, in 2026, and how strong each stage was.
 | 23 Oct | Mixed free-for-all tables (built-in bots and league opponents beside the learner), KataGo-style auxiliary targets, mixed-size inference batches; literature survey and roadmap | [research roadmap](research/roadmap.md) |
 | 3 Nov | Game update 2.18.0.16751 (game version 124): the decompiles of both builds compared, four engine changes found and ported into Core. Parity is exact on 702k fuzzed actions (247k forward commands) on the new build and still exact on every 2.17 corpus. Exploration injection, weight averaging and advantage filtering added to training | [game update](engine/game-update-2.18.md), [CPU plan](research/cpu-plan.md) |
 | 22–23 Dec | Self-play and training in many single-threaded processes (2.7× and about 2×); why PPO had plateaued, measured; the first stronger model since g18, by joining five models and distilling them into one | [range and strength](research/strength.md#why-training-had-stopped-helping-december-2026), [speed](research/performance.md#processes-instead-of-threads-december-2026) |
+| 29 Dec | A critic trained on turned boards, self-play close to greedy, small steps: the first gain from self-play since g18 (59.2% against the distilled ensemble). A compiled network twice as fast; one command, `python -m polylearn` | [range and strength](research/strength.md#self-play-works-again-sharp_48x4) |
 
 ## Results against the Crazy bot
 
@@ -38,7 +39,8 @@ handicaps. Ranges are noise at the stated game counts.
 | 96×6 widened from main g18 | 100% | — | — | 96 games; 43.8% head to head against g18 |
 | Main g18 **with turn search** (k=8, persona candidates) | — | — | **74.0%** (no search: 63.5%) | 96 fresh games, 95% range 64–82% |
 
-The strongest single network since December is `models/distilled_ens5_48x4.pt`: 60.0% head to head against League main g18 over 900 games
+The strongest model since 29 December is `models/sharp_48x4.pt`: 59.2% head to head against `models/distilled_ens5_48x4.pt` over 600 games, which
+itself scored 60.0% against League main g18 over 900
 ([range and strength](research/strength.md)).
 
 **What worked:**
@@ -47,7 +49,8 @@ The strongest single network since December is `models/distilled_ens5_48x4.pt`: 
 - persona opponents;
 - GPU training;
 - turn search at play time (over sampled play; it adds little to greedy play);
-- joining five models and distilling them into one.
+- joining five models and distilling them into one;
+- a better critic, near-greedy self-play and small steps over 60 generations.
 
 **What did not:**
 - exploiters started from the main model;

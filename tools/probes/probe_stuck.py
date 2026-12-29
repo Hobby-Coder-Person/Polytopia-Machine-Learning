@@ -1,7 +1,6 @@
 import sys, os, collections, ctypes as C
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from polyheadless.game import Engine, NATURE_PLAYER_ID
-from polyheadless.runtime import u8, ret_i32, ret_obj
+from polyheadless.game import Engine
 eng = Engine()
 m = eng.new_match(opponents=1, map_size=11, seed=7000, game_mode=1)
 print("start:", m.start())

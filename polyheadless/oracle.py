@@ -17,8 +17,8 @@ Unlike a replay log scraped from a running client, this emits:
 import ctypes as C
 
 from .game import Engine, GL, NATURE_PLAYER_ID, _arr_ptr
-from .runtime import (Obj, Class, Il2CppError, i32, u8, u16, u32, enum, out,
-                      ret_i32, ret_u8, ret_u16, ret_u32, ret_bool, ret_obj,
+from .runtime import (Obj, Class, Il2CppError, i32, u8, u16, out,
+                      ret_i32, ret_u8, ret_u32, ret_bool, ret_obj,
                       ARRAY_DATA_OFFSET)
 
 PRIM = {
@@ -241,7 +241,7 @@ class Oracle:
 
     def tile_dict(self, t, w):
         """One tile in the replay-log schema (unscrubbed)."""
-        T, I, U = self.TOFF, self.IOFF, self.UOFF
+        T, I = self.TOFF, self.IOFF
         g8 = lambda o: C.c_uint8.from_address(t + o).value
         g32 = lambda o: C.c_int32.from_address(t + o).value
         d = {
@@ -455,7 +455,7 @@ class Oracle:
         return result
 
     def player_dict(self, p):
-        rt, P = self.rt, self.POFF
+        P = self.POFF
         pid = C.c_uint8.from_address(p.ptr + P["<Id>k__BackingField"]).value
         st = P["startTile"]
         return {

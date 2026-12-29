@@ -22,9 +22,9 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from polyheadless.game import Engine, NATURE_PLAYER_ID, _arr_ptr
+from polyheadless.game import Engine, NATURE_PLAYER_ID
 from polyheadless.oracle import Oracle
-from polyheadless.runtime import Il2CppError, i32, u8, ret_i32, ret_obj
+from polyheadless.runtime import Il2CppError, u8
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--games", type=int, default=5)

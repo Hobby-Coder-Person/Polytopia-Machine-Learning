@@ -20,7 +20,7 @@ import weakref
 import numpy as np
 import torch
 
-from .encoding import BITMASKS, CATEGORICAL, EMPIRE, FEATURE_WIDTH, INDEX, INPUTS, KINDS, NUMERIC, OPPONENTS, PARAMETERS, SCALARS
+from .encoding import BITMASKS, CATEGORICAL, EMPIRE, FEATURE_WIDTH, INDEX, INPUTS, KINDS, NUMERIC, OPPONENTS, PARAMETERS, SCALARS, turned, turned_actions
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = Path(os.environ.get('POLYSHARP_DLL') or ROOT / 'polysharp/src/Polysharp.Cli/bin/Release/net9.0/polysharp.dll').parent
@@ -282,22 +282,24 @@ def play(model, planes, inputs, features):
     nets = [of(m) for m in members]
     if not all(nets):
         return None
-    planes = [np.ascontiguousarray(p, np.float32) for p in planes]
-    h, w = np.array([p.shape[1:] for p in planes], np.int32).T.copy()
     x = np.zeros((len(planes), INPUTS), np.float32)
     given = np.stack(inputs)
     x[:, :given.shape[1]] = given
     counts = np.array([len(f) for f in features], np.int32)
-    call = dict(planes=[_at(p) for p in planes], sizes=(h, w), strides=(w, h * w), inputs=x, counts=counts,
-                features=np.ascontiguousarray(np.concatenate(features), np.int32).reshape(-1, FEATURE_WIDTH))
     mask = np.arange(max(1, counts.max())) < counts[:, None]
     outs = []
-    for net in nets:
-        got, _ = net.run(**call)
-        if got is None:
-            return None
-        logits = np.full(mask.shape, -1e9, np.float32)
-        logits[mask] = got[0]
-        outs.append((torch.from_numpy(logits), torch.from_numpy(got[1])))
+    for k in range(getattr(model, 'symmetries', 1)):
+        boards = [np.ascontiguousarray(turned(p, k), np.float32) for p in planes]
+        actions = [turned_actions(f, k, *p.shape[1:]) for f, p in zip(features, planes)] if k else features
+        h, w = np.array([p.shape[1:] for p in boards], np.int32).T.copy()
+        call = dict(planes=[_at(p) for p in boards], sizes=(h, w), strides=(w, h * w), inputs=x, counts=counts,
+                    features=np.ascontiguousarray(np.concatenate(actions), np.int32).reshape(-1, FEATURE_WIDTH))
+        for net in nets:
+            got, _ = net.run(**call)
+            if got is None:
+                return None
+            logits = np.full(mask.shape, -1e9, np.float32)
+            logits[mask] = got[0]
+            outs.append((torch.from_numpy(logits), torch.from_numpy(got[1])))
     mask = torch.from_numpy(mask)
     return (*(model.combine(outs, mask) if hasattr(model, 'members') else outs[0]), mask)

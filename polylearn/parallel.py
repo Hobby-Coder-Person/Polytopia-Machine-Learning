@@ -12,9 +12,20 @@ import traceback
 import numpy as np
 import torch
 
+from .encoding import Picked
+
 PARTS = 4                 # parts of a minibatch per process, of at least SMALLEST decisions
 SMALLEST = 16
 TIMEOUT = 600.0           # seconds a gradient may take before the pool is declared dead
+
+
+def short_of_memory(error):
+    """Did this failure (also one reported by another process) come from too little memory?"""
+    if isinstance(error, MemoryError) or getattr(error, 'winerror', None) in (8, 14, 1450, 1455):
+        return True
+    text = str(error)
+    return any(sign in text for sign in ('MemoryError', 'WinError 8]', 'WinError 14]', 'WinError 1450]', 'WinError 1455]',
+                                         'not enough memory', 'Cannot allocate memory'))
 
 
 class Shared:
@@ -23,7 +34,7 @@ class Shared:
     def __init__(self, arrays=None, layout=None):
         self.owner = arrays is not None
         if self.owner:
-            arrays = {k: np.asarray(v) for k, v in arrays.items()}
+            arrays = {k: v if isinstance(v, Picked) else np.asarray(v) for k, v in arrays.items()}
             offset, items = 0, {}
             for k, v in arrays.items():
                 items[k] = (v.dtype.str, v.shape, offset)
@@ -37,7 +48,10 @@ class Shared:
                        for k, (dtype, shape, offset) in layout[1].items()}
         if self.owner:
             for k, v in arrays.items():
-                self.arrays[k][...] = v
+                if isinstance(v, Picked):
+                    v.write(self.arrays[k])
+                else:
+                    self.arrays[k][...] = v
 
     def close(self):
         self.arrays = {}

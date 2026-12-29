@@ -98,7 +98,7 @@ async function runStep(step, body = {}) {
 function renderCli() {
   const game = S.setup?.checks?.find(c => c.id === 'game');
   const folder = game?.status === 'ok' ? game.detail.split(' · ')[0] : 'C:\\path\\to\\The Battle of Polytopia';
-  const rec = recommendedModel()?.path || 'models/distilled_ens5_48x4.pt';
+  const rec = recommendedModel()?.path || 'models/sharp_48x4.pt';
   const rows = [
     ['Open this studio', 'Dashboard-Polytopia.cmd'],
     ['Do every setup step', 'python dashboard/setup_task.py all'],
@@ -150,4 +150,4 @@ $('#try-watch').addEventListener('click', () => submit($('#try-watch'), async ()
 }));
 $('#try-bench').addEventListener('click', () => openBenchmark(recommendedModel()?.id, {bot_difficulty: 3, bot_games: 24, modes: '2'}));
 $('#try-quick').addEventListener('click', () => openPerpetual({preset: 'quick', init: recommendedModel()?.id || '', name: 'Quick check'}));
-$('#try-train').addEventListener('click', () => openPerpetual({preset: 'standard', init: recommendedModel()?.id || '', name: 'My first run'}));
+$('#try-train').addEventListener('click', () => openPerpetual({preset: 'continue', init: recommendedModel()?.id || '', name: 'My first run'}));

@@ -1,7 +1,7 @@
 import sys, os, ctypes as C
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from polyheadless.game import Engine, _arr_ptr
-from polyheadless.runtime import Obj, i32, ret_i32, ret_obj, ret_u32
+from polyheadless.runtime import i32, ret_obj, ret_u32
 eng = Engine(); rt = eng.rt
 IOFF = {n: rt.field_get_offset(rt.cls("GameLogicAssembly.dll","","ImprovementState").field(n))
         for n in ("type","owner","founder","level","founded","population","production","borderSize")}

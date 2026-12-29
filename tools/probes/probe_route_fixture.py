@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "calib"))
 from parity_cases import records
 from routes_model import astar, OPENERS, NETWORK
-from oracle_fixture import Fixture, coords, enum, i32, boolean, ret_obj, ret_i32, GL
+from oracle_fixture import Fixture, coords, i32, boolean, ret_obj, ret_i32, GL
 from polyheadless.runtime import ret_bool
 from polyheadless.oracle import Oracle
 
@@ -48,7 +48,6 @@ def main():
         boxed = ret_obj(rt, PFS.call("CreateRouterSettings", pl, allowed, i32(123), f.state))
         settings = (C.c_uint8 * 56).from_buffer_copy((C.c_uint8 * 56).from_address(rt.object_unbox(boxed.ptr)))
         # Router uses gamedata route terrain intersected with tech movements.
-        at = allowed
         result["players"][str(pid)] = {"edges": [], "paths": []}
         edge = {}
         for y in range(f.width):

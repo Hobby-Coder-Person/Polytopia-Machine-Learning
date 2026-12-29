@@ -100,8 +100,8 @@ def task(step):
 
 
 def running():
-    """The setup step being worked on now, or None."""
-    for step in STEPS:
+    """The setup step being worked on now, or None. "all" comes first: its log also has the steps it runs."""
+    for step in sorted(STEPS, key=lambda s: s != 'all'):
         if task(step).get('status') == 'running':
             return step
     return None
@@ -152,8 +152,8 @@ def checks(models):
     built = DLL.is_file()
     stale = built and newest_source() > built_at() + 1
     sdks = dotnet_sdks()
-    net9 = [v for v in sdks if v.startswith('9.') or version_tuple(v) >= (9,)]
-    run9 = [v for v in dotnet_runtimes() if v.startswith('9.')]
+    net9 = [v for v in sdks if version_tuple(v) >= (9,)]
+    run9 = [v for v in dotnet_runtimes() if version_tuple(v) >= (9,)]         # the driver rolls forward to a newer one
     ready = net9 or (built and not stale and run9)
     items.append(check('dotnet', '.NET 9', 'ok' if ready else 'missing',
                        f'.NET SDK {net9[-1]}' if net9 else f'.NET runtime {run9[-1]} (the engine driver is already built)' if ready else

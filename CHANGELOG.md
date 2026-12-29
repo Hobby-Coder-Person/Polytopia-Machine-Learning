@@ -1,6 +1,26 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 — a stronger player (29 December 2026)
+
+- **Stronger model** `models/sharp_48x4.pt`: 59.2 ± 1.5% against the previous best over 600 fresh games, at the same size and speed
+  ([results](docs/research/strength.md#self-play-works-again-sharp_48x4)). The first gain from self-play alone since October.
+- **A better critic** ([measurements](docs/research/strength.md#a-critic-that-learns-on-turned-boards)): with `symmetry` the value is learned on
+  boards turned and mirrored at random. Its error on unseen games falls from about 0.32 to 0.27.
+- **Promotion tests that can pass** ([how likely](docs/research/strength.md#promotion-tests-were-too-short)): `rung_max_pairs` 960 instead of 240,
+  with an early stop when a candidate is not ahead after 240.
+- **Turn search no longer looks under the fog** ([results](docs/research/strength.md#turn-search-made-fair)): a plan ends when it uncovers something.
+- `temperature` is part of the policy that is trained: before, sharper self-play was learned from as if it had been played at temperature 1.
+- `value_share` teaches the critic a new share of the decisions in every epoch.
+- **Less memory:** a generation no longer keeps up to four copies of its games, and if memory still runs short it is trained with
+  fewer processes instead of ending the run.
+- **Preset `continue`** (`--preset continue`, and the studio's default recipe): the settings that suit the recommended model. The studio used to
+  offer recipe defaults that reward score leads, which that model's critic does not expect, and did not show the critic's settings at all.
+- **One command**, `python -m polylearn` (or `polytopia` after `pip install -e .`), for everything: `doctor`, `run`, `train`, `compare`, `watch`...
+- **Runs survive crashes better:** a stop during a commit, a rollback or a remote training step no longer loses the optimizer, deletes a model still in
+  use, or counts games of a rolled-back line. A lock left without an owner expires.
+- Dashboard: only one server per port, pending recipe changes are shown and merged, runs that never started are hidden; the training form starts from the recommended model.
+- The engine driver also runs on a newer .NET than 9.
+- Code checks with ruff in CI, on Python 3.10, 3.12 and 3.14.
 
 ## 0.3.0 — twice as fast (29 December 2026)
 

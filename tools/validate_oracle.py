@@ -3,11 +3,11 @@
 The fuzzer's whole premise is that stepping one ActionBase at a time is
 equivalent to the engine's own ActionManager.ExecuteCommand. This proves it.
 """
-import sys, os, json, ctypes as C
+import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from polyheadless.game import Engine, NATURE_PLAYER_ID
 from polyheadless.oracle import Oracle
-from polyheadless.runtime import Obj, i32, u8, ret_i32, ret_obj
+from polyheadless.runtime import u8, ret_i32
 
 eng = Engine()
 orc = Oracle(eng)

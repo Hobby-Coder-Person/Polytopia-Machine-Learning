@@ -3,7 +3,7 @@ matches -- finds process-global state that leaks between episodes."""
 import sys, os, ctypes as C
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from polyheadless.game import Engine, GL
-from polyheadless.runtime import Obj, Class, Il2CppError
+from polyheadless.runtime import Class
 
 PRIM = {"System.Boolean": C.c_uint8, "System.Byte": C.c_uint8,
         "System.SByte": C.c_int8, "System.Int16": C.c_int16,

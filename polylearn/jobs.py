@@ -231,6 +231,9 @@ def main(argv=None):
         for key, value in JOB.items():
             if name != 'train' and key not in MATCH_KEYS:
                 continue
+            if type(value) is bool:
+                p.add_argument('--' + key.replace('_', '-'), dest=key, action=argparse.BooleanOptionalAction, default=None)
+                continue
             kind = float if type(value) is float else str if type(value) is str else int
             p.add_argument('--' + key.replace('_', '-'), dest=key, type=kind)
     a = ap.parse_args(argv)

@@ -2,7 +2,7 @@
 import itertools
 import json
 from pathlib import Path
-from oracle_fixture import Fixture, enum, i32, ret_i32
+from oracle_fixture import Fixture, enum, ret_i32
 
 root = Path(__file__).resolve().parents[2]
 snapshot = next(json.loads(l)["snapshot"] for l in (root/"traces/holdout_v22.jsonl").open()

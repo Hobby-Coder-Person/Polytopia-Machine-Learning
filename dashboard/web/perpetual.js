@@ -1,16 +1,21 @@
 'use strict';
 /* Perpetual view: start, list, control and re-tune open-ended runs. */
-const P = {selected: null, busy: false, started: null, editing: null};
+const P = {selected: null, busy: false, started: null, editing: null, preset: 'standard'};
 const MODE_NAMES = {1: 'Perfection', 2: 'Domination', 3: 'Glory'};
 const modeText = modes => String(modes || '1').split(',').map(m => MODE_NAMES[m] || m).join(' + ');
 const NOTES = {
+  continue: 'Trains on from the recommended model with the settings that suit it: the reward is the result alone, the value is learned from results on turned and mirrored boards, small steps, and self-play almost as sharp as real play. All map sizes and modes, free-for-alls, and a fifth of the games against Crazy bots.',
   standard: 'Self-play for range: all 16 tribes on 11, 14 and 16 maps mixed inside every generation, the three game modes (half of the games Domination), a fifth of the games 3–4 player free-for-alls, and the network vision parts. Conquest wins count fully; games still undecided at the turn cap go to the score leader at half value. Two PPO epochs per generation, constant 3e-4 learning rate, Adam moments carried across generations.',
   quick: 'Tiny budgets that exercise every stage in a minute or two: 8 games of 6–8 turns, 4 anchor games. A workflow check, not a strength test.',
   custom: 'Custom recipe. Settings can be changed later from the campaign panel.'};
 
 function setPreset(name) {
-  const f = $('#perpetual-form'), values = name === 'quick' ? {...S.defaults, ...S.smoke} : S.defaults;
-  if (name !== 'custom') fillForm(values, ['generations']);
+  const f = $('#perpetual-form'), values = {...S.defaults, ...(name === 'quick' ? S.smoke : (S.presets || {})[name])};
+  if (name !== 'custom') {
+    P.preset = name;                      // a custom recipe keeps its hidden settings
+    fillForm(values, ['generations']);
+    if (name === 'continue') f.elements.players.value = f.elements.trainers.value = f.elements.cores.value;
+  }
   if (name !== 'custom') f.elements.generations.value = name === 'quick' ? 2 : 0;   // a workflow check stops by itself
   $('#perpetual-note').textContent = NOTES[name];
 }
@@ -33,7 +38,7 @@ function editRun(run) {
   $('#cancel-edit').hidden = !run;
   $('#edit-banner').hidden = !run;
   if (run) {
-    fillForm({...S.legacy, ...run.config});
+    fillForm({...S.legacy, ...run.config, ...run.pending_changes});
     $('#perpetual-form-title').textContent = 'Change settings';
     $('#perpetual-form-sub').textContent = run.name;
     $('#edit-banner').textContent = run.live
@@ -47,7 +52,7 @@ function editRun(run) {
     $('#perpetual-form-sub').textContent = 'From a random network, or from any saved model.';
     $('#start-perpetual').textContent = '∞ Start perpetual run';
     $('#perpetual-form-note').textContent = 'Outputs stay in logs/perpetual. Closing this tab leaves the run going.';
-    setPreset($('#perpetual-preset').value === 'custom' ? 'standard' : $('#perpetual-preset').value);
+    setPreset($('#perpetual-preset').value === 'custom' ? 'continue' : $('#perpetual-preset').value);
   }
 }
 
@@ -57,11 +62,13 @@ function runRow(r) {
 }
 
 function fillInit() {
+  const first = !$('#perpetual-init').options.length;
+  if (first) setPreset($('#perpetual-preset').value);       // the page's own numbers are only placeholders
   fill($('#perpetual-init'), [...modelOptions(), {id: '', label: 'Random initialisation (learns from scratch; slow)', group: 'Start fresh'}],
-    $('#perpetual-init').value, recommendedModel()?.id ?? '');
+    first ? null : $('#perpetual-init').value, recommendedModel()?.id ?? '');
 }
-/* Open the Perpetual page with the start form preset: {preset: 'standard'|'quick', init, name}. */
-function openPerpetual({preset = 'standard', init, name} = {}) {
+/* Open the Perpetual page with the start form preset: {preset: 'continue'|'standard'|'quick', init, name}. */
+function openPerpetual({preset = 'continue', init, name} = {}) {
   editRun(null);
   fillInit();
   $('#perpetual-preset').value = preset; setPreset(preset);
@@ -113,6 +120,7 @@ async function renderPerpetual(force) {
   html('#perpetual-recipe', [['Game mode', modeText(c.modes)], ['Self-play', `${number(c.games)} games · ${c.size}×${c.size} · ${c.tribes} tribes`],
     ['Turn limits', `Domination cap ${c.domination_turns ?? '—'} · Perfection ${c.turns} · Glory cap ${c.glory_turns ?? '—'}`],
     ['Network', `width ${c.width} · ${c.blocks} blocks`], ['Learning', `LR ${c.lr} · ${c.train_epochs} epochs · ${c.persist_optimizer ? 'persistent Adam' : 'fresh Adam'}`],
+    ['Value', `${c.value_lambda ? 'learned from results' : 'learned from its own estimates'}${c.symmetry ? ' · turned boards' : ''} · ${percent(c.value_share ?? 1, 0)} of decisions`],
     ['Rewards', `score ${c.shaping} / 1,000 · city ${c.city_shaping} · capped win ${c.cap_reward}`],
     ['Economy', `${['Easy', 'Normal', 'Hard', 'Crazy'][c.difficulty ?? 1]} handicap` + (c.teacher_coef ? ` · teacher pull ${c.teacher_coef} × ${c.teacher_decay ?? 0.85}ⁿ` : '')],
     ['Telemetry', `${c.telemetry_games} anchor + ${c.panel_games} panel games`], ['Bot', `${c.bot_games} games · ${['Easy', 'Normal', 'Hard', 'Crazy'][c.bot_difficulty]}`],
@@ -153,6 +161,7 @@ $('#perpetual-form').addEventListener('submit', e => {
       return;
     }
     if ($('#perpetual-preset').value === 'quick') body.smoke = true;
+    body.preset = P.preset;
     if (!body.init) delete body.init;
     const result = await api('/api/perpetual/start', body);
     P.selected = result.id; L.run = result.id; P.started = {id: result.id, at: Date.now()};

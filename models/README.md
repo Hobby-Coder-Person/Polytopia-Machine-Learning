@@ -16,15 +16,17 @@ default in the studio's forms. Update both files when the kept set changes.
 |---|---|---|---|
 | `imitation_crazy_48x4_r3.pt` | 48×4 | Round 3 of imitation of the Crazy bot (52.4% move agreement) | 23% (11×11 duel, 48 games) |
 | `league/main_g16.pt` | 48×4 | g16 of the run "Self play after crazy imitation" (imitation → PPO self-play); the reference model of 5 October | 91.7% duel, 83.3% all tribes, 58.3% vs 3 bots |
-| `distilled_ens5_48x4.pt` | 48×4 | One network taught to play like `ensemble5.pt` (`tools/distill_ensemble.py`); the strongest at this size | 85% duel, 58% vs 3 bots, range 75.3%; **60.0% head to head against `mainA_g18`** (900 games) |
+| `sharp_48x4.pt` | 48×4 | Recommended. `distilled_ens5_48x4.pt` with a refitted critic, then 60 generations of self-play (`--preset continue`, `sharp_20261229`); their weight average | 94% duel, 67% vs 3 bots, range 80.2%; **59.2% head to head against `distilled_ens5_48x4.pt`** (600 games) |
+| `distilled_ens5_48x4.pt` | 48×4 | One network taught to play like `ensemble5.pt` (`tools/distill_ensemble.py`); the strongest until 29 December | 85% duel, 58% vs 3 bots, range 75.3%; **60.0% head to head against `mainA_g18`** (900 games) |
 | `ensemble5.pt` | 5 × 48×4 | `mainA_g18`, `mainB_g26`, `swa_botffa_g5-11`, `control_20261103` EMA g27 and `horizon_20261222` EMA g12 voting on every move (`tools/ensemble.py`) | 90% duel, 54% vs 3 bots, range 76.0%; 58.7% against `mainA_g18` (600 games) |
 | `league/mainA_g18.pt` | 48×4 | Anchor g18 of "League main": all tribes, 11/14 maps, PFSP league, personas | 88.5% duel, 88.5% all tribes, 61.5% vs 3 bots |
 | `league/mainB_g15.pt` | 48×4 | Anchor g15 of "League B": regular tribes 11×11, personas | 90.6% duel, 78.1% all tribes, 60.4% vs 3 bots |
 | `league/wide96_from_A_g18.pt` | 96×6 | `mainA_g18` grown 4× by distillation (`tools/widen.py`); origin of "League wide". Details in the `.json` beside it | 100% duel (96 games); 43.8% against its teacher |
 
 The duel and free-for-all columns are 96 games each on the same seeds
-(`reports/league/eval_*.json`). The two ensemble rows are greedy play, 48 games per cell and all
-tribes; `mainA_g18` on those same games: 81% duel, 56% vs 3 bots, range 70.8%
+(`reports/league/eval_*.json`). The first and the two ensemble rows are greedy play, 48 games per cell and all
+tribes (the first on other games: there `distilled_ens5_48x4.pt` has 77.3%,
+`reports/range/sharp_20261229.json`); `mainA_g18` on those same games: 81% duel, 56% vs 3 bots, range 70.8%
 (`reports/range/ensemble_20261223.json`, `reports/range/distilled_20261223.json`).
 
 ## League opponents

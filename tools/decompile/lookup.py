@@ -137,7 +137,7 @@ def main():
             print(f"// {q}: not in decompiled/ (not decompiled, inlined, or another assembly)\n")
         for r in hits:
             if shown >= a.max:
-                print(f"// ... more matches; raise --max")
+                print("// ... more matches; raise --max")
                 return 0
             seen.add((r["file"], r["line"]))
             print(f'// decompiled/{r["file"]}:{r["line"]}')

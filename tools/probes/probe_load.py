@@ -2,7 +2,7 @@ import sys, os, ctypes as C
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from polyheadless.game import Engine, GL
 from polyheadless.runtime import (Obj, i32, out, ret_i32, ret_u32, ret_bool,
-                                  ret_obj, ret_str, Il2CppError, ARRAY_DATA_OFFSET)
+                                  ret_obj, ARRAY_DATA_OFFSET)
 eng = Engine(); rt = eng.rt
 GSS = rt.cls(GL, "", "GameStateSummary")
 m = eng.new_match(opponents=1, map_size=11, seed=42)

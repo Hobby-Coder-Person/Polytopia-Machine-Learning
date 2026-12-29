@@ -1,8 +1,7 @@
 """Original-engine lost-city cases across tribes, seeds, terrain and map edges."""
-import ctypes as C
 import json
 from pathlib import Path
-from oracle_fixture import Fixture,GL,ret_obj,i32,enum,u8,coords,boolean
+from oracle_fixture import Fixture,GL,i32,enum,u8,coords,boolean
 from polyheadless.oracle import Oracle
 root=Path(__file__).resolve().parents[2]
 with (root/"traces/holdout_v22.jsonl").open() as stream:

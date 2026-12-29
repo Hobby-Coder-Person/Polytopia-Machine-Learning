@@ -118,7 +118,6 @@ def main(argv=None):
                 mode=a.mode, mode_name=MODES[a.mode],
                 tribe_names=[TRIBE_NAMES.get(t, str(t)) for t in tribes], frames=0, started=time.time())
     atomic_json(out / 'meta.json', meta)
-    worker = Worker()
     generator = torch.Generator().manual_seed(a.seed)
     game = Game(0, a.seed, tribes, {1: 'a', 2: 'bot' if bot else 'b'}, difficulty=a.difficulty, mode=a.mode,
                 turns=a.turns)
@@ -131,16 +130,17 @@ def main(argv=None):
     else:
         request.update(agents=[1, 2], human_players=2, max_turns=a.turns)
     views, frames = {}, 0
-    label = namer(worker.metadata['action_kinds'])
-    search, queue, queue_turn = None, [], None
-    if a.search:
-        from .recipes import RECIPE
-        from .search import TurnSearch
-        search = TurnSearch(policies[1].model, dict(RECIPE), k=a.search, size=a.size, seed=a.seed, pool=[worker])
-        for env in range(1, a.search + 1):          # candidate episodes the search loads states into
-            worker.request(**dict(request, env=env))
-        meta['search'] = a.search
+    search, queue, queue_turn, worker = None, [], None, None
     try:
+        worker = Worker()
+        label = namer(worker.metadata['action_kinds'])
+        if a.search:
+            from .recipes import RECIPE
+            from .search import TurnSearch
+            search = TurnSearch(policies[1].model, dict(RECIPE), k=a.search, size=a.size, seed=a.seed, pool=[worker])
+            for env in range(1, a.search + 1):          # candidate episodes the search loads states into
+                worker.request(**dict(request, env=env))
+            meta['search'] = a.search
         reply = worker.request(**request)
         with (out / 'frames.jsonl').open('w', encoding='utf-8') as sink:
             while frames < MAX_FRAMES:
@@ -191,7 +191,8 @@ def main(argv=None):
         raise
     finally:
         atomic_json(out / 'meta.json', meta)
-        worker.close()
+        if worker:
+            worker.close()
 
 
 if __name__ == '__main__':

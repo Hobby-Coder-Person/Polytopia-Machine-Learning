@@ -42,7 +42,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from .encoding import INDEX, extent_of, pad_features, ragged
+from .encoding import INDEX, SYMMETRIES, extent_of, pad_features, ragged, subset, turned, turned_actions
 from .model import entropy as policy_entropy, masked_log_softmax
 
 
@@ -167,12 +167,13 @@ def territory(data, indices, size):
     return torch.from_numpy(classes.astype(np.int64)), torch.from_numpy(seen)
 
 
-def aux_loss(out, data, index, aux, size, device):
-    """Mean territory cross-entropy (near and end) over seen tiles plus the final-lead regression."""
+def aux_loss(out, data, index, aux, size, device, view=0):
+    """Mean territory cross-entropy (near and end) over seen tiles plus the final-lead regression.
+    ``view``: the symmetry (encoding.turned) in which the network saw the boards."""
     tiles = out['tiles']
     loss = tiles.new_zeros(())
     for k, name in enumerate(('near', 'end')):
-        classes, seen = (t.to(device) for t in territory(data, aux[name][index], size))
+        classes, seen = (turned(t, view).to(device) for t in territory(data, aux[name][index], size))
         ce = F.cross_entropy(tiles[:, 3 * k:3 * k + 3], classes, reduction='none')
         loss = loss + (ce * seen).sum() / seen.sum().clamp(min=1)
     lead = torch.from_numpy(aux['lead'][index]).to(device)
@@ -235,13 +236,14 @@ def minibatch_loss(model, data, index, a, ret, cfg, whole, aux=None, teacher=Non
     minibatch's number of decisions and of explored ones. Losses of the parts of a minibatch add up to the
     loss of the whole (parallel.py computes parts in several processes); only the territory loss, a mean
     over seen tiles, is weighted by decisions instead of tiles then. ``cfg``: clip, value_coef,
-    entropy_coef, teacher_coef, aux_coef, sil_coef. Returns (loss, STATS sums)."""
+    entropy_coef, teacher_coef, aux_coef, sil_coef, temperature. Returns (loss, STATS sums)."""
     n, picked_total = whole
     share = len(index) / n
     planes, scalars, features, mask = (t.to(device) for t in batch(data, index))
     use_aux = aux is not None and cfg['aux_coef'] > 0 and hasattr(model, 'aux_tiles')
-    out = model(planes, scalars, features, mask, aux=True) if use_aux else model(planes, scalars, features, mask)
-    logits, value = out[:2]
+    out = model(planes, scalars, features, mask, **(dict(aux=True) if use_aux and not cfg.get('symmetry') else {}))
+    heat = cfg.get('temperature', 1.0)
+    logits, value = out[0] / heat, out[1]                        # the policy that played: softmax(logits / temperature)
     logp_all = masked_log_softmax(logits, mask)
     action = torch.from_numpy(data['action'][index]).to(device)
     logp = logp_all.gather(1, action.unsqueeze(1)).squeeze(1)
@@ -251,7 +253,20 @@ def minibatch_loss(model, data, index, a, ret, cfg, whole, aux=None, teacher=Non
     policy_loss = -torch.min(ratio * a, ratio.clamp(1 - clip, 1 + clip) * a).sum() / n
     target = torch.from_numpy(ret[index]).to(device)
     taught = torch.isfinite(target)                              # train(value_share): the others have no target
-    value_loss = ((value - torch.where(taught, target, 0)) * taught).pow(2).sum() / (n * cfg.get('value_share', 1.0))
+    taught_n = n * cfg.get('value_share', 1.0)
+    turn, view, rows = cfg.get('symmetry', False), 0, taught
+    if turn:                                                     # the critic (and the auxiliary heads) learn on turned boards
+        rows = taught.nonzero().squeeze(1)
+        view = int(index.sum()) * 2654435761 % 2 ** 32 * SYMMETRIES >> 32
+        if len(rows):
+            h, w = planes.shape[-2:]
+            out = model(turned(planes[rows], view).contiguous(), scalars[rows], turned_actions(features[rows][:, :1], view, h, w),
+                        mask[rows][:, :1], **(dict(aux=True) if use_aux else {}))
+            value_loss = (out[1] - target[rows]).pow(2).sum() / taught_n
+        else:
+            value_loss = policy_loss * 0
+    else:
+        value_loss = ((value - torch.where(taught, target, 0)) * taught).pow(2).sum() / taught_n
     ent = policy_entropy(logp_all, mask).sum() / n
     loss = policy_loss + cfg['value_coef'] * value_loss - cfg['entropy_coef'] * ent
     zero = loss.detach() * 0
@@ -260,12 +275,13 @@ def minibatch_loss(model, data, index, a, ret, cfg, whole, aux=None, teacher=Non
         picked = torch.from_numpy(explored_rows(data, index)).to(device)
         sil = -((a.clamp(0, 3) * picked).detach() * logp).sum() / picked_total
         loss = loss + cfg['sil_coef'] * sil
-    if use_aux:
-        extra = aux_loss(out[2], data, index, aux, planes.shape[-1], device) * share
+    if use_aux and (not turn or len(rows)):
+        extra = aux_loss(out[2], data, index[rows.cpu().numpy()] if turn else index, aux, planes.shape[-1], device, view)
+        extra = extra * (len(rows) / taught_n if turn else share)
         loss = loss + cfg['aux_coef'] * extra
     if teacher is not None and cfg['teacher_coef'] > 0:
         with torch.no_grad():
-            t_logp = masked_log_softmax(teacher(planes, scalars, features, mask)[0], mask)
+            t_logp = masked_log_softmax(teacher(planes, scalars, features, mask)[0] / heat, mask)
         teacher_kl = (t_logp.exp() * (t_logp - logp_all)).masked_fill(~mask, 0).sum() / n
         loss = loss + cfg['teacher_coef'] * teacher_kl
     with torch.no_grad():
@@ -275,6 +291,19 @@ def minibatch_loss(model, data, index, a, ret, cfg, whole, aux=None, teacher=Non
         sums = [float(x) for x in (policy_loss, value_loss, ent, extra, sil, teacher_kl, kl[tame].sum(), clipped[tame].sum(),
                                    tame.sum(), kl.sum(), clipped.sum())]
     return loss, np.array(sums)
+
+
+def only(data, aux, used, lazy=False):
+    """The decisions ``used`` (a mask) of ``data`` with those whose boards their auxiliary targets are read from:
+    (data, aux, the row numbers kept)."""
+    held = used.copy()
+    if aux is not None:
+        held[aux['near'][used]] = held[aux['end'][used]] = True
+    rows = np.flatnonzero(held)
+    if aux is not None:
+        place = np.maximum(np.cumsum(held) - 1, 0)               # only meaningful for the targets of used rows
+        aux = {k: place[v[rows]] if k in ('near', 'end') else v[rows] for k, v in aux.items()}
+    return subset(data, rows, lazy), aux, rows
 
 
 def explored_rows(data, index):
@@ -291,29 +320,52 @@ def normalised(adv, index):
 def train(model, optimizer, data, adv, ret, epochs=2, minibatch=1024, clip=0.2, value_coef=0.5,
           entropy_coef=0.01, max_grad_norm=1.0, target_kl=0.05, seed=0, progress=None, should_stop=None,
           teacher=None, teacher_coef=0.0, device='cpu', aux=None, aux_coef=0.0, sil_coef=0.0, adv_keep=1.0,
-          processes=0, value_share=1.0):
+          processes=0, value_share=1.0, symmetry=False, temperature=1.0):
     """In-place PPO epochs (on ``device``; the model and teacher must already be there). Returns per-epoch statistics.
     ``aux`` (from ``aux_targets``) with ``aux_coef`` > 0 adds the auxiliary loss for a model with the ``aux`` part.
-    ``value_share`` < 1 teaches the value on that random share of the decisions only: all ~1,000 decisions of a game
-    have its one result as their target, so a critic trained on every one memorises the games.
+    ``value_share`` < 1 teaches the value on that random share of the decisions only, another one each epoch: all
+    ~1,000 decisions of a game have its one result as their target, so a critic trained on every one memorises the games.
+    ``symmetry`` shows the critic and the auxiliary heads each of their boards turned or mirrored at random
+    (encoding.turned), which changes neither who wins nor the policy's inputs.
+    ``temperature``: the one the games were played at. The policy that is trained is the one that played.
     ``processes`` > 0 computes every minibatch's gradient in that many single-threaded processes (CPU only)."""
     n = len(adv)
     if n == 0:
         return []
     cfg = dict(clip=clip, value_coef=value_coef, entropy_coef=entropy_coef, teacher_coef=teacher_coef, aux_coef=aux_coef,
-               sil_coef=sil_coef)
+               sil_coef=sil_coef, symmetry=symmetry, temperature=temperature)
     drawn = explored(data)
-    keep = kept(adv, adv_keep, drawn)
+    chosen = kept(adv, adv_keep, drawn)
+    lot = np.random.default_rng([seed, 1]).random(n)
+
+    def taught(epoch):
+        """The decisions that teach the critic: a new share every epoch, until all have been used."""
+        return (lot - epoch * value_share % 1) % 1 < value_share if value_share < 1 else np.zeros(n, bool)
+    parallel = processes > 0 and str(device) == 'cpu'
+    used = chosen.copy()
+    for epoch in range(epochs):
+        used |= taught(epoch)
+    if used.mean() < 0.9:                                        # the others would only fill the memory
+        data, aux, rows = only(data, aux, used, lazy=parallel)
+        n = len(rows)
+        adv, ret, lot, chosen, drawn, used = (a[rows] for a in (adv, ret, lot, chosen, drawn, used))
+    everything, ret = ret, np.array(ret, np.float32)
+
+    def begin(epoch, targets):
+        """The decisions of an epoch; ``targets`` gets the returns the critic learns in it (NaN: none)."""
+        if value_share >= 1:
+            return chosen
+        teach = taught(epoch) & used
+        targets[...] = np.where(teach, everything, np.nan)
+        return chosen | teach                                    # not only the surprising decisions: that would bias it
     if value_share < 1:
-        teach = np.random.default_rng([seed, 1]).random(n) < value_share
-        keep = keep | teach                                      # not only the surprising decisions: that would bias it
-        ret = np.where(teach, ret, np.nan).astype(np.float32)
-        cfg['value_share'] = max(float(teach[keep].mean()), 1 / n)
-    if processes > 0 and str(device) == 'cpu':
+        keep = begin(0, ret)
+        cfg['value_share'] = max(float(np.isfinite(ret[keep]).mean()), 1 / n)
+    if parallel:
         from .parallel import Trainers
         with Trainers(processes, model, data, ret, cfg, minibatch, aux, teacher) as pool:
             return _epochs(model, optimizer, data, adv, pool.gradient, epochs, minibatch, max_grad_norm, target_kl, seed,
-                           progress, should_stop, drawn, keep)
+                           progress, should_stop, drawn, lambda epoch: begin(epoch, pool.shared.arrays['ret']))
 
     def gradient(index, a, picked):
         loss, sums = minibatch_loss(model, data, index, a, ret, cfg, (len(index), picked), aux, teacher, device)
@@ -324,12 +376,13 @@ def train(model, optimizer, data, adv, ret, epochs=2, minibatch=1024, clip=0.2, 
         return sums
 
     return _epochs(model, optimizer, data, adv, gradient, epochs, minibatch, max_grad_norm, target_kl, seed, progress,
-                   should_stop, drawn, keep)
+                   should_stop, drawn, lambda epoch: begin(epoch, ret))
 
 
-def _epochs(model, optimizer, data, adv, gradient, epochs, minibatch, max_grad_norm, target_kl, seed, progress, should_stop, drawn, keep):
+def _epochs(model, optimizer, data, adv, gradient, epochs, minibatch, max_grad_norm, target_kl, seed, progress, should_stop, drawn, begin):
     """The optimiser's side of ``train``: ``gradient(index, advantages, explored count)`` leaves a minibatch's
-    gradient in the parameters and returns its STATS (a policy loss of NaN: skip the step)."""
+    gradient in the parameters and returns its STATS (a policy loss of NaN: skip the step). ``begin(epoch)`` prepares
+    an epoch (from 0) and returns the mask of its decisions."""
     n = len(adv)
     model.train()
     rng = np.random.default_rng(seed)
@@ -337,7 +390,7 @@ def _epochs(model, optimizer, data, adv, gradient, epochs, minibatch, max_grad_n
     for epoch in range(epochs):
         sums = dict(policy=0.0, value=0.0, entropy=0.0, kl=0.0, clipfrac=0.0, teacher_kl=0.0, aux=0.0, sil=0.0)
         stop, skipped, batches = False, 0, 0
-        chunks = minibatches(data, n, minibatch, rng, keep)
+        chunks = minibatches(data, n, minibatch, rng, begin(epoch))
         total = total or epochs * len(chunks)
         for index in chunks:
             optimizer.zero_grad(set_to_none=True)
@@ -372,7 +425,8 @@ def _epochs(model, optimizer, data, adv, gradient, epochs, minibatch, max_grad_n
     return history
 
 
-def fit_critic(model, data, target, epochs=2, minibatch=512, lr=3e-4, kl_coef=1.0, seed=0, progress=None, processes=0):
+def fit_critic(model, data, target, epochs=2, minibatch=512, lr=3e-4, kl_coef=1.0, seed=0, progress=None, processes=0,
+               symmetry=True):
     """Train the value on ``target`` in place while a KL term to the model's own starting policy keeps its
     play (the auxiliary phase of Phasic Policy Gradient, Cobbe et al. 2021). For a model whose critic is
     poor, or whose reward definition changes: PPO's advantages are only as good as the critic.
@@ -381,7 +435,7 @@ def fit_critic(model, data, target, epochs=2, minibatch=512, lr=3e-4, kl_coef=1.
     reference = copy.deepcopy(model).eval()
     return train(model, optimizer_for(model, lr), data, np.zeros(len(target), np.float32), target.astype(np.float32), epochs=epochs,
                  minibatch=minibatch, value_coef=1.0, entropy_coef=0.0, target_kl=0.0, seed=seed, progress=progress,
-                 teacher=reference, teacher_coef=kl_coef, processes=processes)
+                 teacher=reference, teacher_coef=kl_coef, processes=processes, symmetry=symmetry)
 
 
 def optimizer_for(model, lr):

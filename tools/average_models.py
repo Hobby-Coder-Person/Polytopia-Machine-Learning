@@ -37,7 +37,7 @@ def average(paths, ema=None):
             w = running * (1 - ema) if k else running
             weights.insert(0, w)
             running *= ema
-    out = models[-1]
+    out = models[-1]                                      # its critic's reward definition (``shaping``) goes with it
     states = [m.state_dict() for m in models]
     with torch.no_grad():
         merged = {k: sum(w * s[k].float() for w, s in zip(weights, states)).to(states[-1][k].dtype) for k in keys}
@@ -52,7 +52,7 @@ def main():
     ap.add_argument('--ema', type=float, default=None, help='decay; omit for a plain average')
     a = ap.parse_args()
     model, weights = average(a.models, a.ema)
-    save(model, a.out, kind='average', sources=[str(p) for p in a.models], weights=weights, ema=a.ema)
+    save(model, a.out, kind='average', sources=[str(p) for p in a.models], weights=weights, ema=a.ema, **model.shaping)
     print(f'{a.out}: ' + ', '.join(f'{Path(p).name} {w:.3f}' for p, w in zip(a.models, weights)))
 
 

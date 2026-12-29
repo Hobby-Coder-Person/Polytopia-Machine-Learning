@@ -20,7 +20,8 @@ RECIPE = dict(modes='2,2,1,3', games=144, turns=30, domination_turns=50, glory_t
               ffa_fraction=0.2, ffa_players=4, size_mix=True, scale_turns=True, vision=True, bot_mix=False, lead_reward=True,
               aux_coef=0.1, aux_horizon=5, ffa_bots=0.5, ffa_league=0.25, ffa_bot_difficulty=-1,
               explore_fraction=0.0, explore_eps=0.05, explore_kinds='', sil_coef=0.0, adv_keep=1.0,
-              turn_lambda=0.0, value_lambda=0.0, value_share=1.0, players=0, player_envs=4, trainers=0)
+              turn_lambda=0.0, value_lambda=0.0, value_share=1.0, players=0, player_envs=4, trainers=0,
+              symmetry=False)
 
 # The settings before the range defaults (one map size, regular tribes, Domination, two players,
 # fixed turn caps). Measurement tools layer them over RECIPE so that their documented setups and
@@ -29,13 +30,21 @@ CLASSIC = dict(modes='2', tribes='regular', sizes='', ffa_fraction=0.0, size_mix
 
 # Perpetual loop: measurement, promotion, rollback and storage.
 PERPETUAL = dict(RECIPE, generations=0, telemetry_games=48, panel_games=24, bot_games=24, bot_difficulty=0, bot_every=1, panel_every=1,
-                 alpha=0.05, trigger_score=0.55, rung_batch_pairs=24, rung_max_pairs=240,
+                 alpha=0.05, trigger_score=0.55, rung_batch_pairs=24, rung_max_pairs=960,
                  rollback_score=0.42, rollback_window=3, keep_generations=20, persist_optimizer=True,
                  min_free_gb=5.0, run_budget_gb=20.0, ema_decay=0.0, seed=None)
 
 # Tiny budgets that exercise every stage in a couple of minutes. Not a strength test.
 SMOKE = dict(games=8, turns=6, domination_turns=8, glory_turns=8, telemetry_games=4, panel_games=2, bot_games=2, workers=2, envs_per_worker=4,
              rung_batch_pairs=2, rung_max_pairs=4, minibatch=256, trigger_score=0.5)
+
+# Named starting points, layered over the defaults. ``continue``: train on from a model whose critic predicts
+# the result (the recommended one): no shaping, a critic taught by results on turned boards, and self-play
+# close to how the model is used, greedily.
+PRESETS = {'continue': dict(shaping=0.0, city_shaping=0.0, lead_reward=False, value_lambda=1.0, value_share=0.1, symmetry=True,
+                            gae_lambda=0.97, turn_lambda=0.8, temperature=0.3, match_temperature=0.0, lr=1e-4, entropy_coef=0.001,
+                            minibatch=4096, adv_keep=0.5, target_kl=0.02, ema_decay=0.9, bot_fraction=0.2, bot_mix=True, bot_players=3,
+                            bot_difficulty=3, league_fraction=0.15)}
 
 LIMITS = dict(games=(2, 100000), turns=(3, 200), domination_turns=(3, 300), glory_turns=(3, 300),
               cap_reward=(0.0, 1.0), city_shaping=(0.0, 10.0), size=(11, 30), train_epochs=(1, 50), lr=(1e-6, 0.1),
@@ -57,7 +66,7 @@ LIMITS = dict(games=(2, 100000), turns=(3, 200), domination_turns=(3, 300), glor
 FLOATS = {'cap_reward', 'city_shaping', 'lr', 'clip', 'entropy_coef', 'value_coef', 'shaping', 'gae_lambda', 'target_kl', 'temperature',
           'league_fraction', 'match_temperature', 'alpha', 'teacher_coef', 'bot_fraction', 'pfsp', 'strategy_fraction', 'strategy_reward', 'persona_fraction', 'remote_fraction', 'teacher_decay', 'trigger_score', 'rollback_score', 'min_free_gb',
           'run_budget_gb', 'ffa_fraction', 'aux_coef', 'ffa_bots', 'ffa_league', 'explore_fraction', 'explore_eps', 'sil_coef', 'ema_decay', 'adv_keep', 'turn_lambda', 'value_lambda', 'value_share'}
-BOOLEANS = {'persist_optimizer', 'league_self', 'size_mix', 'scale_turns', 'vision', 'bot_mix', 'lead_reward'}
+BOOLEANS = {'persist_optimizer', 'league_self', 'size_mix', 'scale_turns', 'vision', 'bot_mix', 'lead_reward', 'symmetry'}
 STRINGS = {'tribes', 'modes', 'sizes', 'league_models', 'train_host', 'train_python', 'strategy_fixed', 'play_host', 'infer_host',
            'explore_kinds'}
 MODE_IDS = {1, 2, 3}           # Perfection, Domination, Glory

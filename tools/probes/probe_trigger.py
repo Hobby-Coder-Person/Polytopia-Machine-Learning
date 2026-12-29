@@ -3,7 +3,7 @@ from pathlib import Path
 PROJECT = str(Path(__file__).resolve().parents[2])   # the project root
 sys.path.insert(0, PROJECT)
 from polyheadless.game import Engine
-from polyheadless.runtime import Obj, i32, u8, enum, boolean, out, ret_i32, ret_u8, ret_bool, ret_obj
+from polyheadless.runtime import u8, enum, boolean, ret_bool, ret_obj
 eng = Engine(); rt = eng.rt
 m = eng.new_match(opponents=1, map_size=11, seed=7)
 m.players()[0].call("set_AutoPlay", boolean(False))

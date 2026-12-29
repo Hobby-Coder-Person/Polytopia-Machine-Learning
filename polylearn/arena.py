@@ -41,7 +41,7 @@ from . import kernel
 from .encoding import CONTEXT, EMPIRE, STRATEGY, check_channels, pad_features, pad_planes
 from .model import masked_log_softmax
 from .recipes import explore_weights  # noqa: F401 - part of the arena API
-from .strategy import AUTO, AUTO_EVERY, choose, persona_bias
+from .strategy import AUTO_EVERY, choose, persona_bias
 
 REGULAR_TRIBES = (2, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15)      # Aimo .. Zebasi, no special tribes
 SPECIAL_TRIBES = (3, 5, 16, 17)                                   # Aquarion, Elyrion, Polaris, Cymanti
@@ -196,7 +196,8 @@ class Policy:
     @torch.no_grad()
     def act(self, results, generator, personas=None, explore=None, details=None):
         """``personas``: per decision a persona (strategy.persona) or None; its bias is added to the
-        logits before choosing. The returned log-probability is the unbiased network's.
+        logits before choosing. The returned log-probability is the unbiased network's, at this policy's
+        temperature (at temperature 0, which nothing is trained on, at 1).
         ``explore``: per decision a rate e (0 or None: none). Such a decision is drawn from the mixture
         (1 - e) pi + e u, u the kind-stratified ``explore_proposal``, and its returned log-probability is
         the mixture's (the behaviour policy PPO's ratio needs); ``details['net_logp']`` receives the
@@ -231,11 +232,11 @@ class Policy:
             biased = logits + torch.from_numpy(bias)
         else:
             biased = logits
-        logp = masked_log_softmax(logits, mask)
+        logp = masked_log_softmax(logits / (self.temperature if self.temperature > 0 else 1.0), mask)
         if self.temperature <= 0:
             action = biased.argmax(-1)
         else:
-            tempered = masked_log_softmax(biased / self.temperature, mask)
+            tempered = logp if biased is logits else masked_log_softmax(biased / self.temperature, mask)
             action = torch.multinomial(tempered.exp(), 1, generator=generator).squeeze(1)
         chosen = logp.gather(1, action.unsqueeze(1)).squeeze(1)
         action, chosen = action.numpy().copy(), chosen.numpy().copy()

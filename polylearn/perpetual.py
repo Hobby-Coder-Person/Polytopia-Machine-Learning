@@ -44,7 +44,7 @@ from . import ROOT  # noqa: E402
 from .artifact_io import atomic_json, unlink  # noqa: E402
 from .locking import Lock, identity  # noqa: E402
 from .evidence import bradley_terry, evidence, rung_alpha, score_interval  # noqa: E402
-from .recipes import PERPETUAL, SMOKE, changes, validate  # noqa: E402
+from .recipes import PERPETUAL, PRESETS, SMOKE, changes, validate  # noqa: E402
 
 RUNS = ROOT / 'logs/perpetual'
 STEPS = ('selfplay', 'train', 'telemetry', 'panel', 'bot', 'promotion', 'commit')
@@ -56,7 +56,7 @@ PATCH = 'recipe.patch.json'
 # Perfection-only and unshaped by cities; runs created before the range keys (October 2026) had
 # no free for alls, one map size per generation, fixed turn caps and the polynet-v3 network.
 LEGACY = dict(modes='1', city_shaping=0.0, cap_reward=1.0, ffa_fraction=0.0, size_mix=False, scale_turns=False, vision=False,
-              aux_coef=0.0, ffa_bots=0.0, ffa_league=0.0)
+              aux_coef=0.0, ffa_bots=0.0, ffa_league=0.0, value_lambda=0.0, value_share=1.0, symmetry=False)
 
 
 def relative(path):
@@ -211,7 +211,8 @@ class Run:
         if s.get('active_generation'):
             g = s['active_generation']
             self.log(f'Discarding uncommitted generation {g}')
-            if g > s['generation']:
+            named = {ref['generation'] for ref in (s['origin'], s['anchor'], s['working']) if ref} | set(s['panel'])
+            if g > s['generation'] and g not in named:
                 unlink(self.model_path(g))
             s['active_generation'] = None
         for rung in s['rungs']:
@@ -322,9 +323,50 @@ class Run:
         return opponents, weights
 
     # ------------------------------------------------------------ one generation
-    def generation(self):
+    def prepare(self, working):
+        """(a trainable copy of the working model in the recipe's shape, its optimizer with the carried-over moments)"""
         from . import loop, ppo
-        from .model import FEATURES, grow, save, upgrade
+        from .model import FEATURES, grow, upgrade
+        import torch
+        c, optimizer_file = self.config, self.path / 'working/optimizer.pt'
+        candidate = loop.clone(working)
+        if len(candidate.tower) < c['blocks']:
+            self.log(f'Growing the network from {len(candidate.tower)} to {c["blocks"]} blocks (outputs unchanged)')
+            grow(candidate, c['blocks'])
+        if c.get('vision') and not set(FEATURES) <= set(candidate.config['features']):
+            self.log('Adding the network vision parts: global pooling, threat planes, action distance, empire (outputs unchanged)')
+            upgrade(candidate)
+        if c.get('aux_coef') and 'aux' not in candidate.config['features']:
+            self.log('Adding the auxiliary heads: future territory and final leads (play is unchanged)')
+            upgrade(candidate, ('aux',))
+        optimizer = ppo.optimizer_for(candidate, c['lr'])
+        if not c['persist_optimizer'] or not optimizer_file.exists():
+            return candidate, optimizer
+        saved = torch.load(optimizer_file, weights_only=True)
+        made = saved.pop('generation', None)              # files from before December 2026 do not say
+        params = list(candidate.parameters())
+        moments = saved.get('state', {})
+        for i, p in enumerate(params):          # a migrated v1 network gained input columns: pad with zero moments
+            m = moments.get(i)
+            if m is not None and m['exp_avg'].dim() == 2 and m['exp_avg'].shape[0] == p.shape[0] \
+                    and m['exp_avg'].shape[1] < p.shape[1]:
+                for key in ('exp_avg', 'exp_avg_sq'):
+                    m[key] = torch.cat([m[key], m[key].new_zeros(p.shape[0], p.shape[1] - m[key].shape[1])], 1)
+        same = len(saved['param_groups'][0]['params']) == len(params) and all(
+            moments[i]['exp_avg'].shape == p.shape for i, p in enumerate(params) if i in moments)
+        if made is not None and made != self.state['generation']:
+            self.log(f'Adam moments restarted: the saved ones belong to g{made}, which was not committed')
+        elif same:
+            optimizer.load_state_dict(saved)
+        else:
+            self.log('Adam moments restarted: the network shape changed')
+        for group in optimizer.param_groups:
+            group['lr'] = c['lr']
+        return candidate, optimizer
+
+    def generation(self):
+        from . import loop
+        from .model import save
         import torch
         c, s = self.config, self.state
         g = s['generation'] + 1
@@ -358,35 +400,7 @@ class Run:
         # 2. Training (a copy, so the parent stays available as working's file)
         self.stage('train', 'Training', 0, 1)
         loop.threads(c, 'train')
-        candidate = loop.clone(working)
-        if len(candidate.tower) < c['blocks']:
-            self.log(f'Growing the network from {len(candidate.tower)} to {c["blocks"]} blocks (outputs unchanged)')
-            grow(candidate, c['blocks'])
-        if c.get('vision') and not set(FEATURES) <= set(candidate.config['features']):
-            self.log('Adding the network vision parts: global pooling, threat planes, action distance, empire (outputs unchanged)')
-            upgrade(candidate)
-        if c.get('aux_coef') and 'aux' not in candidate.config['features']:
-            self.log('Adding the auxiliary heads: future territory and final leads (play is unchanged)')
-            upgrade(candidate, ('aux',))
-        optimizer = ppo.optimizer_for(candidate, c['lr'])
-        if c['persist_optimizer'] and optimizer_file.exists():
-            saved = torch.load(optimizer_file, weights_only=True)
-            params = list(candidate.parameters())
-            moments = saved.get('state', {})
-            for i, p in enumerate(params):      # a migrated v1 network gained input columns: pad with zero moments
-                m = moments.get(i)
-                if m is not None and m['exp_avg'].dim() == 2 and m['exp_avg'].shape[0] == p.shape[0] \
-                        and m['exp_avg'].shape[1] < p.shape[1]:
-                    for key in ('exp_avg', 'exp_avg_sq'):
-                        m[key] = torch.cat([m[key], m[key].new_zeros(p.shape[0], p.shape[1] - m[key].shape[1])], 1)
-            same = len(saved['param_groups'][0]['params']) == len(params) and all(
-                moments[i]['exp_avg'].shape == p.shape for i, p in enumerate(params) if i in moments)
-            if same:
-                optimizer.load_state_dict(saved)
-            else:
-                self.log('Adam moments restarted: the network shape changed')
-            for group in optimizer.param_groups:
-                group['lr'] = c['lr']
+        candidate, optimizer = self.prepare(working)
         # Imitation-started runs: KL to the origin model, fading by teacher_decay each generation.
         teacher_coef = c.get('teacher_coef', 0.0) * c.get('teacher_decay', 0.0) ** (g - 1)
         teacher = self.model(0) if teacher_coef >= 1e-3 else None
@@ -400,15 +414,20 @@ class Run:
                                        teacher_coef if teacher is not None else 0.0, python=c['train_python'], log=self.log)
             except Exception as error:  # noqa: BLE001 - a missing or sleeping trainer must not stop the run
                 self.log(f'Remote training failed, training here instead: {type(error).__name__}: {str(error)[:300]}')
-                candidate.load_state_dict(working.state_dict())
-                if c['persist_optimizer'] and optimizer_file.exists():
-                    optimizer.load_state_dict(torch.load(optimizer_file, weights_only=True))
-                    for group in optimizer.param_groups:
-                        group['lr'] = c['lr']
-        if learned is None:
-            learned = loop.learn(candidate, optimizer, data, finals, c, seed=c['seed'] + g,
-                                 progress=self.ticker('train', 'minibatches'), teacher=teacher,
-                                 teacher_coef=teacher_coef if teacher is not None else 0.0)
+                candidate, optimizer = self.prepare(working)
+        from .parallel import short_of_memory
+        trainers = c.get('trainers', 0)
+        while learned is None:
+            try:
+                learned = loop.learn(candidate, optimizer, data, finals, dict(c, trainers=trainers), seed=c['seed'] + g,
+                                     progress=self.ticker('train', 'minibatches'), teacher=teacher,
+                                     teacher_coef=teacher_coef if teacher is not None else 0.0)
+            except (RuntimeError, OSError, MemoryError) as error:
+                if not trainers or not short_of_memory(error):
+                    raise
+                trainers //= 2                       # slower, but the run goes on
+                self.log(f'Too little memory to train; again with {trainers or "no"} training processes')
+                candidate, optimizer = self.prepare(working)
         times['train'] = time.monotonic() - t
         del data
         sha = save(candidate, self.model_path(g), generation=g, run=self.path.name, parent=s['working']['name'],
@@ -478,8 +497,7 @@ class Run:
 
         # 7. Rollback check (pooled telemetry against the same anchor)
         rollback = None
-        window = [r for r in s['ratings'][max(0, len(s['ratings']) - c['rollback_window'] + 1):]
-                  if r.get('anchor') == f'g{anchor_gen}' and r.get('anchor_score') is not None]
+        window = recent_ratings(s, anchor_gen, c['rollback_window'] - 1)
         pooled_n = len(scores) + sum(r['anchor_games'] for r in window)
         pooled_mean = (sum(scores) + sum(r['anchor_score'] * r['anchor_games'] for r in window)) / max(1, pooled_n)
         # Descriptive upper 95% bound with a pair-score SD of 0.3.
@@ -497,7 +515,8 @@ class Run:
         rating = dict(generation=g, anchor=f'g{anchor_gen}', anchor_score=anchor_score, anchor_lo=anchor_lo,
                       anchor_hi=anchor_hi, anchor_games=len(scores), panel=panel, bot=bot,
                       bot_score=bot['score'] if bot else None, elo=elo, elo_se=se,
-                      value_loss=learned['prequential']['value_loss'], value_sign=learned['prequential']['value_sign'],
+                      value_loss=learned['prequential']['value_loss'], value_constant=learned['prequential'].get('value_constant'),
+                      value_sign=learned['prequential']['value_sign'],
                       entropy=learned['entropy'], kl=learned['kl'], clipfrac=learned['clipfrac'],
                       policy_loss=learned['policy_loss'], train_value_loss=learned['value_loss'], aux_loss=learned.get('aux_loss'),
                       explored=learned.get('explored'), sil_loss=learned.get('sil_loss'),
@@ -511,8 +530,18 @@ class Run:
                       telemetry_modes=loop.by_mode(tresults, 'a'), modes=c['modes'],
                       decisions_per_s=play['decisions_per_s'], times=times,
                       seconds=time.monotonic() - started, finished=time.time())
+        # Everything that can fail (a full disk, a locked file) comes before the state changes, so that a failed
+        # commit leaves the previous generation in charge.
+        atomic_json(self.ledger_path, ledger)
+        if c['persist_optimizer'] and not rollback:
+            (self.path / 'working').mkdir(exist_ok=True)
+            from .artifact_io import atomic_binary_writer
+            import io
+            buffer = io.BytesIO()
+            torch.save(dict(optimizer.state_dict(), generation=g), buffer)
+            with atomic_binary_writer(optimizer_file) as out:
+                out.write(buffer.getvalue())
         self.ledger = ledger
-        atomic_json(self.ledger_path, self.ledger)
         for r in s['ratings']:
             r['elo'], r['elo_se'] = fit.get(f'g{r["generation"]}', (r.get('elo'), r.get('elo_se')))
         s['ratings'].append(rating)
@@ -529,13 +558,6 @@ class Run:
             unlink(optimizer_file)
             unlink(self.path / 'working/ema.pt')          # the average restarts from the restored anchor
             self.log(f'Rolled back to {rollback["restored"]}: {rollback["reason"]}')
-        elif c['persist_optimizer']:
-            (self.path / 'working').mkdir(exist_ok=True)
-            from .artifact_io import atomic_binary_writer
-            import io
-            buffer = io.BytesIO(); torch.save(optimizer.state_dict(), buffer)
-            with atomic_binary_writer(optimizer_file) as out:
-                out.write(buffer.getvalue())
         s['generation'], s['active_generation'] = g, None
         s['wall_s'] += time.monotonic() - started
         s['totals']['games'] += play['games'] + len(scores) + (panel['games'] if panel else 0) + (bot['games'] if bot else 0)
@@ -579,9 +601,13 @@ class Run:
         path = self.path / 'working/ema.pt'
         decay = self.config['ema_decay']
         average = clone(candidate)
-        if path.exists():
-            previous, _ = load(path)
-            if previous.state_dict().keys() == candidate.state_dict().keys():
+        # The newest committed average: a generation that was never committed left its own behind.
+        earlier = [p for p in self.models.glob('ema_g*.pt') if int(p.stem[5:]) == self.state['generation']]
+        if path.exists() or earlier:
+            previous, meta = load(path if path.exists() else earlier[0])
+            if meta.get('generation', 0) >= g and earlier:
+                previous, meta = load(earlier[0])
+            if meta.get('generation', 0) < g and previous.state_dict().keys() == candidate.state_dict().keys():
                 with torch.no_grad():
                     for (k, a), b in zip(average.state_dict().items(), previous.state_dict().values()):
                         if a.dtype.is_floating_point and a.shape == b.shape:
@@ -593,7 +619,7 @@ class Run:
              created=time.time(), **scale)
         for old in self.models.glob('ema_g*.pt'):
             n = int(old.stem[5:])
-            if n != g and n % 5:
+            if n not in (g, self.state['generation']) and n % 5:
                 unlink(old)
         return average
 
@@ -619,6 +645,9 @@ class Run:
             verdict = evidence(results, alpha)
             if verdict['status'] == 'PASS':
                 break
+            if len(results) // 2 >= FUTILE_PAIRS and sum(results) <= len(results) / 2:
+                self.log(f'Rung {k} given up after {len(results) // 2} pairs: the candidate is not ahead')
+                break                            # stopping early can only lose a promotion, never cause a false one
         rung.update(status=verdict['status'], verdict=verdict, closed=time.time())
         self.save()
         entry = dict(generation=g, kind='rung', a=f'g{g}', b=f'g{anchor_gen}', score_a=sum(results), games=len(results))
@@ -633,6 +662,14 @@ class Run:
                 continue
             unlink(path)
             self.cache.pop(n, None)
+
+
+def recent_ratings(state, anchor_gen, n):
+    """The last ``n`` ratings that say how the current line does against the anchor. Those from before the
+    latest rollback belong to a line that was already discarded."""
+    since = max((r['generation'] for r in state['rollbacks']), default=0)
+    return [r for r in state['ratings'][max(0, len(state['ratings']) - n):]
+            if r['generation'] > since and r.get('anchor') == f'g{anchor_gen}' and r.get('anchor_score') is not None]
 
 
 def terminate(run_id, reason='Terminated by the user'):
@@ -672,6 +709,7 @@ def terminate(run_id, reason='Terminated by the user'):
     return lost
 
 
+FUTILE_PAIRS = 240       # a rung whose candidate is not ahead after this many pairs ends without a verdict
 STEPS_LABEL = dict(selfplay='Self-play', train='Training', telemetry='Anchor telemetry', panel='Panel',
                    bot='Built-in bot', promotion='Promotion', commit='Commit')
 
@@ -685,6 +723,8 @@ def parse(argv=None):
     ap.add_argument('--init', help='start a new run from this saved model instead of a random network')
     ap.add_argument('--name', help='display name for a new run')
     ap.add_argument('--smoke', action='store_true', help='tiny budgets that exercise every stage')
+    ap.add_argument('--preset', choices=sorted(PRESETS), help='settings of a new run; flags given besides it win. '
+                    '"continue": train on from the recommended model')
     ap.add_argument('--companion', action='store_true',
                     help="run beside the compute lock's holder without taking the lock (a league's exploiter)")
     for key, value in PERPETUAL.items():
@@ -713,7 +753,9 @@ def main(argv=None):
         config = dict(validate(dict(LEGACY, **saved), PERPETUAL), smoke=bool(saved.get('smoke')))
         name = None
     else:
-        base = dict(PERPETUAL, **(SMOKE if a.smoke else {}))
+        base = {**PERPETUAL, **PRESETS.get(a.preset, {}), **(SMOKE if a.smoke else {})}
+        if a.preset:
+            base['players'] = base['trainers'] = given.get('cores', base['cores'])
         config = validate(given, base)
         config['smoke'] = bool(a.smoke)
         run_id = a.run_id or 'perpetual_' + datetime.now().strftime('%Y%m%d_%H%M%S_') + secrets.token_hex(3)

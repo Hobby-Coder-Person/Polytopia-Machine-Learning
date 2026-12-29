@@ -1,7 +1,6 @@
 """Random-policy rollouts through the Gym-style env."""
 import sys, os, time, random
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import numpy as np
 from polysharp.client import PolytopiaEnv
 
 env = PolytopiaEnv(tribes=[4,5], size=11, mode=1, max_turns=30)

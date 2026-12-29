@@ -9,6 +9,8 @@
     <AssemblyName>polysharp</AssemblyName>
     <RootNamespace>Polysharp.Cli</RootNamespace>
     <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- A machine with only a newer .NET runtime can run the driver too. -->
+    <RollForward>Major</RollForward>
   </PropertyGroup>
 
   <ItemGroup>

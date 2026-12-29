@@ -19,7 +19,6 @@ def acc(fl):
 
 def dump_class(k):
     L=[]
-    ns = (il.class_get_namespace(k) or b"").decode()
     nm = il.cname(k)
     flags = il.class_get_flags(k)
     kind = "enum" if il.class_is_enum(k) else ("struct" if il.class_is_valuetype(k) else
@@ -76,7 +75,7 @@ for target in TARGETS:
     path = os.path.join(OUT, target.replace(".dll","") + ".api.txt")
     with open(path,"w",encoding="utf-8") as fh:
         fh.write(f"// Runtime-reflected API dump of {target}\n")
-        fh.write(f"// Polytopia 2.17.3.16375  (il2cpp metadata v39)\n")
+        fh.write("// Polytopia 2.17.3.16375  (il2cpp metadata v39)\n")
         fh.write(f"// {len(entries)} top-level types\n\n")
         for _, body in entries:
             fh.write(body + "\n\n")

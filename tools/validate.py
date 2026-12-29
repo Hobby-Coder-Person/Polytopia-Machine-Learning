@@ -3,10 +3,10 @@
 Covers: determinism, serialization round-trip, legality masking, starting
 setup fidelity, full-length games and throughput.
 """
-import sys, os, time, hashlib, ctypes as C
+import sys, os, time, hashlib
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from polyheadless.game import Engine, NATURE_PLAYER_ID, ENDED
-from polyheadless.runtime import u8, i32, out, ret_bool, ret_obj
+from polyheadless.game import Engine, NATURE_PLAYER_ID
+from polyheadless.runtime import u8
 
 eng = Engine()
 PASS, FAIL = [], []

@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from polyheadless.game import Engine, GL, coords, _arr_ptr
-from polyheadless.runtime import Obj, i32, u8, u16, u32, enum, boolean, ret_obj, ret_i32
+from polyheadless.runtime import Obj, i32, u8, u16, u32, enum, boolean, ret_obj, ret_i32  # noqa: F401 - the probes import these from here
 
 
 def set_coord(obj, name, value):
