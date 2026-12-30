@@ -148,7 +148,7 @@ def main():
         webbrowser.open(base)
     print('Polytopia Studio: ' + base)
     if not a.no_browser:
-        print('Opened in your browser. New here? Follow the "Start here" page. Training keeps running if you close the tab.')
+        print('Opened in your browser. New here? Follow the steps on the Home page. Training keeps running if you close the tab.')
 
 
 if __name__ == '__main__':

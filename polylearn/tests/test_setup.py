@@ -69,7 +69,7 @@ class Checklist(unittest.TestCase):
             self.assertTrue(c['title'] and c['detail'])
         self.assertEqual(summary['ready'], summary['done'] == summary['total'])
         blockers = readiness.blockers()
-        self.assertTrue(blockers is None or 'Start here' in blockers)
+        self.assertTrue(blockers is None or 'Home page' in blockers)
 
     def test_versions_compare_numerically(self):
         self.assertGreater(readiness.version_tuple('2.14.0+cpu'), readiness.version_tuple('2.4'))
