@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 — a new studio (30 December 2026)
 
 - **Polytopia Studio, redesigned** around chess ([pages](docs/guides/training.md#studio-pages)): the menu is a file of the board, the newest model
   challenges the champion, and every run has an evaluation bar.
