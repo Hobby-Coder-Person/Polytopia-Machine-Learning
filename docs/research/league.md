@@ -154,11 +154,11 @@ the bot yardstick every 3rd generation and the panel every 2nd
 update against the 0.05 limit, and measurement took 35–50% of every
 generation.
 
-## The Watch view's game art
+## The Replay page's game art
 
 `tools/import_assets.py` copies 1,312 sprites (13 MB of WebP) from the
 official asset pack into `dashboard/web/assets/` (not committed). The
-renderer in `dashboard/web/watch.js` follows the layout of the community map
+renderer in `dashboard/web/replay.js` follows the layout of the community map
 generator (quasistellar.github.io/Polytopia-Map-Generator). It draws:
 - every tile in its region's tribe style;
 - resources, cities by level, buildings and monuments;
@@ -167,5 +167,5 @@ generator (quasistellar.github.io/Polytopia-Map-Generator). It draws:
 
 The pack numbers tribes in the game's order (Xin-xi 1 … Ai-Mo 10, Aquarion 11,
 Quetzali 12, Elyrion 13, Yadakk 14, Polaris 15, Cymanti 16). The renderer maps
-the engine's TribeType ids onto those numbers. Without the import, Watch draws
+the engine's TribeType ids onto those numbers. Without the import, it draws
 the old vector map.

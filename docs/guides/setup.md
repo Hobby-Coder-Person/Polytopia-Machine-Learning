@@ -32,7 +32,7 @@ dotnet build polysharp/src/Polysharp.Cli -c Release
 .\Test-Polytopia.cmd
 ```
 
-The game folder is taken from the `POLYTOPIA_DIR` environment variable, else from the folder saved on the studio's Start page,
+The game folder is taken from the `POLYTOPIA_DIR` environment variable, else from the folder saved on the studio's Home page,
 else from your Steam libraries. The launchers look for Python themselves; set `POLY_PYTHON` to choose one.
 
 **Optional game art.** The studio draws a plain map. To use the official art, download the asset pack from Polytopia's
@@ -62,5 +62,5 @@ say what to record first.
 ## Problems
 
 - **"Validated targets are rules 123/124":** your game is newer than this project knows. See [how the last update was handled](../engine/game-update-2.18.md).
-- **The game is not found:** paste its folder (the one with `GameAssembly.dll`) on the studio's Start page.
+- **The game is not found:** paste its folder (the one with `GameAssembly.dll`) on the studio's Home page.
 - **`native-golden`, `native-differential` or `validate_polysharp_transport.py` fail** on game version 124: their recorded reference data is from version 123.

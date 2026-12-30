@@ -124,12 +124,13 @@ class SetupEndpoints(unittest.TestCase):
         except urllib.error.HTTPError as error:
             return error.code, json.loads(error.read())
 
-    def test_checklist_and_start_page_are_served(self):
+    def test_checklist_and_pages_are_served(self):
         status, body = self.call('/api/setup?log=build')
         self.assertEqual(status, 200)
         self.assertIn('checks', body)
-        with HTTP.open(self.base + '/start.js', timeout=10) as response:
-            self.assertEqual(response.status, 200)
+        for name in server.PAGES:
+            with HTTP.open(f'{self.base}/{name}', timeout=10) as response:
+                self.assertEqual(response.status, 200, name)
 
     def test_setup_commands_are_checked(self):
         self.assertEqual(self.call('/api/setup/run', {'step': 'build'}, token=False)[0], 403)

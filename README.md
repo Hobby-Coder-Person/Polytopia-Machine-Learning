@@ -8,7 +8,9 @@ The project runs the rules engine from your installed copy of the game without o
 first by imitating the built-in Crazy bot, then by playing against itself. **Polytopia Studio**, a local web page, lets you
 watch it play, measure it and train your own.
 
-![Polytopia Studio replaying a game](docs/images/studio-watch.png)
+![A recorded game in Polytopia Studio, with the model's estimate of its chances](docs/images/studio-replay.png)
+
+![A training run in Polytopia Studio, read like an annotated chess game](docs/images/studio-analysis.png)
 
 ## Quick start
 

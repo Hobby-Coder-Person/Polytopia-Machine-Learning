@@ -57,16 +57,24 @@ def elo(score):
 
 
 def score_interval(scores):
-    """Mean game score with a normal 95% interval over complete pairs (descriptive)."""
+    """Mean game score with a 95% Wilson interval over complete pairs (descriptive).
+
+    The spread between pairs says how many independent games the sample is worth; more than the games played is never
+    claimed. So a perfect record, or pairs that all split, still has a range: 12 wins in 12 games is 76% to 100%."""
     if not scores:
         return None, None, None
     pairs = [(scores[i] + scores[i + 1]) / 2 for i in range(0, len(scores) - 1, 2)] or scores
     mean = sum(pairs) / len(pairs)
     if len(pairs) < 2:
         return mean, None, None
-    sd = math.sqrt(sum((p - mean) ** 2 for p in pairs) / (len(pairs) - 1))
-    half = 1.96 * sd / math.sqrt(len(pairs))
-    return mean, max(0.0, mean - half), min(1.0, mean + half)
+    variance = sum((p - mean) ** 2 for p in pairs) / (len(pairs) - 1) / len(pairs)
+    n = 2 * len(pairs)
+    if variance > 0:
+        n = min(n, mean * (1 - mean) / variance)
+    z2 = 1.96 ** 2
+    centre = (mean + z2 / (2 * n)) / (1 + z2 / n)
+    half = 1.96 * math.sqrt(max(0.0, mean * (1 - mean)) / n + z2 / (4 * n * n)) / (1 + z2 / n)
+    return mean, max(0.0, min(mean, centre - half)), min(1.0, max(mean, centre + half))
 
 
 def bradley_terry(ledger, origin, iterations=200):

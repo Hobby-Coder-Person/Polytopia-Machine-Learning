@@ -5,7 +5,7 @@ import hashlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-API_VERSION = 1
+API_VERSION = 2
 
 
 def fingerprint():

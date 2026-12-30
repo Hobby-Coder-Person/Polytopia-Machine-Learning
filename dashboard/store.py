@@ -85,7 +85,7 @@ def run_summary(path):
                 recipe_changes=len(s.get('recipe_changes', [])), origin=s.get('origin'),
                 pending_changes=store_patch(path),
                 elo=latest.get('elo'), anchor_score=latest.get('anchor_score'), bot_score=latest.get('bot_score'),
-                bot=latest.get('bot'), wall_s=s.get('wall_s', 0), totals=s.get('totals', {}), error=s.get('error'),
+                bot=latest.get('bot'), pace=dict(seconds=latest.get('seconds'), games=latest.get('games')), wall_s=s.get('wall_s', 0), totals=s.get('totals', {}), error=s.get('error'),
                 can_resume=not live and not s.get('stillborn') and status in ('stopped', 'interrupted', 'failed', 'complete', 'paused', 'terminated'),
                 path=path.relative_to(ROOT).as_posix())
 
@@ -170,16 +170,35 @@ def model_id(path):
     return hashlib.sha1(Path(path).resolve().relative_to(ROOT).as_posix().encode()).hexdigest()[:12]
 
 
+def range_results():
+    """{model path: its results on the range grid (tools/strength_eval.py), a win rate per map, player count and mode}."""
+    out = {}
+    for path in sorted((ROOT / 'reports/range').glob('*.json')):
+        report = read_json(path)
+        if not isinstance(report, dict) or not isinstance(report.get('models'), list) or not isinstance(report.get('cells'), dict):
+            continue
+        for m in report['models']:
+            plain = m.get('plain') if isinstance(m, dict) else None
+            if not plain or not plain.get('cells') or not m.get('model'):
+                continue
+            cells = [dict(report['cells'].get(name, {}), id=name, **{k: v.get(k) for k in ('score', 'lo', 'hi', 'games', 'conquest')})
+                     for name, v in plain['cells'].items()]
+            out[Path(m['model']).as_posix()] = dict(score=plain.get('range_score'), cells=cells, difficulty=report.get('difficulty'),
+                                                    temperature=report.get('temperature'), source=path.relative_to(ROOT).as_posix())
+    return out
+
+
 def catalog():
     models = []
+    ranges = range_results()
 
     def add(path, **info):
         path = Path(path)
         info.setdefault('smoke', False)
         if path.is_file():
             stat = path.stat()
-            models.append(dict(id=model_id(path), path=path.relative_to(ROOT).as_posix(), bytes=stat.st_size,
-                               created=stat.st_mtime, **info))
+            name = path.relative_to(ROOT).as_posix()
+            models.append(dict(id=model_id(path), path=name, bytes=stat.st_size, created=stat.st_mtime, range=ranges.get(name), **info))
 
     for run in runs():
         folder = PERPETUAL / run['id']
@@ -195,7 +214,7 @@ def catalog():
             tags = (['current anchor'] if g == current else ['anchor'] if g in anchors else []) + \
                    (['origin'] if g == 0 else []) + (['latest'] if g == s.get('generation') else [])
             add(path, name=f'{run["name"]} · g{g}', source='perpetual', run=run['id'], run_name=run['name'],
-                generation=g, tags=tags, elo=r.get('elo'), elo_se=r.get('elo_se'), anchor_score=r.get('anchor_score'),
+                generation=g, tags=tags, anchor=r.get('anchor'), anchor_games=r.get('anchor_games'), elo=r.get('elo'), elo_se=r.get('elo_se'), anchor_score=r.get('anchor_score'),
                 bot=r.get('bot'), value_loss=r.get('value_loss'), smoke=bool(run['config'].get('smoke')))
     for job in jobs():
         if job['kind'] != 'train':
@@ -247,7 +266,7 @@ def watches():
         if meta:
             out.append(dict(id=folder.name, **{k: meta.get(k) for k in
                        ('status', 'a', 'b', 'bot', 'difficulty', 'seed', 'turns', 'size', 'tribe_names', 'frames',
-                        'result', 'started', 'error')}))
+                        'result', 'started', 'error', 'mode_name')}))
     return out
 
 

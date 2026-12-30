@@ -1,4 +1,4 @@
-"""First-run checklist for Polytopia Studio's Start page.
+"""First-run checklist for Polytopia Studio's Home page.
 
 Each check is cheap (file lookups, package metadata, one cached ``dotnet``
 call), so the page can poll it. Fixes run as separate processes through
@@ -187,8 +187,8 @@ def checks(models):
                        f'{len(models)} saved models, including {next((m["name"] for m in models if m.get("recommended")), models[0]["name"])}' if models else
                        'No saved models in models/. Training can still start from a random network (slow to learn).', required=False))
     items.append(with_task(check('assets', 'Official game art (optional)', 'ok' if ASSETS.is_file() else 'optional',
-                                 'The Watch view draws units and buildings with the game\'s sprites.' if ASSETS.is_file() else
-                                 'Without it the Watch view draws a clean vector map. To use the real sprites, download the asset pack from Polytopia\'s website, unzip it, and import the folder.',
+                                 'The Replay page draws units and buildings with the game\'s sprites.' if ASSETS.is_file() else
+                                 'Without it the Replay page draws a clean vector map. To use the real sprites, download the asset pack from Polytopia\'s website, unzip it, and import the folder.',
                                  required=False, action='assets', label='Import art', needs=None if pillow else 'Pillow',
                                  help='https://polytopia.io/press-kit'), 'assets'))
     return items
@@ -221,7 +221,7 @@ def blockers():
         reasons.append('build the engine driver')
     if not reasons:
         return None
-    return 'Setup is not finished: ' + '; '.join(reasons) + '. Open "Start here" in the sidebar to do it in a click.'
+    return 'Setup is not finished: ' + '; '.join(reasons) + '. Open the Home page to do it in a click.'
 
 
 def log(step):

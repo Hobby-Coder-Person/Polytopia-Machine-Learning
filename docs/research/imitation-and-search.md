@@ -82,7 +82,7 @@ python polylearn/search.py MODEL.pt --games 48 --difficulty 3 --k 8 --baseline
 Playtest-Polytopia.cmd bot MODEL.pt --difficulty 3 --search 8
 ```
 
-In Studio, the Training page's bot benchmark has a **Turn search** field. It
+In Studio, the bot test on the Matches page has a **Turn search** field. It
 replays the same games with search and reports both scores.
 
 ## 3. Search distillation (expert iteration), ready but not yet run at scale

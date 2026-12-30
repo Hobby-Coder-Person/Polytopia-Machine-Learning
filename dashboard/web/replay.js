@@ -1,11 +1,25 @@
 'use strict';
-/* Watch view: record a game with polylearn.spectate, then replay it on an isometric map. */
-const W = {id: null, meta: null, frames: [], index: 0, playing: false, timer: null, loading: null, autoplay: false};
+/* Replay: record a game with polylearn.spectate and go through it like an annotated chess game. */
+const G = {id: null, meta: null, frames: [], index: 0, playing: false, timer: null, loading: null, autoplay: false, evals: [], keys: [], turns: [], html: ''};
+const W = G;                                    // the map drawing below reads the frames as W
 const UNIT = ['', 'Scout', 'Warrior', 'Rider', 'Knight', 'Defender', 'Ship', 'Battleship', 'Catapult', 'Archer', 'Mind Bender', 'Swordsman', 'Giant',
   'Bunny', 'Boat', 'Polytaur', 'Navalon', 'Dragon Egg', 'Baby Dragon', 'Fire Dragon', 'Amphibian', 'Tridention', 'Mooni', 'Battle Sled', 'Ice Fortress',
   'Ice Archer', 'Crab', 'Gaami', 'Hexapod', 'Doomux', 'Phychi', 'Kiton', 'Exida', 'Centipede', 'Segment', 'Raychi', 'Shaman', 'Dagger', 'Cloak',
   'Cloak Boat', 'Pirate', 'Bombership', 'Scoutship', 'Transportship', 'Rammership', 'Juggernaut'];
 const RESOURCE_COLOR = {1: '#b07a4a', 2: '#f2d45c', 3: '#7fd3ff', 4: '#c7d6e6', 5: '#9aa3ad', 6: '#e8577a', 7: '#b88be0', 8: '#ff9a6b', 9: '#6fd6a5'};
+
+const FILES = 'abcdefghijklmnopqrstuvwxyz';
+const square = p => p ? FILES[p[0]] + (p[1] + 1) : '';
+const squares = () => $('#replay-squares').checked;
+/* Letters and numbers along the two lower edges of the map, as on a chessboard. */
+function coordinates(ctx, size, tile, centre, half) {
+  ctx.save(); ctx.font = `600 ${Math.max(9, Math.min(15, Math.round(tile * .17)))}px ${cssVar('--display')}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = cssVar('--ink-3');
+  for (let k = 0; k < size; k++) {
+    const [ax, ay] = centre(k, size - 1), [bx, by] = centre(size - 1, k);
+    ctx.fillText(FILES[k], ax - tile * .34, ay + half * .95 + tile * .1); ctx.fillText(k + 1, bx + tile * .34, by + half * .95 + tile * .1);
+  }
+  ctx.restore();
+}
 
 function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
 function terrainColor(t) {
@@ -21,7 +35,7 @@ function shade(hex, amount) {
 function drawVector() {
   const canvas = $('#map'), ctx = canvas.getContext('2d');
   const frame = W.frames[W.index], size = W.meta?.size || 11;
-  const width = canvas.clientWidth || 900, tw = Math.min(width / (size + .4), 96), th = tw / 2, lift = th * .28;
+  const width = canvas.clientWidth || 900, tw = Math.min(width / (size + 1), 96), th = tw / 2, lift = th * .28;
   const height = Math.round(size * th + lift + th * 1.4);
   const ratio = window.devicePixelRatio || 1;
   if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
@@ -33,6 +47,7 @@ function drawVector() {
   if (!frame) return;
   const ox = width / 2, oy = th * .9;
   const pos = (x, y) => [ox + (x - y) * tw / 2, oy + (x + y) * th / 2];
+  coordinates(ctx, size, tw, (x, y) => { const [cx, cy] = pos(x, y); return [cx, cy]; }, th / 2);
   const diamond = (cx, cy, dy = 0) => { ctx.beginPath(); ctx.moveTo(cx, cy - th / 2 + dy); ctx.lineTo(cx + tw / 2, cy + dy); ctx.lineTo(cx, cy + th / 2 + dy); ctx.lineTo(cx - tw / 2, cy + dy); ctx.closePath(); };
   const p1 = cssVar('--p1'), p2 = cssVar('--p2'), owners = {1: p1, 2: p2};
   const order = [];
@@ -40,13 +55,14 @@ function drawVector() {
   order.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]));
   for (const [x, y] of order) {
     const i = y * size + x, [cx, cy] = pos(x, y), v = frame.v[i], t = frame.t[i];
-    if (!v) { diamond(cx, cy); ctx.fillStyle = cssVar('--map-fog'); ctx.fill(); continue; }
+    if (!v) { diamond(cx, cy); ctx.fillStyle = cssVar(squares() && (x + y) % 2 ? '--map-fog-2' : '--map-fog'); ctx.fill(); continue; }
     const base = terrainColor(t), up = t >= 3 && t !== 7 ? -lift : 0;   // land is raised; water and wetland stay flat
     if (up) {   // low-poly extrusion: two darker side faces
       ctx.beginPath(); ctx.moveTo(cx - tw / 2, cy + up); ctx.lineTo(cx, cy + th / 2 + up); ctx.lineTo(cx, cy + th / 2); ctx.lineTo(cx - tw / 2, cy); ctx.closePath(); ctx.fillStyle = shade(base, -.28); ctx.fill();
       ctx.beginPath(); ctx.moveTo(cx + tw / 2, cy + up); ctx.lineTo(cx, cy + th / 2 + up); ctx.lineTo(cx, cy + th / 2); ctx.lineTo(cx + tw / 2, cy); ctx.closePath(); ctx.fillStyle = shade(base, -.4); ctx.fill();
     }
     diamond(cx, cy, up); ctx.fillStyle = base; ctx.fill(); ctx.strokeStyle = cssVar('--map-edge'); ctx.lineWidth = 1; ctx.stroke();
+    if (squares() && (x + y) % 2) { diamond(cx, cy, up); ctx.fillStyle = '#0b1a2830'; ctx.fill(); }
     if (frame.o[i]) { diamond(cx, cy, up); ctx.fillStyle = owners[frame.o[i]] + '38'; ctx.fill(); }
     const top = cy + up;
     if (t === 4) { ctx.beginPath(); ctx.moveTo(cx, top - th * .55); ctx.lineTo(cx + tw * .2, top + th * .12); ctx.lineTo(cx - tw * .2, top + th * .12); ctx.closePath(); ctx.fillStyle = shade(base, -.15); ctx.fill(); ctx.beginPath(); ctx.moveTo(cx, top - th * .55); ctx.lineTo(cx + tw * .07, top - th * .3); ctx.lineTo(cx - tw * .07, top - th * .3); ctx.closePath(); ctx.fillStyle = '#ffffff'; ctx.fill(); }
@@ -98,7 +114,7 @@ const ROW = 0.304;            // vertical grid step per tile, as a fraction of t
 function loadManifest() {
   if (ART.manifest !== undefined) return;
   ART.manifest = null;
-  fetch('/assets/manifest.json').then(r => r.ok ? r.json() : null).then(m => { ART.manifest = m; if (m && S.view === 'watch') draw(); })
+  fetch('/assets/manifest.json').then(r => r.ok ? r.json() : null).then(m => { ART.manifest = m; if (m && S.view === 'replay') draw(); })
     .catch(() => {});
 }
 function art(name) {
@@ -107,7 +123,7 @@ function art(name) {
   let img = ART.images[name];
   if (!img) {
     img = ART.images[name] = new Image();
-    img.onload = () => { if (S.view === 'watch') scheduleDraw(); };
+    img.onload = () => { if (S.view === 'replay') scheduleDraw(); };
     img.src = `/assets/${name}.webp`;
   }
   return img.complete && img.naturalWidth ? img : null;
@@ -121,7 +137,7 @@ function draw() {
   const canvas = $('#map'), ctx = canvas.getContext('2d');
   const frame = W.frames[W.index], size = W.meta?.size || 11, tribes = W.meta?.tribes || [];
   const width = canvas.clientWidth || 900;
-  const ts = Math.min(width / (size + 0.6), 150);                 // tile width in CSS pixels
+  const ts = Math.min(width / (size + 1), 150);               // tile width in CSS pixels
   const margin = ts * 0.9;                                          // room above the top row for tall sprites
   const height = Math.round(margin + (2 * size - 1) * ROW * ts + ts * 1.05);
   const ratio = window.devicePixelRatio || 1;
@@ -153,11 +169,12 @@ function draw() {
   order.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]) || a[0] - b[0]);
   for (const [x, y] of order) {
     const i = y * size + x, [sx, sy] = at(x, y), v = frame.v[i], t = frame.t[i], n = climate(i);
-    if (!v) { face(sx, sy); ctx.fillStyle = cssVar('--map-fog'); ctx.fill(); continue; }
+    if (!v) { face(sx, sy); ctx.fillStyle = cssVar(squares() && (x + y) % 2 ? '--map-fog-2' : '--map-fog'); ctx.fill(); continue; }
     if (t === 1 || t === 7) put(art('terrain/water'), sx, sy, ts);
     else if (t === 2) put(art('terrain/ocean'), sx, sy, ts);
     else if (t === 6) put(art('terrain/ice'), sx, sy, ts);
     else put(art(`terrain/ground_${n}`), sx, sy, ts);
+    if (squares() && (x + y) % 2) { face(sx, sy); ctx.fillStyle = '#0b1a2838'; ctx.fill(); }
     if (frame.o[i]) {
       face(sx, sy); ctx.fillStyle = owners[frame.o[i]] + '30'; ctx.fill();
       ctx.strokeStyle = owners[frame.o[i]] + 'aa'; ctx.lineWidth = 1.2; ctx.stroke();
@@ -229,123 +246,115 @@ function draw() {
     const tile = frame[key]; if (!tile) continue;
     const [sx, sy] = at(tile[0], tile[1]); face(sx, sy); ctx.lineWidth = 3; ctx.strokeStyle = color; ctx.stroke();
   }
+  // last, below the tiles' sides: these are as deep as a third of a tile
+  coordinates(ctx, size, ts, (x, y) => { const [sx, sy] = at(x, y); return [sx + ts / 2, sy + ROW * ts + ts * .3]; }, ROW * ts);
 }
 
-function renderFrameInfo() {
-  const f = W.frames[W.index], m = W.meta;
-  if (!f || !m) return;
-  const names = {1: `${m.a} · ${m.tribe_names?.[0] || ''}`, 2: `${m.b} · ${m.tribe_names?.[1] || ''}`};
-  const top = Math.max(1, ...Object.values(f.scores || {}));
-  html('#score-bars', [1, 2].map(p => `<div class="score-bar p${p}"><b title="${esc(names[p])}">${esc(names[p])}</b><span class="track"><span data-w="${(100 * (f.scores?.[p] || 0) / top).toFixed(1)}"></span></span><em>${number(f.scores?.[p] || 0)}</em></div>`).join(''));
-  $$('#score-bars .track>span').forEach(s => s.style.width = s.dataset.w + '%');
-  html('#action-line', `<span class="who p${f.player}"></span><span><b>Turn ${f.turn}</b> · ${esc(names[f.player] || '')} · ${esc(f.action || '')}${Number.isFinite(f.value) ? ` <span class="subtle">value ${f.value.toFixed(2)}</span>` : ''}</span>`);
-  text('#frame-label', `${W.index + 1} / ${W.frames.length}${m.status === 'running' ? '+' : ''}`);
-  $('#watch-scrub').max = Math.max(0, W.frames.length - 1); $('#watch-scrub').value = W.index;
-  const log = $('#action-log'), start = Math.max(0, W.index - 40);
-  log.innerHTML = W.frames.slice(start, W.index + 40).map((v, k) => `<div class="${start + k === W.index ? 'current' : ''}" data-frame="${start + k}"><small>T${v.turn}</small><span class="who p${v.player}"></span>${esc(v.action)}</div>`).join('');
-  const current = log.querySelector('.current');   // scroll the list only: scrollIntoView would also move the page during playback
-  if (current) {
-    const top = current.getBoundingClientRect().top - log.getBoundingClientRect().top + log.scrollTop, bottom = top + current.offsetHeight;
-    if (top < log.scrollTop) log.scrollTop = top;
-    else if (bottom > log.scrollTop + log.clientHeight) log.scrollTop = bottom - log.clientHeight;
+
+/* ---- reading the game: evaluation, key moments, notation --------------------------------------------- */
+/* Player 1's chances at every frame, 0 to 1. A model trained on results alone says -1 (lost) to +1 (won). Older models were
+   also rewarded for score, so their judgement has no fixed scale: for those the bar shows the share of the points. */
+function study() {
+  const values = G.frames.map(f => f.player === 1 && finite(f.value) && f.value != null ? f.value : null), scale = Math.max(1, ...values.filter(v => v != null).map(Math.abs));
+  let now = null; G.byPoints = scale > 1.05 || !values.some(v => v != null);
+  G.evals = values.map(v => { if (v != null) now = v; return now; });
+  G.share = G.frames.map((f, i) => { const a = f.scores?.[1], b = f.scores?.[2]; return G.byPoints ? (a + b > 0 ? a / (a + b) : .5) : G.evals[i] == null ? .5 : .5 + G.evals[i] / 2; });
+  G.turns = []; G.frames.forEach((f, i) => { let t = last(G.turns); if (!t || t.turn !== f.turn) { t = {turn: f.turn, sides: {1: [], 2: []}, start: i}; G.turns.push(t); } (t.sides[f.player] || t.sides[1]).push(i); });
+  // A key moment: Player 1's estimate at the start of a turn against the start of its next one.
+  const starts = G.turns.filter(t => t.sides[1].length).map(t => ({t, v: G.share[t.sides[1][0]]})); G.keys = [];
+  starts.forEach((s, k) => { const change = (starts[k + 1]?.v ?? s.v) - s.v; s.t.mark = change >= .1 ? '!' : change <= -.1 ? '?' : ''; s.t.change = change; if (s.t.mark) G.keys.push(s.t.sides[1][0]); });
+}
+/* The engine's names in plain words: "Build HarvestFruit" is "Harvest fruit", "City reward SuperUnit" is "Reward: super unit". */
+function plain(name) {
+  const words = v => v.replace(/([a-z])([A-Z0-9])/g, '$1 $2').toLowerCase(), first = v => v[0].toUpperCase() + v.slice(1), [verb, ...rest] = name.split(' '), what = rest.join(' ');
+  if (verb === 'Build') return /^(Harvest|Hunting|Fishing|Grow|Clear|Burn|StarFishing)/.test(what) ? first(words(what)) : `Build ${words(what)}`;
+  if (name.startsWith('City reward ')) return `Reward: ${words(name.slice(12))}`;
+  return name && first(words(name));
+}
+function notation(f) {
+  const name = plain(f.action || ''), size = G.meta?.size || 11, at = p => p[1] * size + p[0];
+  if (!f.from && !f.to) return name;
+  const unit = f.from ? UNIT[f.u[at(f.from)]] : '';
+  if (name === 'Move' && f.from && f.to) return `${unit || 'Unit'} ${square(f.from)}–${square(f.to)}`;
+  if (name === 'Attack' && f.from && f.to) return `${unit || 'Unit'} ${square(f.from)}×${square(f.to)}`;
+  return `${name} ${square(f.to || f.from)}`;
+}
+const playerName = p => p === 1 ? G.meta.a : G.meta.b;
+function plate(p, f) {
+  const units = f.u.filter((u, i) => u && f.uo[i] === p).length, cities = f.im.filter((v, i) => v === 1 && f.o[i] === p).length, score = f.scores?.[p], seen = f.player === p ? '' : ' seen';
+  html(`#plate-${p}`, `<i class="p${p}"></i><b>${esc(playerName(p))}</b><small>${esc(G.meta.tribe_names?.[p - 1] || '')}</small><span class="stats"><span><strong>${number(score)}</strong> points</span><span><strong>${cities}</strong> ${cities === 1 ? 'city' : 'cities'}${seen}</span><span><strong>${units}</strong> ${units === 1 ? 'unit' : 'units'}${seen}</span></span>`);
+  $(`#plate-${p}`).classList.toggle('turn', f.player === p);
+}
+function drawGraph() {
+  const c = $('#graph'), ratio = devicePixelRatio || 1, w = c.clientWidth, h = 84, n = Math.max(1, G.share.length - 1), ctx = c.getContext('2d');
+  c.width = w * ratio; c.height = h * ratio; ctx.scale(ratio, ratio); ctx.fillStyle = '#1c2732'; ctx.fillRect(0, 0, w, h); if (!G.share.length) return;
+  const X = i => i / n * w, Y = v => (1 - v) * h; ctx.beginPath(); ctx.moveTo(0, h); G.share.forEach((v, i) => ctx.lineTo(X(i), Y(v))); ctx.lineTo(w, h); ctx.closePath(); ctx.fillStyle = '#e9eff3'; ctx.fill();
+  ctx.strokeStyle = cssVar('--here'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
+  for (const i of G.keys) { const t = G.turns.find(v => v.sides[1][0] === i); ctx.beginPath(); ctx.arc(X(i), Y(G.share[i]), 4, 0, 7); ctx.fillStyle = t.mark === '!' ? '#2f9c63' : '#d9534a'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.stroke(); }
+  ctx.fillStyle = '#d9534a'; ctx.fillRect(X(G.index) - 1, 0, 2, h);
+}
+function renderMoves() {
+  const single = G.meta.bot, key = `${G.id}:${G.frames.length}`;
+  if (G.html !== key) {
+    G.html = key; const cell = (t, p) => `<div class="side">${t.sides[p].map(i => `<button type="button" data-frame="${i}">${esc(notation(G.frames[i]))}</button>`).join('')}${p === 1 && t.mark ? `<span class="sym ${t.mark === '!' ? 'up' : 'down'}" title="${esc(G.meta.a)}’s ${G.byPoints ? 'share of the points' : 'estimate'} ${t.change > 0 ? 'rose' : 'fell'} by ${Math.round(100 * Math.abs(t.change))} points by its next turn">${t.mark}</span>` : ''}</div>`;
+    html('#moves', G.turns.map(t => `<div class="turn${single ? ' single' : ''}"><b>${t.turn}.</b>${cell(t, 1)}${single ? '' : cell(t, 2)}</div>`).join(''));
+    text('#moves-sub', `${single ? 'The bot’s moves are not recorded. ' : ''}! and ? mark turns after which ${G.byPoints ? `${G.meta.a}’s share of the points rose or fell by 10%` : `${G.meta.a} saw its chances rise or fall by 10%`}.`);
   }
-  draw();
+  $('#moves .here')?.classList.remove('here'); const now = $(`#moves [data-frame="${G.index}"]`), box = $('#moves'); if (!now) return; now.classList.add('here');
+  const top = now.getBoundingClientRect().top - box.getBoundingClientRect().top; if (top < 0 || top > box.clientHeight - 30) box.scrollTop += top - box.clientHeight / 3;       // the list only, never the page
 }
-
-function show(index) { W.index = Math.max(0, Math.min(W.frames.length - 1, index)); renderFrameInfo(); }
-function nextIndex() {
-  if ($('#watch-speed').value !== '0') return W.index + 1;
-  for (let k = W.index + 1; k < W.frames.length; k++) if (/End turn|Game over/.test(W.frames[k].action)) return k;
-  return W.frames.length - 1;
+function renderFrame() {
+  const f = G.frames[G.index]; if (!f || !G.meta) return; plate(1, f); plate(2, f);
+  const share = G.share[G.index], v = G.evals[G.index]; $('#replay-eval').outerHTML = evalBar(100 * share, percent(share, 0)).replace('class="evalbar"', 'class="evalbar" id="replay-eval"'); vars($('.arena-row'));
+  html('#replay-now', `<b>Turn ${f.turn}</b>, ${esc(playerName(f.player))}: ${esc(notation(f))}<br><span class="quiet">${G.byPoints ? `The bar shows ${esc(G.meta.a)}’s share of the points: ${percent(share, 0)}. ${v != null ? 'This older model’s own judgement has no fixed scale.' : ''}` : `${esc(G.meta.a)} rates its chances at about ${percent(share, 0)}.`}</span>`);
+  text('#replay-count', `Move ${G.index + 1} of ${G.frames.length}${G.meta.status === 'running' ? ', still recording' : ''}`); renderMoves(); drawGraph(); draw();
 }
+const show = i => { G.index = Math.max(0, Math.min(G.frames.length - 1, i)); renderFrame(); };
+function nextFrame() { if ($('#replay-speed').value !== '0') return G.index + 1; for (let k = G.index + 1; k < G.frames.length; k++) if (G.frames[k].turn !== G.frames[G.index].turn) return k; return G.frames.length - 1; }
 function play(on) {
-  W.playing = on; clearTimeout(W.timer);
-  $('#watch-play').textContent = on ? '❚❚ Pause' : '▶ Play';
-  if (!on) return;
-  const tick = () => {
-    if (!W.playing) return;
-    if (W.index >= W.frames.length - 1) { if (W.meta?.status !== 'running') return play(false); W.timer = setTimeout(tick, 300); return; }
-    show(nextIndex());
-    W.timer = setTimeout(tick, Math.max(60, +$('#watch-speed').value || 400));
-  };
-  tick();
+  G.playing = on; clearTimeout(G.timer); text('#replay-play', on ? 'Pause' : 'Play'); if (!on) return;
+  if (G.index >= G.frames.length - 1 && G.meta?.status !== 'running') G.index = 0;
+  const tick = () => { if (!G.playing) return; if (S.view !== 'replay') return play(false); if (G.index >= G.frames.length - 1) { if (G.meta?.status !== 'running') return play(false); G.timer = setTimeout(tick, 300); return; } show(nextFrame()); G.timer = setTimeout(tick, Math.max(40, +$('#replay-speed').value || 600)); }; tick();
 }
-
-async function load(id) {
-  if (W.id !== id) { W.id = id; W.frames = []; W.index = 0; W.meta = null; play(false); }
-  if (W.loading === id) return;      // keyed by game: a stale load of another game must not block this one
-  W.loading = id;
+const ENDING = {conquest: 'by conquest', cap: 'on points at the turn cap', limit: 'on points'};
+async function loadGame(id) {
+  if (G.id !== id) { G.id = id; G.frames = []; G.index = 0; G.meta = null; G.html = ''; play(false); }
+  if (G.loading === id) return; G.loading = id;                    // keyed by game: a slow load of another game must not block this one
   try {
-    for (;;) {
-      const d = await api(`/api/watch?id=${encodeURIComponent(id)}&from=${W.frames.length}`);
-      if (W.id !== id) return;
-      W.meta = d.meta; W.frames.push(...d.frames);
-      if (!d.frames.length) break;
-    }
-    const m = W.meta;
-    if (m.status === 'starting') { text('#watch-title', 'Recording a game…'); return; }
-    text('#watch-title', `${m.a}${m.search ? ` (search ×${m.search})` : ''} vs ${m.b}${m.bot ? ' (' + ['Easy', 'Normal', 'Hard', 'Crazy'][m.difficulty] + ')' : ''} · ${m.mode_name || 'Perfection'}`);
-    $('#watch-status').hidden = false; const how = {conquest: ' by conquest', cap: ' on score at the cap', limit: '', engine: ''}[m.result?.ending] ?? '';
-    setPill('watch-status', m.status === 'complete' && m.result ? (m.result.score1 === 1 ? m.a + ' won' + how : m.result.score1 === 0 ? m.b + ' won' + how : 'draw') : m.status);
-    for (const id of ['watch-play', 'watch-step', 'watch-scrub']) $('#' + id).disabled = !W.frames.length;
-    if (W.frames.length) renderFrameInfo();
-    if (W.autoplay && W.frames.length) { W.autoplay = false; play(true); }
-    if (m.status === 'failed') toast(m.error || 'Recording failed.');
-  } catch (e) { toast(e.message); }
-  finally { if (W.loading === id) W.loading = null; }
+    const before = G.frames.length;
+    for (;;) { const d = await api(`/api/watch?id=${encodeURIComponent(id)}&from=${G.frames.length}`); if (G.id !== id) return; G.meta = d.meta; G.frames.push(...d.frames); if (!d.frames.length) break; }
+    const m = G.meta, w = m.result; if (m.status === 'starting') return text('#replay-sub', 'The recorder is starting…');
+    text('#replay-sub', `${m.a} against ${m.b}${m.bot ? ` (${DIFFICULTY[m.difficulty]})` : ''}, ${m.mode_name || 'Perfection'} on ${m.size}×${m.size}. ${w ? (w.score1 === .5 ? 'A draw' : `${w.score1 === 1 ? m.a : m.b} won`) + ` ${ENDING[w.ending] || ''} in turn ${w.turn}.` : m.status === 'failed' ? 'The recording failed.' : 'Still recording.'}`);
+    if (G.frames.length && (G.frames.length !== before || !G.html)) { study(); renderFrame(); }
+    if (G.autoplay && G.frames.length) { G.autoplay = false; play(true); } if (m.status === 'failed') toast(m.error || 'The recording failed.');
+  } catch (e) { toast(e.message); } finally { if (G.loading === id) G.loading = null; }
 }
-
-function fillWatchModels() {
-  const models = modelOptions();
-  fill($('#watch-a'), models, $('#watch-a').value, recommendedModel()?.id);
-  fill($('#watch-b'), [{id: 'bot', label: "Built-in bot (the game's AI)"}, ...models], $('#watch-b').value, 'bot');
+function buildReplayForm() {
+  if ($('#replay-a')) return;
+  html('#replay-fields', [{name: 'a', label: 'Player 1', type: 'select'}, {name: 'b', label: 'Player 2', type: 'select'}, {name: 'mode', label: 'Game mode', type: 'select', number: true, options: [[2, 'Domination'], [1, 'Perfection'], [3, 'Glory']], value: 2}, {name: 'difficulty', label: 'Bot', type: 'select', number: true, options: LEVELS, value: 3},
+    {name: 'size', label: 'Map', type: 'select', number: true, options: [[11, '11×11, small'], [14, '14×14, medium'], [16, '16×16, large'], [18, '18×18, huge']], value: 11}, {name: 'turns', label: 'Turn cap', value: 50, min: 3, max: 300, step: 1}, {name: 'search', label: 'Turn search for player 1', value: 0, min: 0, max: 32, step: 1, help: 'Plans per turn; 0 is off'}].map(f => field({...f, prefix: 'replay'})).join(''));
 }
-/* Open the Watch page with ``modelId`` as player 1 (from the model library). */
-function openWatch(modelId) {
-  fillWatchModels();
-  if (modelId) $('#watch-a').value = modelId;
-  location.hash = 'watch';
-  $('#watch-form').scrollIntoView({block: 'nearest'});
-}
-
-function renderWatch(force) {
-  fillWatchModels();
-  $('#watch-empty').hidden = !!(W.id || S.watches.length);
-  const markup = S.watches.length ? S.watches.map(w => `<button class="run-item ${W.id === w.id ? 'active' : ''}" data-watch-id="${esc(w.id)}"><span class="run-icon">◈</span><div><strong>${esc(w.a)} vs ${esc(w.b)}</strong><small>${date(w.started)} · ${number(w.frames)} moves · ${esc((w.tribe_names || []).join(' vs '))}</small></div>${pill(w.status)}</button>`).join('')
-    : '<p class="empty-small">No recorded games yet.</p>';
-  html('#watch-list', markup);
-  if (!W.id && S.watches[0]) load(S.watches[0].id);
-  else if (W.id && ['starting', 'running'].includes(W.meta?.status ?? 'starting')) load(W.id);   // keep polling until recorded
-  if (force) draw();
-}
-VIEWS.watch = renderWatch;
-
-/* Record a game and replay it as soon as its first frames arrive (about two seconds). */
+function fillReplay(model) { buildReplayForm(); const list = modelOptions(), f = $('#replay-form').elements; fill(f.a, list, model || f.a.value, recommendedModel()?.id); fill(f.b, [{id: 'bot', label: 'The built-in bot'}, ...list], f.b.value, 'bot'); }
+function openReplay(model) { fillReplay(model); $('#replay-form-panel').hidden = false; go('replay'); window.scrollTo(0, 0); }
 async function recordGame(body) {
-  const result = await api('/api/watch/new', body);
-  toast('Recording a game… it starts playing here in a moment.');
-  W.autoplay = true;
-  $('#watch-empty').hidden = true;
-  for (let tries = 0; tries < 80; tries++) {
-    await load(result.id);
-    if (W.id !== result.id || W.frames.length || W.meta?.status === 'failed') break;
-    await new Promise(resolve => setTimeout(resolve, 750));
-  }
+  const {id} = await api('/api/watch/new', body); $('#replay-form-panel').hidden = true; $('#replay-empty').hidden = true; toast('Recording. The game starts here in a moment.'); G.autoplay = true;
+  for (let tries = 0; tries < 80; tries++) { await loadGame(id); if (G.id !== id || G.frames.length || G.meta?.status === 'failed') break; await new Promise(r => setTimeout(r, 750)); }
 }
-$('#watch-form').addEventListener('submit', e => {
-  e.preventDefault();
-  submit(e.target.querySelector('button'), () => recordGame(formValues(e.target)));
-});
-// Keyboard: space plays or pauses, arrows step, Home and End jump.
+VIEWS.replay = force => {
+  fillReplay(); $('#replay-empty').hidden = !!(G.id || S.watches.length);
+  html('#game-list', S.watches.map(w => `<button type="button" class="row${G.id === w.id ? ' here' : ''}" data-game="${esc(w.id)}"><span class="pc">${Pieces.svg('pawn', w.result?.score1 === 1 ? 'white' : 'black')}</span><span><strong>${esc(w.a)} against ${esc(w.b)}</strong><small>${date(w.started)}, ${w.result ? (w.result.score1 === 1 ? 'player 1 won' : w.result.score1 === 0 ? 'player 2 won' : 'draw') + ` in turn ${w.result.turn}` : (STATUS[w.status] || ['', w.status])[1]}</small></span></button>`).join('') || '<p class="none">None yet.</p>');
+  if (!G.id && S.watches[0]) loadGame(S.watches[0].id); else if (G.id && ['starting', 'running'].includes(G.meta?.status ?? 'starting')) loadGame(G.id);
+  if (force && G.frames.length) renderFrame();
+};
+$('#replay-new').addEventListener('click', () => { const p = $('#replay-form-panel'); p.hidden = !p.hidden; if (!p.hidden) $('#replay-a').focus(); }); $('#replay-cancel').addEventListener('click', () => { $('#replay-form-panel').hidden = true; });
+$('#replay-form').addEventListener('submit', e => { e.preventDefault(); submit($('button[type=submit]', e.target), () => { checkForm(e.target); return recordGame(formValues(e.target)); }); });
+$('#game-list').addEventListener('click', e => { const row = e.target.closest('[data-game]'); if (row) loadGame(row.dataset.game).then(() => VIEWS.replay(false)); });
+$('#moves').addEventListener('click', e => { const b = e.target.closest('[data-frame]'); if (b) { play(false); show(+b.dataset.frame); } });
+$('#graph').addEventListener('pointerdown', e => { const c = e.currentTarget, move = v => { play(false); show(Math.round((v.clientX - c.getBoundingClientRect().left) / c.clientWidth * (G.frames.length - 1))); }; move(e); c.setPointerCapture(e.pointerId); c.onpointermove = move; c.onpointerup = () => { c.onpointermove = null; }; });
+for (const [id, to] of [['first', () => 0], ['back', () => G.index - 1], ['step', nextFrame], ['last', () => G.frames.length - 1], ['key', () => G.keys.find(i => i > G.index) ?? G.keys[0] ?? G.index]]) $('#replay-' + id).addEventListener('click', () => { if (!G.frames.length) return; if (id === 'key' && !G.keys.length) return toast('No turn in this game changed the balance by 10%.'); play(false); show(to()); });
+$('#replay-play').addEventListener('click', () => G.frames.length && play(!G.playing)); $('#replay-squares').addEventListener('change', draw);
 document.addEventListener('keydown', e => {
-  if (S.view !== 'watch' || !W.frames.length || e.target.closest('input, select, textarea, button') || e.ctrlKey || e.metaKey || e.altKey) return;
-  const go = {ArrowRight: W.index + 1, ArrowLeft: W.index - 1, Home: 0, End: W.frames.length - 1}[e.key];
-  if (e.key === ' ') { e.preventDefault(); if (W.index >= W.frames.length - 1) W.index = 0; play(!W.playing); }
-  else if (go != null) { e.preventDefault(); play(false); show(e.shiftKey && e.key.startsWith('Arrow') ? W.index + (e.key === 'ArrowRight' ? 10 : -10) : go); }
+  if (S.view !== 'replay' || !G.frames.length || e.target.closest('input, select, textarea, dialog') || e.ctrlKey || e.metaKey || e.altKey) return;
+  const step = e.shiftKey ? 10 : 1, to = {ArrowRight: G.index + step, ArrowLeft: G.index - step, Home: 0, End: G.frames.length - 1}[e.key];
+  if (e.key === ' ' && !e.target.closest('button, a, summary')) { e.preventDefault(); play(!G.playing); } else if (to != null) { e.preventDefault(); play(false); show(to); }
 });
-$('#watch-list').addEventListener('click', e => { const row = e.target.closest('[data-watch-id]'); if (row) { $('#watch-empty').hidden = true; load(row.dataset.watchId); } });
-$('#watch-play').addEventListener('click', () => { if (W.index >= W.frames.length - 1) W.index = 0; play(!W.playing); });
-$('#watch-step').addEventListener('click', () => { play(false); show(nextIndex()); });
-$('#watch-scrub').addEventListener('input', e => { play(false); show(+e.target.value); });
-$('#action-log').addEventListener('click', e => { const row = e.target.closest('[data-frame]'); if (row) { play(false); show(+row.dataset.frame); } });
-window.addEventListener('resize', () => { if (S.view === 'watch') draw(); });

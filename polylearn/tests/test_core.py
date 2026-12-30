@@ -43,6 +43,13 @@ class Evidence(unittest.TestCase):
         self.assertLess(lo, mean)
         self.assertGreater(hi, mean)
 
+    def test_a_perfect_record_still_has_a_range(self):
+        mean, lo, hi = score_interval([1] * 12)
+        self.assertEqual((mean, hi), (1.0, 1.0))
+        self.assertAlmostEqual(lo, 0.757, places=2)
+        split = score_interval([1, 0] * 12)                             # every pair splits: no spread, but no certainty
+        self.assertLess(split[1], 0.4)
+
 
 class Targets(unittest.TestCase):
     def rollout(self):

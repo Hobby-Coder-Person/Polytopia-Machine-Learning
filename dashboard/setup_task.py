@@ -1,4 +1,4 @@
-"""One setup step for Polytopia Studio's Start page, run as its own process.
+"""One setup step for Polytopia Studio's Home page, run as its own process.
 
   python dashboard/setup_task.py packages|gamedata|build|engine|all
   python dashboard/setup_task.py assets "PATH/TO/ASSET/PACK"

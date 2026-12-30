@@ -1,286 +1,135 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Polytopia Studio</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Cpolygon points=%2720,4 36,32 4,32%27 fill=%27%232fbfa8%27/%3E%3C/svg%3E"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/theme.css"></head>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Polytopia Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 fill=%27%2356748b%27/%3E%3Cpath d=%27M24 9L31 15.5L28 24L34 39L37 44H11L14 39L20 24L17 15.5Z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
 <body>
-<aside class="sidebar">
-  <a class="brand" href="#start"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 40 40"><polygon points="20,4 36,32 4,32" fill="#2fbfa8"/><polygon points="20,4 28,18 20,32 4,32" fill="#1b8f86"/><polygon points="20,4 25,13 20,17 15,13" fill="#eafffb"/><polygon points="4,32 36,32 32,37 8,37" fill="#e9c46a"/></svg></span><span>Polytopia <small>STUDIO</small></span></a>
-  <div class="nav-label">WORKSPACE</div>
-  <nav aria-label="Main navigation">
-    <a href="#start" data-view="start"><span>★</span> Start here <b id="nav-setup" class="nav-badge" hidden></b></a>
-    <a href="#live" data-view="live"><span>◉</span> Live <i id="nav-live" hidden></i></a>
-    <a href="#perpetual" data-view="perpetual"><span>∞</span> Perpetual</a>
-    <a href="#training" data-view="training"><span>◴</span> Training <i id="nav-job" hidden></i></a>
-    <a href="#models" data-view="models"><span>▤</span> Models</a>
-    <a href="#watch" data-view="watch"><span>◈</span> Watch a game</a>
-  </nav>
-  <div class="sidebar-note"><span class="live-dot"></span> Local workspace<p>Own self-play on the original engine.<br>Every generation preserved.</p><div class="sidebar-spec"><span id="spec-net">PolyNet</span> <span>CPU ONLY</span></div></div>
-</aside>
-<main>
-  <header class="topbar"><span id="breadcrumb">Workspace / Live</span><div class="theme-toggle" role="group" aria-label="Colour theme"><button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button><button type="button" data-theme-choice="light" aria-pressed="false">Light</button><button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button></div><span id="connection" class="pill">Connecting…</span></header>
-  <div id="connection-error" class="alert" hidden></div>
+<a class="skip" href="#main">Skip to the page</a>
+<!-- One file of the board. Each square's number is its keyboard shortcut. -->
+<nav class="rail" aria-label="Main">
+  <a href="#home" data-view="home"><i>1</i><span data-piece="king"></span><b>Home</b><em id="nav-setup" hidden></em></a>
+  <a href="#analysis" data-view="analysis"><i>2</i><span data-piece="queen"></span><b>Analysis</b><em id="nav-live" class="beat" hidden><span class="sr">training now</span></em></a>
+  <a href="#runs" data-view="runs"><i>3</i><span data-piece="rook"></span><b>Runs</b></a>
+  <a href="#matches" data-view="matches"><i>4</i><span data-piece="knight"></span><b>Matches</b><em id="nav-job" class="beat" hidden><span class="sr">match running</span></em></a>
+  <a href="#models" data-view="models"><i>5</i><span data-piece="bishop"></span><b>Models</b></a>
+  <a href="#replay" data-view="replay"><i>6</i><span data-piece="pawn"></span><b>Replay</b></a>
+  <a href="#guide" data-view="guide"><i>7</i><span class="sign">?</span><b>Guide</b></a>
+  <button type="button" id="open-search" title="Search (Ctrl K)"><i>8</i><span class="sign"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="11"/><path d="M29 29l11 11"/></svg></span><b>Search</b></button>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <a class="wordmark" href="#home">Polytopia Studio</a>
+    <a id="clock" class="clock idle" href="#runs"></a>
+    <div class="themes" role="group" aria-label="Colours"><button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button><button type="button" data-theme-choice="light" aria-pressed="false">Light</button><button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button></div>
+  </header>
+  <div id="connection-error" class="alert" role="alert" hidden></div>
+  <main id="main">
 
-  <!-- ============================================================ START HERE -->
-  <section id="view-start" class="view" hidden>
-    <div class="page-heading"><div><p class="eyebrow">Welcome</p><h1>Start here</h1><p>Teach a neural network to play The Battle of Polytopia on the game's own engine. Set this machine up once, then watch, measure and train models from these pages.</p></div><span id="setup-pill" class="pill">Checking…</span></div>
-    <div class="start-grid">
-      <article class="panel start-setup" id="setup-panel">
-        <div class="panel-heading"><div><p class="step-number">Step 1</p><h2>Set up this machine</h2><p>Every step runs on your computer and can be done with one click. Nothing is sent anywhere.</p></div>
-          <div class="setup-buttons"><button type="button" id="setup-recheck" class="button secondary">↻ Check again</button><button type="button" id="setup-all" class="button primary">⚙ Set up everything</button></div></div>
-        <div class="setup-progress"><div class="progress thin" id="setup-bar"><span></span></div><span id="setup-count" class="subtle"></span></div>
-        <ol class="checklist" id="setup-checks" aria-live="polite"></ol>
-        <details class="advanced setup-log-box" id="setup-log-box"><summary>Setup output <span id="setup-log-step" class="subtle"></span></summary><pre id="setup-log" tabindex="0">Nothing has run yet.</pre></details>
-      </article>
-      <article class="panel start-try" id="try-panel">
-        <div class="panel-heading"><div><p class="step-number">Step 2</p><h2>Try it</h2><p id="try-sub">Four things to do first, from a one-minute look to your own training run.</p></div></div>
-        <div class="try-grid">
-          <div class="try-card"><span class="try-icon">◈</span><div><h3>Watch the best model play</h3><p>Record one game of <b class="recommended-name">the best saved model</b> against the game's Crazy bot and replay it move by move.</p></div><button type="button" class="button primary" id="try-watch" data-needs-engine>◈ Watch a game</button><small>Recorded in under a minute · one CPU core</small></div>
-          <div class="try-card"><span class="try-icon">⚑</span><div><h3>Measure a model</h3><p>Play a batch of games against the built-in bot and get a win rate with an error range.</p></div><button type="button" class="button secondary" id="try-bench" data-needs-engine>⚑ Set up a benchmark</button><small>Opens the form with sensible settings</small></div>
-          <div class="try-card"><span class="try-icon">✓</span><div><h3>Check the training loop</h3><p>A perpetual run with tiny budgets that exercises every stage: self-play, training, measurement and promotion.</p></div><button type="button" class="button secondary" id="try-quick" data-needs-engine>✓ Prepare a quick check</button><small>A few minutes · not a strength test</small></div>
-          <div class="try-card"><span class="try-icon">∞</span><div><h3>Train your own</h3><p>Start an open-ended run from the best model and follow it generation by generation on the Live page.</p></div><button type="button" class="button secondary" id="try-train" data-needs-engine>∞ Prepare a training run</button><small>Hours to days · pause or stop any time</small></div>
-        </div>
-        <p class="field-note" id="try-note" hidden>Finish the required setup steps first; these buttons unlock when the engine can run.</p>
-      </article>
-      <article class="panel start-how">
-        <div class="panel-heading"><div><p class="step-number">How it works</p><h2>One generation of training</h2><p>A perpetual run repeats this loop until you stop it. Every generation is saved.</p></div></div>
-        <ol class="how-steps">
-          <li><b>Self-play</b><span>The network plays itself (and older versions of itself) on the real engine: all tribes, three map sizes, three game modes.</span></li>
-          <li><b>Learn</b><span>PPO updates the network from those games: moves that led to wins become more likely.</span></li>
-          <li><b>Measure</b><span>The new network plays the current <i>anchor</i>, an older panel member and the game's own bot.</span></li>
-          <li><b>Promote</b><span>If it beats the anchor clearly enough (a statistical test), it becomes the new anchor; if it gets worse, the run rolls back.</span></li>
-        </ol>
-      </article>
-      <article class="panel start-pages">
-        <div class="panel-heading"><div><p class="step-number">Find your way</p><h2>What each page is for</h2></div></div>
-        <div class="page-guide">
-          <a href="#live"><b>◉ Live</b><span>Charts and progress of one training run as it happens.</span></a>
-          <a href="#perpetual"><b>∞ Perpetual</b><span>Start, pause, stop, resume and re-tune long training runs.</span></a>
-          <a href="#training"><b>◴ Training</b><span>One-off jobs: a short training run, a head-to-head comparison or a bot benchmark.</span></a>
-          <a href="#models"><b>▤ Models</b><span>Every saved network with its measurements; watch, benchmark or train from any of them.</span></a>
-          <a href="#watch"><b>◈ Watch a game</b><span>Record a game between two models, or a model and the bot, and replay it on the map.</span></a>
-        </div>
-      </article>
-      <article class="panel start-glossary">
-        <div class="panel-heading"><div><p class="step-number">Words used here</p><h2>Glossary</h2></div></div>
-        <dl class="glossary">
-          <dt>Generation</dt><dd>One round of self-play plus training. Each one saves a new model (g1, g2, …).</dd>
-          <dt>Anchor</dt><dd>The model a run currently measures itself against. It only changes on evidence (a promotion).</dd>
-          <dt>Promotion · rung</dt><dd>A statistical test of the new model against the anchor. Passing it makes the new model the anchor.</dd>
-          <dt>Lifetime α</dt><dd>The total false-promotion risk a run may spend over its whole life (0.05 = 5%).</dd>
-          <dt>Panel</dt><dd>Older anchors, played every generation to check the run is not forgetting how to beat them.</dd>
-          <dt>Built-in bot</dt><dd>The game's own AI (Easy, Normal, Hard, Crazy): a fixed yardstick that never changes.</dd>
-          <dt>Internal Elo</dt><dd>A rating fitted to one run's own games. Useful for trends inside the run; not a Polytopia rating.</dd>
-          <dt>Value loss</dt><dd>How well the network predicts who will win, scored on fresh games before it trains on them. Lower is better.</dd>
-          <dt>Entropy</dt><dd>How spread out the move choices are. It falls as the policy becomes more decisive.</dd>
-          <dt>Modes</dt><dd>Domination: conquer everyone. Perfection: best score after a turn limit. Glory: first to 10,000 points.</dd>
-          <dt>Turn search</dt><dd>At play time, try several plans for the turn on copies of the game and keep the best. Stronger but slower.</dd>
-          <dt>Workflow check</dt><dd>A run with tiny budgets that tests the pipeline. Its results say nothing about playing strength.</dd>
-        </dl>
-      </article>
-      <article class="panel start-cli">
-        <div class="panel-heading"><div><p class="step-number">Prefer a terminal?</p><h2>The same, from the command line</h2><p>Every button here has a command behind it. Run these from the project folder.</p></div></div>
-        <div class="cli-list" id="cli-list"></div>
-      </article>
+  <section id="view-home" class="view" hidden>
+    <div class="head"><div><h1>Home</h1><p id="home-sub"></p></div></div>
+    <article class="panel" id="setup-panel" hidden>
+      <header><div><h2>Set up this computer</h2><p>Every step runs here and takes one click. Nothing is sent anywhere.</p></div><div class="actions"><button type="button" id="setup-recheck" class="btn line">Check again</button><button type="button" id="setup-all" class="btn solid">Set up everything</button></div></header>
+      <div class="setup-progress"><div class="meter" id="setup-bar"><span></span></div><span id="setup-count"></span></div>
+      <ol class="checks" id="setup-checks" aria-live="polite"></ol>
+      <details id="setup-log-box"><summary>Setup output <span id="setup-log-step"></span></summary><pre id="setup-log" tabindex="0">Nothing has run yet.</pre></details>
+    </article>
+    <div class="cols home" id="home-body">
+      <div class="stack home-main"><article class="panel lead" id="home-run"></article>
+      <article class="panel moves-next"><header><div><h2>Candidate moves</h2><p>What makes sense to do next, given where things stand.</p></div></header><div class="candidates" id="home-moves"></div></article></div>
+      <article class="panel player-card" id="home-model"></article>
+      <article class="panel wide"><header><div><h2>Latest activity</h2></div></header><div class="feed" id="home-feed"></div></article>
     </div>
   </section>
 
-  <!-- ============================================================ LIVE -->
-  <section id="view-live" class="view">
-    <div class="page-heading"><div><p class="eyebrow">Mission control</p><h1 id="live-title">Live training</h1><p id="live-subtitle">Follow the learner generation by generation.</p></div>
-      <div class="live-toolbar"><label class="sr-only" for="live-run">Campaign</label><select id="live-run"></select><span id="live-updated" class="subtle" aria-live="off"></span></div></div>
-    <div id="live-empty" class="panel" hidden><div class="empty"><div class="empty-icon">◉</div><h3>No training run to follow yet</h3><p>Start a perpetual run and its progress<br>will stream here, generation by generation.</p><div class="empty-actions"><a class="button primary" href="#perpetual">Open Perpetual ↗</a><a class="button secondary" href="#start">New here? Start here</a></div></div></div>
-    <div id="live-content" hidden>
-      <div class="live-hero">
-        <article class="hero-card" aria-labelledby="hero-label">
-          <div class="hero-label" id="hero-label">Internal strength · vs random origin</div>
-          <div class="hero-number" id="hero-elo">—</div>
-          <p class="hero-sub" id="hero-sub"></p>
-          <div class="hero-spark" id="hero-spark"></div>
-          <div class="hero-row" id="hero-row"></div>
-        </article>
-        <article class="panel now-card" aria-live="polite">
-          <div class="now-head"><h2 id="now-title">Generation —</h2><span id="now-status" class="pill">—</span></div>
-          <p class="now-stage" id="now-stage"></p>
-          <div class="progress" id="now-progress"><span></span></div>
-          <div class="now-meta"><span id="now-left"></span><span id="now-right"></span></div>
-          <div class="pipeline" id="pipeline" role="list" aria-label="Generation pipeline"></div>
-        </article>
-      </div>
-      <div class="kpi-grid" id="kpis"></div>
-      <div class="live-grid">
-        <article class="panel span-8"><div class="card-title"><h2>Strength trajectory</h2><p>Internal Elo against the random origin, 95% band · markers show anchor promotions</p></div><div id="chart-elo" class="chart-box"></div>
-          <p class="field-note">A Bradley–Terry fit over this run's own telemetry, panel, rung and bot games. It is a relative scale inside this run, not a Polytopia rating.</p></article>
-        <article class="panel span-4"><div class="card-title"><h2>Event feed</h2><p>Promotions, rungs and rollbacks</p></div><div id="event-feed" class="event-feed"></div></article>
-        <article class="panel span-6"><div class="card-title"><h2>Score against the anchor</h2><p>Seat-reversed pairs per generation · 50% is parity</p></div><div id="chart-anchor" class="chart-box"></div></article>
-        <article class="panel span-6"><div class="card-title"><h2>Against the built-in bot</h2><p id="bot-sub">The game's own AI, an external yardstick that never changes</p></div><div id="chart-bot" class="chart-box"></div></article>
-        <article class="panel span-6"><div class="card-title"><h2>Prequential value loss</h2><p>Each network scored on its own fresh games before training on them</p></div><div id="chart-preq" class="chart-box"></div></article>
-        <article class="panel span-6"><div class="card-title"><h2>Policy entropy</h2><p>How decisive the policy has become · nats per decision</p></div><div id="chart-entropy" class="chart-box"></div></article>
-        <article class="panel span-8"><div class="card-title"><h2>Where each generation's time goes</h2><p>Seconds per generation</p></div><div id="chart-time" class="chart-box"></div><div id="legend-time" class="legend"></div></article>
-        <article class="panel span-4"><div class="card-title"><h2>Machine</h2><p id="host-sub">Logical CPUs, memory and disk</p></div><div id="cpu-grid" class="cpu-grid" role="img" aria-label="Per-CPU load"></div><div id="host-meters" class="recipe-summary"></div></article>
-        <article class="panel span-12"><div class="card-title"><h2>Recipe &amp; history</h2><p id="recipe-sub"></p></div><div id="recipe-chips" class="recipe-chips"></div>
-          <div class="table-scroll"><table><thead><tr><th>Gen</th><th>Elo</th><th>Anchor score</th><th>Bot</th><th>Value loss</th><th>Entropy</th><th>Decisions</th><th>Avg turns</th><th>Time</th><th>Decision</th></tr></thead><tbody id="history-rows"></tbody></table></div></article>
-      </div>
+  <section id="view-analysis" class="view" hidden>
+    <div class="head"><div><h1 id="an-title">Analysis</h1><p id="an-sub"></p></div>
+      <div class="actions"><label class="inline">Run <select id="an-run"></select></label><span id="an-controls" class="actions"></span></div></div>
+    <div id="an-empty" class="panel blank" hidden><span data-piece="queen"></span><h2>No run to analyse yet</h2><p>Start a training run. Its games, results and advice appear here while it learns.</p><button type="button" class="btn solid" data-go="runs">Start a run</button></div>
+    <div id="an-body" class="cols" hidden>
+      <article class="panel position" aria-label="Position">
+        <div class="pos-side" id="pos-side"></div>
+        <div class="evalbar" id="evalbar"></div>
+        <div class="pos-graph"><div class="toolbar"><label class="inline">Average over <select id="an-smooth"><option value="1">1 generation</option><option value="5">5 generations</option><option value="10" selected>10 generations</option></select></label><label class="inline">Show <select id="an-span"><option value="0" selected>the whole run</option><option value="100">the last 100</option><option value="30">the last 30</option></select></label><label class="inline">Compare with <select id="an-other"></select></label></div><div id="chart-position" class="chart"></div></div>
+      </article>
+      <article class="panel c8"><header><div><h2 id="gen-title">This generation</h2><p id="gen-sub" aria-live="polite"></p></div></header><div class="stages" id="stages"></div><div class="meter" id="gen-meter"><span></span></div></article>
+      <article class="panel c4"><header><div><h2>Promotion</h2><p id="promo-sub"></p></div></header><div class="promo" id="promo"></div></article>
+      <article class="panel wide"><header><div><h2>Coach</h2><p>What the numbers mean, checked against luck.</p></div></header><ul class="notes" id="coach"></ul></article>
+      <div class="c5 stack"><article class="panel"><header><div><h2>Generations</h2><p>Pick a square to look at one generation.</p></div><div class="actions"><button type="button" class="btn line small" id="board-back" aria-label="Earlier generations">Earlier</button><button type="button" class="btn line small" id="board-on" aria-label="Later generations">Later</button></div></header><div class="genboard" id="genboard" role="group" aria-label="Generations"></div></article>
+      <article class="panel"><header><div><h2>This computer</h2><p id="host-sub"></p></div></header><div id="cpus" class="cpus" role="img" aria-label="Load per processor core"></div><dl class="facts" id="host"></dl></article></div>
+      <div class="c7 stack"><article class="panel" id="gen-card"></article>
+      <article class="panel"><header><div><h2>Score sheet</h2><p>Ten generations per line. ! is clearly better than the line below it, ? clearly worse, = no clear change, !! a new champion.</p></div></header><div class="scroll sheet-box"><table class="sheet"><thead><tr><th>Generations</th><th>Score against the champion</th><th></th><th>Mark</th></tr></thead><tbody id="sheet"></tbody></table></div></article></div>
+      <article class="panel c7"><header><div><h2>Results by opponent</h2><p id="opp-sub"></p></div><div class="switch" role="group" aria-label="Period"><button type="button" data-period="recent" aria-pressed="true">Recent</button><button type="button" data-period="all" aria-pressed="false">Whole run</button></div></header><div class="scroll"><table><thead><tr><th>Opponent</th><th>Score</th><th></th><th>Games</th><th>Latest meetings</th></tr></thead><tbody id="opponents"></tbody></table></div></article>
+      <article class="panel c5"><header><div><h2>Results by game mode</h2><p>The same period.</p></div></header><div id="modes"></div></article>
+      <article class="panel c4"><header><div><h2>Rating inside this run</h2><p>Elo against its starting model, with 95% range. Not a Polytopia rating.</p></div></header><div id="chart-elo" class="chart"></div></article>
+      <article class="panel c4"><header><div><h2>Against the built-in bot</h2><p id="bot-sub"></p></div></header><div id="chart-bot" class="chart"></div></article>
+      <article class="panel c4"><header><div><h2>Judging positions</h2><p>Error when predicting results. Lower is better.</p></div></header><div id="chart-loss" class="chart"></div></article>
+      <article class="panel c4"><header><div><h2>Variety of play</h2><p>Entropy: high means it tries many moves.</p></div></header><div id="chart-entropy" class="chart"></div></article>
+      <article class="panel c4"><header><div><h2>Size of each learning step</h2><p>How far a generation moves its play (KL).</p></div></header><div id="chart-kl" class="chart"></div></article>
+      <article class="panel c4"><header><div><h2>Length of its games</h2><p>Average turns in self-play.</p></div></header><div id="chart-turns" class="chart"></div></article>
+      <article class="panel wide"><header><div><h2>Where the time goes</h2><p>Per generation, the latest 60.</p></div></header><div id="chart-time" class="chart"></div></article>
+      <details class="panel wide"><summary>Every generation, as a table</summary><div class="actions"><button type="button" class="btn line small" id="save-csv">Save as CSV</button></div><div class="scroll tall"><table><thead><tr><th>Generation</th><th>Champion</th><th>Score</th><th>Bot</th><th>Rating</th><th>Judging error</th><th>Entropy</th><th>Decisions</th><th>Turns</th><th>Time</th></tr></thead><tbody id="history"></tbody></table></div></details>
     </div>
   </section>
 
-  <!-- ============================================================ PERPETUAL -->
-  <section id="view-perpetual" class="view" hidden>
-    <div class="page-heading"><div><p class="eyebrow">Learn from the next generation</p><h1>Perpetual self-play</h1><p>Open-ended generations. A separate anchor line, promoted only on evidence.</p></div><span class="pill">CPU only · original engine</span></div>
-    <div class="perpetual-intro"><span class="orbit-mark" aria-hidden="true">∞</span><div><strong>A continuous learning experiment</strong><p>Fresh self-play every generation, capped PPO epochs with persistent Adam moments, then constant-cost telemetry against the anchor, an older panel member and the game's own bot. Promotions spend a lifetime error budget. Settings can change as the run improves: harder bots, bigger maps, other modes, a deeper network.</p></div></div>
-    <div class="training-grid perpetual-grid">
-      <div class="perpetual-setup">
-        <article class="panel" id="perpetual-form-panel"><div class="panel-heading"><div><h2 id="perpetual-form-title">Start a perpetual run</h2><p id="perpetual-form-sub">From a random network, or from any saved model.</p></div></div>
-          <div id="edit-banner" class="result-note" hidden></div>
-          <form id="perpetual-form">
-            <label data-new>Run name <input name="name" maxlength="80" placeholder="e.g. Domination · 11×11"></label>
-            <label data-new>Starting model <select name="init" id="perpetual-init"></select><small>A saved model starts a new anchor line; its network shape is kept.</small></label>
-            <label data-new>Recipe <select id="perpetual-preset"><option value="continue" selected>Continue the best model</option><option value="standard">Standard · for a new network</option><option value="quick">Quick workflow check · tiny budgets</option><option value="custom">Custom recipe</option></select></label>
-            <p class="field-note" data-new id="perpetual-note">Two PPO epochs per generation at a constant 3e-4 learning rate, Adam moments carried across generations. Training exposure per generation is capped to keep the network plastic.</p>
-            <div class="form-grid">
-              <label>Generation limit <input name="generations" type="number" value="0" min="0" max="1000000" required><small>0 runs until you stop it</small></label>
-              <label>CPU cores <input name="cores" type="number" value="6" min="1" max="16" required><small>Training uses all of them</small></label>
-              <label class="span-2">Game mode <select name="modes"><option value="2,2,1,3" selected>All three modes, half of the games Domination</option><option value="2">Domination · conquer every opponent</option><option value="1">Perfection · best score after the turn limit</option><option value="3">Glory · first to 10,000 points</option><option value="2,2,1">Mostly Domination, some Perfection</option><option value="2,1">Domination and Perfection equally</option><option value="2,1,3">All three modes equally</option></select><small>A mixture trains one model for several modes; the network is told which mode it is playing.</small></label>
-              <label>Self-play games / generation <input name="games" type="number" value="144" min="2" max="100000" required></label>
-              <label>Domination turn cap <input name="domination_turns" type="number" value="50" min="3" max="300" required><small>Unfinished games go to the score leader</small></label>
-              <label>Perfection turn limit <input name="turns" type="number" value="30" min="3" max="200" required></label>
-              <label>Glory turn cap <input name="glory_turns" type="number" value="60" min="3" max="300" required></label>
-              <label>Map size <input name="size" type="number" value="11" min="11" max="30" required><small>When no map sizes are listed</small></label>
-              <label>Tribes <select name="tribes"><option value="all" selected>All 16 tribes</option><option value="regular">12 regular tribes</option></select></label>
-            </div>
-            <details class="advanced"><summary>Range: maps, players and network vision</summary><div class="form-grid">
-              <label>Map sizes <input name="sizes" placeholder="e.g. 11,14,16" maxlength="60"><small>Comma list 11–30; empty: the map size above</small></label>
-              <label>Free-for-all share <input name="ffa_fraction" type="number" value="0.2" min="0" max="1" step="any" required><small>Games of 3+ learner copies</small></label>
-              <label>Free-for-all players <input name="ffa_players" type="number" value="4" min="3" max="8" required><small>Up to this many (maps grow to fit)</small></label>
-            </div><label class="check-label"><input name="size_mix" type="checkbox" checked><span>Mix map sizes inside every generation<small>Off: one size per generation, in turn.</small></span></label>
-            <label class="check-label"><input name="scale_turns" type="checkbox" checked><span>Longer turn caps on larger maps and with more players<small>+2 turns per size above 11, +5 per player above two (Domination and Glory).</small></span></label>
-            <label class="check-label"><input name="vision" type="checkbox" checked><span>Network vision: whole-board context, threat maps, action distance<small>Added to an older model without changing its play; cannot be switched off inside a run.</small></span></label></details>
-            <details class="advanced"><summary>Learning</summary><div class="form-grid">
-              <label>Learning rate <input name="lr" type="number" value="0.0003" min="0.000001" max="0.1" step="any" required></label>
-              <label>PPO epochs / generation <input name="train_epochs" type="number" value="2" min="1" max="50" required></label>
-              <label>Entropy bonus <input name="entropy_coef" type="number" value="0.01" min="0" max="1" step="any" required></label>
-              <label>Score shaping <input name="shaping" type="number" value="0.25" min="0" max="10" step="any" required><small>Per 1,000 points of lead</small></label>
-              <label>City shaping <input name="city_shaping" type="number" value="0.2" min="0" max="10" step="any" required><small>Per city of lead</small></label>
-              <label>Reward for a capped win <input name="cap_reward" type="number" value="0.5" min="0" max="1" step="any" required><small>A conquest is worth 1</small></label>
-              <label>League fraction <input name="league_fraction" type="number" value="0.2" min="0" max="1" step="any" required><small>Games against older anchors</small></label>
-              <label>Self-play temperature <input name="temperature" type="number" value="1" min="0.05" max="5" step="any" required></label>
-              <label>Game economy <select name="difficulty"><option value="0">Easy</option><option value="1" selected>Normal</option><option value="2">Hard</option><option value="3">Crazy</option></select><small>Star handicap of self-play games</small></label>
-              <label>Value learns from results <input name="value_lambda" type="number" value="0" min="0" max="1" step="any" required><small>1: the game's result; 0: its own next estimate</small></label>
-              <label>Decisions that teach the value <input name="value_share" type="number" value="1" min="0.001" max="1" step="any" required><small>A small share stops it memorising games</small></label>
-              <label>Credit fades per turn <input name="turn_lambda" type="number" value="0" min="0" max="1" step="any" required><small>0: per decision</small></label>
-              <label>Teacher pull <input name="teacher_coef" type="number" value="0" min="0" max="10" step="any" required><small>KL to the starting model (imitation)</small></label>
-              <label>Teacher fade <input name="teacher_decay" type="number" value="0.85" min="0" max="1" step="any" required><small>Multiplier per generation</small></label>
-              <label>Network width <input name="width" type="number" value="48" min="8" max="256" required></label>
-              <label>Residual blocks <input name="blocks" type="number" value="4" min="1" max="16" required></label>
-              <label>Game workers <input name="workers" type="number" value="3" min="1" max="16" required><small>C# engine processes</small></label>
-              <label>Episodes per worker <input name="envs_per_worker" type="number" value="24" min="1" max="128" required></label>
-              <label>Player processes <input name="players" type="number" value="0" min="0" max="64" required><small>Fastest: one per core. 0: none</small></label>
-              <label>Training processes <input name="trainers" type="number" value="0" min="0" max="64" required><small>Fastest: one per core. 0: none</small></label>
-            </div><label class="check-label"><input name="symmetry" type="checkbox"><span>Value learns on turned and mirrored boards<small>Predicts unseen games better.</small></span></label>
-            <label class="check-label"><input name="lead_reward" type="checkbox" checked><span>The final score lead counts as reward<small>Off: only the result counts at the end.</small></span></label>
-            <label class="check-label"><input name="persist_optimizer" type="checkbox" checked><span>Carry Adam moments across generations<small>No optimizer restart each generation.</small></span></label></details>
-            <details class="advanced"><summary>Measurement &amp; promotion</summary><div class="form-grid">
-              <label>Anchor games / generation <input name="telemetry_games" type="number" value="48" min="2" max="10000" step="2" required></label>
-              <label>Older-anchor games <input name="panel_games" type="number" value="24" min="0" max="10000" step="2" required></label>
-              <label>Bot games / generation <input name="bot_games" type="number" value="24" min="0" max="10000" required></label>
-              <label>Bot difficulty <select name="bot_difficulty"><option value="0" selected>Easy</option><option value="1">Normal</option><option value="2">Hard</option><option value="3">Crazy</option></select></label>
-              <label>Promotion trigger <input name="trigger_score" type="number" value="0.55" min="0.5" max="1" step="any" required><small>Anchor score that opens a rung</small></label>
-              <label>Lifetime α <input name="alpha" type="number" value="0.05" min="0.000001" max="0.5" step="any" required></label>
-              <label>Rollback below <input name="rollback_score" type="number" value="0.42" min="0" max="0.5" step="any" required></label>
-              <label>Rollback window <input name="rollback_window" type="number" value="3" min="1" max="1000" required><small>Generations pooled</small></label>
-            </div></details>
-            <button id="start-perpetual" class="button primary full">∞ Start perpetual run</button><button type="button" id="cancel-edit" class="text-button full" hidden>Cancel changes</button><p class="field-note center" id="perpetual-form-note">Outputs stay in logs/perpetual. Closing this tab leaves the run going.</p>
-          </form>
-        </article>
+  <section id="view-runs" class="view" hidden>
+    <div class="head"><div><h1>Runs</h1><p>A run trains one model for as long as you like. Every generation is kept.</p></div><div class="switch big" role="group" aria-label="Runs"><button type="button" data-runs-tab="saved" aria-pressed="true">Saved runs</button><button type="button" data-runs-tab="form" aria-pressed="false" id="tab-form">New run</button></div></div>
+    <div id="runs-saved" class="cols">
+      <article class="panel c5"><header><div><h2>Saved runs</h2><p id="runs-count"></p></div><label class="tick"><input type="checkbox" id="runs-checks"><span>Show quick checks</span></label></header><div class="rows" id="run-list"></div></article>
+      <article class="panel c7" id="run-card"></article>
+    </div>
+    <form id="run-form" class="cols" hidden novalidate>
+      <div class="c8 stack">
+        <article class="panel" id="run-openings"><header><div><h2>Choose an opening</h2><p>A starting point with settings that belong together. Change anything below.</p></div></header><div class="openings" id="openings"></div></article>
+        <article class="panel"><header><div><h2 id="run-form-title">The run</h2><p id="run-form-sub"></p></div></header><div class="grid" id="run-basic"></div></article>
+        <article class="panel"><header><div><h2>Settings</h2><p id="changed-sub"></p></div><div class="actions"><button type="button" class="btn text" id="reset-settings" hidden>Undo my changes</button><input type="search" id="find-setting" placeholder="Find a setting" aria-label="Find a setting"></div></header><div id="run-settings"></div></article>
       </div>
-      <div class="monitor-column">
-        <article class="panel"><div class="panel-heading"><div><h2>Saved campaigns</h2><p>Dashboard and command-line runs together.</p></div><span id="perpetual-count" class="subtle"></span></div><div id="perpetual-runs" class="run-list"></div></article>
-        <article class="panel" id="perpetual-detail" hidden><div class="panel-heading"><div><h2 id="perpetual-title">Campaign</h2><p id="perpetual-subtitle"></p></div><span id="perpetual-status" class="pill">—</span></div>
-          <div class="stage-line"><span id="perpetual-stage"></span><span id="perpetual-runtime"></span></div>
-          <div id="perpetual-metrics" class="perpetual-metrics"></div>
-          <div id="perpetual-notice" class="result-note" hidden></div>
-          <div class="perpetual-actions"><button id="pause-perpetual" class="button secondary" hidden>Pause after generation</button><button id="continue-perpetual" class="button primary" hidden>Continue run</button><button id="stop-perpetual" class="text-button danger" hidden>Stop after generation</button><button id="terminate-perpetual" class="button secondary danger" hidden>Terminate now</button><button id="resume-perpetual" class="button primary" hidden>Resume saved run</button><button id="edit-perpetual" class="button secondary" hidden>Change settings…</button><a id="live-perpetual" class="button secondary" href="#live">Open in Live ↗</a></div>
-          <div id="perpetual-recipe" class="recipe-summary"></div>
-          <details class="advanced"><summary>Run log &amp; location</summary><pre id="perpetual-log" tabindex="0">Select a run.</pre><p id="perpetual-path" class="file-path"></p></details>
-        </article>
-      </div>
+      <aside class="panel c4 sticky"><h2>Before you start</h2><div id="run-summary"></div><button type="submit" class="btn solid full" id="run-submit">Start run</button><button type="button" class="btn text full" id="run-cancel" hidden>Cancel</button></aside>
+    </form>
+  </section>
+
+  <section id="view-matches" class="view" hidden>
+    <div class="head"><div><h1>Matches</h1><p>Measure models with fresh games, or train a single candidate.</p></div></div>
+    <div class="cols">
+      <article class="panel c5"><header><div><h2>New match</h2></div></header><form id="match-form" novalidate><div class="kinds" id="match-kinds" role="radiogroup" aria-label="Kind"></div><div class="grid" id="match-fields"></div><p class="aside" id="match-precision"></p><button type="submit" class="btn solid full" id="match-submit">Play the match</button></form></article>
+      <div class="c7 stack"><article class="panel" id="match-card"></article><article class="panel"><header><div><h2>Played so far</h2></div></header><div class="rows" id="match-list"></div></article></div>
     </div>
   </section>
 
-  <!-- ============================================================ TRAINING -->
-  <section id="view-training" class="view" hidden>
-    <div class="page-heading"><div><p class="eyebrow">Build the next contender</p><h1>Training workspace</h1><p>One-off candidates, paired comparisons and bot benchmarks.</p></div><a class="button secondary" href="#models">Explore models <span>↗</span></a></div>
-    <div class="training-grid">
-      <article class="panel"><div class="segmented kind-tabs" role="group" aria-label="Job type"><button type="button" data-kind="train" class="selected" aria-pressed="true">Train</button><button type="button" data-kind="compare" aria-pressed="false">Compare</button><button type="button" data-kind="bot" aria-pressed="false">Vs bot</button></div>
-        <form id="job-form">
-          <label>Run name <input name="name" maxlength="80" placeholder="e.g. Four rounds from g12"></label>
-          <label data-for="train compare bot"><span id="model-label">Starting model</span> <select name="model" id="job-model"></select></label>
-          <label data-for="compare">Opponent <select name="opponent" id="job-opponent"></select></label>
-          <div class="form-grid">
-            <label data-for="train">Rounds <input name="rounds" type="number" value="4" min="1" max="10000"><small>Self-play + PPO per round</small></label>
-            <label data-for="train">Games / round <input name="games" type="number" value="144" min="2" max="100000"></label>
-            <label data-for="train compare">Screen pairs <input name="screen_pairs" type="number" value="48" min="0" max="100000"><small>Seat-reversed pairs</small></label>
-            <label data-for="train bot">Bot games <input name="bot_games" type="number" value="48" min="0" max="100000"></label>
-            <label data-for="train bot">Bot difficulty <select name="bot_difficulty"><option value="0">Easy</option><option value="1">Normal</option><option value="2">Hard</option><option value="3">Crazy</option></select></label>
-            <label data-for="bot">Turn search <input name="search_k" type="number" value="0" min="0" max="64"><small>Plans per turn; 0 = off. Replays the games with search.</small></label>
-            <label data-for="train compare bot" class="span-2">Game mode <select name="modes"><option value="2" selected>Domination · conquer every opponent</option><option value="1">Perfection · best score after the turn limit</option><option value="3">Glory · first to 10,000 points</option><option value="2,2,1">Mostly Domination, some Perfection</option><option value="2,1">Domination and Perfection equally</option><option value="2,1,3">All three modes</option></select></label>
-            <label data-for="train compare bot">Domination turn cap <input name="domination_turns" type="number" value="50" min="3" max="300"></label>
-            <label data-for="train compare bot">Perfection turn limit <input name="turns" type="number" value="30" min="3" max="200"></label>
-            <label data-for="train compare bot">CPU cores <input name="cores" type="number" value="6" min="1" max="16"></label>
-            <label data-for="train compare bot">Game workers <input name="workers" type="number" value="3" min="1" max="16"></label>
-          </div>
-          <button type="submit" class="button primary full" id="start-job">▶ Start training run</button><p class="field-note center">Outputs stay in logs/dashboard/runs. No model is ever replaced.</p>
-        </form></article>
-      <div class="monitor-column">
-        <article class="panel monitor"><div class="panel-heading"><div><h2 id="monitor-title">Run monitor</h2><p id="monitor-subtitle">Stages, learning curves and results.</p></div><span id="job-status" class="pill">Ready</span></div>
-          <div id="monitor-empty" class="empty"><div class="empty-icon">◴</div><h3>Your next experiment starts here</h3><p>Launch a job to follow self-play,<br>training and matches.</p></div>
-          <div id="monitor-content" hidden><div class="stage-line"><span id="job-stage"></span><span id="job-elapsed"></span></div><div class="progress thin" id="job-progress"><span></span></div>
-            <div id="job-error" class="alert" hidden></div><div id="job-result" class="result-grid"></div><div id="job-chart" class="chart-box"></div>
-            <div class="log-heading"><h3>Output</h3><button id="cancel-job" class="text-button danger" hidden>Cancel job</button></div><pre id="job-log" tabindex="0">Waiting for output…</pre><p id="job-path" class="file-path"></p></div></article>
-        <article class="panel"><div class="panel-heading"><div><h2>Recent jobs</h2><p>Training, comparisons and benchmarks.</p></div><span id="job-count" class="subtle"></span></div><div id="job-list" class="run-list"></div></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================ MODELS -->
   <section id="view-models" class="view" hidden>
-    <div class="page-heading"><div><p class="eyebrow">Evidence over guesswork</p><h1>Model library</h1><p>Every generation, anchor and candidate, with its measurements.</p></div><button id="refresh-models" class="button secondary">↻ Refresh library</button></div>
-    <div class="panel library-panel"><div class="library-toolbar"><label class="search-label"><span>⌕</span><input id="model-search" type="search" placeholder="Find a model or run…" aria-label="Search models"></label><label class="sr-only" for="model-filter">Model source</label><select id="model-filter"><option value="current" selected>All models</option><option value="saved">Saved models (start here)</option><option value="anchors">Anchors only</option><option value="perpetual">Perpetual generations</option><option value="candidates">Training candidates</option><option value="archive">Archive</option></select><span id="model-count" class="subtle"></span><label class="check-label"><input id="hide-smoke" type="checkbox" checked><span>Hide workflow checks</span></label></div>
-      <div class="table-scroll"><table><thead><tr><th>Model / source</th><th>Internal Elo</th><th>Vs anchor</th><th>Vs bot</th><th>Value loss</th><th>Size</th><th></th></tr></thead><tbody id="model-rows"></tbody></table></div></div>
-  </section>
-
-  <!-- ============================================================ WATCH -->
-  <section id="view-watch" class="view" hidden>
-    <div class="page-heading"><div><p class="eyebrow">Look inside a game</p><h1>Watch a game</h1><p>Replay any model against another, or against the game's own bot.</p></div><span class="pill">One CPU core · fog of war respected</span></div>
-    <div class="watch-grid">
-      <article class="panel map-panel">
-        <div class="map-head"><h2 id="watch-title">Choose a match</h2><span id="watch-status" class="pill" hidden></span></div>
-        <div class="score-bars" id="score-bars"></div>
-        <div class="map-stage"><canvas id="map" width="900" height="560" aria-label="Game map"></canvas>
-          <div id="watch-empty" class="map-empty" hidden><div class="empty-icon">◈</div><h3>No games recorded yet</h3><p>Pick a model and an opponent on the right, then press <b>Record and watch</b>.<br>The game is recorded in a few seconds and replays here.</p></div></div>
-        <div class="action-line" id="action-line"></div>
-        <div class="playback"><button id="watch-play" class="button secondary" disabled>▶ Play</button><button id="watch-step" class="button secondary" disabled>Step ›</button><input id="watch-scrub" type="range" min="0" max="0" value="0" aria-label="Frame" disabled><select id="watch-speed" aria-label="Playback speed"><option value="500">Slow</option><option value="150" selected>Normal</option><option value="40">Fast</option><option value="0">End of turns only</option></select><span id="frame-label" class="frame-label"></span></div>
-        <p class="keys-hint"><kbd>Space</kbd> play / pause · <kbd>←</kbd> <kbd>→</kbd> step (<kbd>Shift</kbd> for 10) · <kbd>Home</kbd> <kbd>End</kbd> jump</p>
-        <div class="map-legend"><span><i class="swatch-p1"></i>Player 1 territory and units</span><span><i class="swatch-p2"></i>Player 2</span><span><i class="swatch-fog"></i>Unexplored</span><span>Dimmed: seen before, not in view now</span><span>Badges: unit HP · city level and population</span></div>
-      </article>
-      <div class="monitor-column">
-        <article class="panel"><h2>New match</h2><form id="watch-form">
-          <label>Model (player 1) <select name="a" id="watch-a" required></select></label>
-          <label>Opponent (player 2) <select name="b" id="watch-b" required></select></label>
-          <div class="form-grid"><label>Game mode <select name="mode"><option value="2" selected>Domination</option><option value="1">Perfection</option><option value="3">Glory</option></select></label><label>Bot difficulty <select name="difficulty"><option value="0">Easy</option><option value="1">Normal</option><option value="2">Hard</option><option value="3" selected>Crazy</option></select></label><label>Map size <select name="size"><option value="11" selected>11×11 · small</option><option value="14">14×14 · medium</option><option value="16">16×16 · large</option><option value="18">18×18 · huge</option></select></label><label>Turn limit / cap <input name="turns" type="number" value="50" min="3" max="300"></label><label>Turn search <input name="search" type="number" value="0" min="0" max="32"><small>Plans per turn for player 1; 0 = off</small></label></div>
-          <button class="button primary full">◈ Record and watch</button><p class="field-note">One game, recorded in a couple of seconds and replayed here. A demonstration, not a measurement.</p></form></article>
-        <article class="panel"><h2>Moves</h2><div id="action-log" class="action-log"></div></article>
-        <article class="panel"><h2>Recent games</h2><div id="watch-list" class="run-list"></div></article>
-      </div>
+    <div class="head"><div><h1>Models</h1><p>Every saved network with what has been measured about it.</p></div></div>
+    <div class="cols">
+      <article class="panel c7"><div class="toolbar"><input type="search" id="model-search" placeholder="Find a model" aria-label="Find a model"><label class="inline">Show <select id="model-filter"><option value="current">all models</option><option value="saved">saved models</option><option value="champions">champions</option><option value="runs">training runs</option><option value="candidates">candidates</option><option value="archive">the archive</option></select></label><span id="model-count" class="quiet"></span></div>
+        <div class="scroll tall"><table class="pick"><thead><tr><th>Model</th><th>Against the champion</th><th>Against the bot</th><th>All settings</th></tr></thead><tbody id="model-rows"></tbody></table></div><button type="button" class="btn text" id="model-more" hidden>Show more</button></article>
+      <article class="panel c5 sticky player-card" id="model-card"></article>
     </div>
   </section>
-  <footer>Polytopia Studio <span>Original engine. Own self-play. Room to grow.</span><button class="text-button" id="stop-service">Stop local service</button></footer>
-</main>
+
+  <section id="view-replay" class="view" hidden>
+    <div class="head"><div><h1>Replay</h1><p id="replay-sub">Watch a model play, move by move, with a judgement of the position.</p></div><div class="actions"><button type="button" class="btn solid" id="replay-new">Record a new game</button></div></div>
+    <article class="panel" id="replay-form-panel" hidden><header><div><h2>Record a new game</h2><p>One game, recorded in under a minute. It shows how a model plays, not how strong it is.</p></div></header><form id="replay-form" novalidate><div class="grid" id="replay-fields"></div><div class="actions"><button type="submit" class="btn solid">Record and watch</button><button type="button" class="btn text" id="replay-cancel">Cancel</button></div></form></article>
+    <div class="replay">
+      <article class="panel arena">
+        <div class="plate top" id="plate-2"></div>
+        <div class="arena-row"><div class="evalbar" id="replay-eval"></div><div class="stage"><canvas id="map" width="900" height="560" aria-label="Game map"></canvas><div id="replay-empty" class="blank" hidden><span data-piece="pawn"></span><h2>No games recorded yet</h2><p>Record one, and it plays here within a minute.</p></div></div></div>
+        <div class="plate" id="plate-1"></div>
+        <div class="now" id="replay-now"></div>
+        <canvas id="graph" height="84" aria-label="The model's evaluation through the game" tabindex="0"></canvas>
+        <div class="controls"><button type="button" class="btn line" id="replay-first" aria-label="First move">|◂</button><button type="button" class="btn line" id="replay-back" aria-label="One move back">◂</button><button type="button" class="btn solid" id="replay-play">Play</button><button type="button" class="btn line" id="replay-step" aria-label="One move on">▸</button><button type="button" class="btn line" id="replay-last" aria-label="Last move">▸|</button><button type="button" class="btn line" id="replay-key">Next key moment</button><label class="inline">Speed <select id="replay-speed"><option value="500">slow</option><option value="150" selected>normal</option><option value="40">fast</option><option value="0">turn by turn</option></select></label><label class="tick"><input type="checkbox" id="replay-squares" checked><span>Board squares</span></label><span id="replay-count" class="quiet"></span></div>
+        <p class="aside">Space plays and pauses. Arrow keys step, with Shift ten at a time. Dimmed tiles were seen before but are out of view now.</p>
+      </article>
+      <div class="stack"><article class="panel"><header><div><h2>Moves</h2><p id="moves-sub"></p></div></header><div class="moves" id="moves"></div></article><article class="panel"><header><div><h2>Recorded games</h2></div></header><div class="rows short" id="game-list"></div></article></div>
+    </div>
+  </section>
+
+  <section id="view-guide" class="view" hidden></section>
+  </main>
+  <footer><span>Runs on this computer only, on the game's own engine.</span><button type="button" class="btn text" id="stop-service">Stop the studio</button></footer>
+</div>
 <div id="toast" role="status" hidden></div>
-<script src="/charts.js" defer></script>
-<script src="/app.js" defer></script>
-<script src="/start.js" defer></script>
-<script src="/live.js" defer></script>
-<script src="/perpetual.js" defer></script>
-<script src="/training.js" defer></script>
-<script src="/models.js" defer></script>
-<script src="/watch.js" defer></script>
-</body></html>
+<dialog id="ask" aria-labelledby="ask-title"><form method="dialog"><h2 id="ask-title"></h2><p id="ask-text"></p><div class="actions"><button value="no" class="btn line" autofocus>Cancel</button><button value="yes" class="btn solid" id="ask-yes"></button></div></form></dialog>
+<dialog id="search" aria-label="Search"><input id="search-input" type="search" placeholder="Go to a page, run, model or word" role="combobox" aria-expanded="true" aria-controls="search-list" autocomplete="off"><ul id="search-list" role="listbox" aria-label="Results"></ul></dialog>
+<script src="/pieces.js" defer></script><script src="/charts.js" defer></script><script src="/app.js" defer></script><script src="/guide.js" defer></script><script src="/home.js" defer></script><script src="/analysis.js" defer></script><script src="/runs.js" defer></script><script src="/matches.js" defer></script><script src="/models.js" defer></script><script src="/replay.js" defer></script>
+</body>
+</html>

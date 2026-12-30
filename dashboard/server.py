@@ -25,21 +25,21 @@ sys.path.insert(0, str(HERE))
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
 
+import insights  # noqa: E402
 import readiness  # noqa: E402
 import store  # noqa: E402
 import version  # noqa: E402
 from process_control import process_identity  # noqa: E402
 from polylearn.artifact_io import atomic_json  # noqa: E402
 from polylearn import jobs as job_rules  # noqa: E402
-from polylearn.recipes import FROZEN, PERPETUAL, PRESETS, SMOKE, changes, validate  # noqa: E402
+from polylearn.recipes import FROZEN, LIMITS, PERPETUAL, PRESETS, SMOKE, changes, validate  # noqa: E402
 from polylearn.perpetual import LEGACY, PATCH, terminate  # noqa: E402
 from polysharp import locate  # noqa: E402
 
 CODE = version.fingerprint()
 WEB = HERE / 'web'
-STATIC = {'/': 'index.html', '/index.html': 'index.html', '/style.css': 'style.css', '/theme.css': 'theme.css',
-          '/charts.js': 'charts.js', '/app.js': 'app.js', '/live.js': 'live.js', '/perpetual.js': 'perpetual.js',
-          '/training.js': 'training.js', '/models.js': 'models.js', '/watch.js': 'watch.js', '/start.js': 'start.js'}
+PAGES = ('style.css', 'pieces.js', 'charts.js', 'app.js', 'home.js', 'analysis.js', 'runs.js', 'matches.js', 'models.js', 'replay.js', 'guide.js')
+STATIC = {'/': 'index.html', '/index.html': 'index.html', **{'/' + name: name for name in PAGES}}
 FLAGS = subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP if os.name == 'nt' else 0
 APP = 'polytopia-studio'
 ASSET = re.compile(r'(?:[\w-]+/)*[\w-]+\.(?:webp|json)', re.ASCII)       # never a drive, a share or a parent folder
@@ -48,7 +48,7 @@ ASSET = re.compile(r'(?:[\w-]+/)*[\w-]+\.(?:webp|json)', re.ASCII)       # never
 def spawn(args, log_path, record=None, mode='a', **notes):
     """Start a worker; ``record``: a file that gets its process identity and ``notes``."""
     log_path.parent.mkdir(parents=True, exist_ok=True)
-    env = {**os.environ, 'PYTHONIOENCODING': 'utf-8', 'POLYTOPIA_DIR': str(locate.game_dir()[0])}   # the folder chosen on the Start page
+    env = {**os.environ, 'PYTHONIOENCODING': 'utf-8', 'POLYTOPIA_DIR': str(locate.game_dir()[0])}   # the folder chosen on the Home page
     with log_path.open(mode, encoding='utf-8') as log:
         process = subprocess.Popen(args, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, creationflags=FLAGS, env=env)
     if record:
@@ -105,6 +105,7 @@ class Studio:
         self.token = secrets.token_urlsafe(32)
         self.processes = {}
         self._models = (0.0, [])
+        self._analyses = {}
 
     def models(self, fresh=False):
         stamp, models = self._models
@@ -112,6 +113,15 @@ class Studio:
             models = store.catalog()
             self._models = (time.monotonic(), models)
         return models
+
+    def run(self, run_id):
+        """One run in detail, with its analysis (worked out again only when a generation or a test was added)."""
+        detail = store.run_detail(run_id)
+        state = store.read_json(store.PERPETUAL / run_id / 'state.json', {})
+        key = (state.get('generation'), len(state.get('ratings', [])), len(state.get('promotions', [])), len(state.get('recipe_changes', [])))
+        if self._analyses.get(run_id, (None,))[0] != key:
+            self._analyses[run_id] = (key, insights.analyse(state, {**PERPETUAL, **LEGACY, **state.get('config', {})}))
+        return dict(detail, analysis=self._analyses[run_id][1], machine=machine())
 
     def state(self):
         owner = store.lock_owner()
@@ -353,7 +363,7 @@ class Handler(BaseHTTPRequestHandler):
                                        port=self.server.server_port))
             if path == '/api/bootstrap':
                 return self.reply(dict(token=studio.token, models=studio.models(), defaults=PERPETUAL, smoke=SMOKE, presets=PRESETS,
-                                       frozen=FROZEN, legacy=LEGACY,
+                                       frozen=FROZEN, legacy=LEGACY, limits=LIMITS,
                                        job_defaults=job_rules.JOB, setup=readiness.summary(studio.models()), **studio.state()))
             if path == '/api/setup':
                 if arg('refresh'):
@@ -367,7 +377,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == '/api/models':
                 return self.reply(dict(models=studio.models(fresh=True)))
             if path == '/api/run':
-                return self.reply(dict(store.run_detail(arg('id')), machine=machine()))
+                return self.reply(studio.run(arg('id')))
             if path == '/api/job':
                 return self.reply(store.job_detail(arg('id')))
             if path == '/api/watch':

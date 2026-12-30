@@ -26,40 +26,37 @@ All launchers find Python through `tools/find-python.cmd` (`POLY_PYTHON`, a
 project `.venv`, the standard Python 3.12 install, the `py` launcher, then
 `python` on PATH; it explains how to install Python if none is found) and use
 the Release Polysharp CLI (`polysharp/src/Polysharp.Cli/bin/Release/net9.0`).
-The game folder comes from `POLYTOPIA_DIR`, else the folder saved on the Start
+The game folder comes from `POLYTOPIA_DIR`, else the folder saved on the Home
 page (`polytopia.local.json`), else the Steam libraries (`polysharp/locate.py`).
 
-## Studio views
+## Studio pages
 
-- **Start here** — the landing page until setup is done. A checklist of what
-  the engine needs (Python packages, the game folder, the .NET 9 SDK, the
-  extracted rules, the Release build, an end-to-end engine test, optional game
-  art), each with a one-click fix that runs `dashboard/setup_task.py` and shows
-  its output; **Set up everything** runs the missing steps in order. Then four
-  first things to try (watch the recommended model play Crazy, benchmark it, a
-  quick workflow check, a run from the best model), how a generation works, a
-  glossary and the equivalent commands. Starting games, jobs or runs is refused
-  with a pointer here until the engine can run.
-- **Live** — mission control for one campaign: internal Elo with its 95% band,
-  the current generation's pipeline and progress, score against the anchor,
-  score against the built-in bot, prequential value loss, policy entropy, time
-  per stage, per-CPU load, the promotion/rollback feed and full history.
-- **Perpetual** — start a run (continue the best model, a standard recipe for a new network,
-  a quick check, or a custom recipe) from a random network or any saved model, list every run (dashboard
-  and CLI alike), pause / continue / stop at the next generation boundary,
-  **Terminate now** (immediately, see below), resume a stopped, terminated or
-  interrupted run, and **Change settings…** of a run (see below).
-- **Training** — one-off jobs: train a candidate, paired comparison, bot
-  benchmark, each with progress, results, learning curve and log; cancellable.
-- **Models** — every committed generation, anchor and candidate with its
-  internal Elo, anchor score, bot score and value loss, plus the saved models
-  under `models/` (descriptions and the recommended model come from
-  `models/catalog.json`). Each row can be watched, benchmarked or trained from.
-- **Watch a game** — records one game (model vs model, or vs the built-in bot)
-  in a couple of seconds and replays it on an isometric map with a move log,
-  scores, and the move's origin and target highlighted. Observations respect
-  fog of war: model-vs-model merges both players' views; against the bot it is
-  the model's own view.
+The menu is one file of a chessboard: the number on a square is also its key (`1` to `8`). The newest model of a run is
+the **challenger**, the model it is measured against the **champion** (the *anchor* in logs and commands).
+
+- **1 Home:** where the latest run stands, the best model, and what makes sense to do next. Until the engine can run it
+  shows the setup steps instead, each with a one-click fix that runs `dashboard/setup_task.py`; **Set up everything** runs
+  the missing ones in order. Starting games or runs is refused until then.
+- **2 Analysis:** one run, read like an annotated game.
+  - The evaluation bar and graph show the score against the champion: white is the challenger's share. Average it over
+    1, 5 or 10 generations, or lay a second run over it.
+  - **Coach** says in words what the numbers mean: whether the lead is real, whether the run still improves, how well it
+    judges positions, weak game modes, opponents it loses to. Each statement is tested against luck, and most lead to a next step.
+  - The **score sheet** pools ten generations per line and marks a line only when the change is larger than luck explains.
+  - **Generations** is a board with one square per generation: pick one to see its numbers, watch it, match it or train from it.
+  - Results by opponent and by game mode, the curves, the time per step, and every generation as a table or CSV file.
+- **3 Runs:** start a run (continue the best model, raise a new one, or a quick check), and pause, stop, resume or re-tune
+  any run, also those from the command line. The form finds settings by name, marks what you changed and estimates the time.
+- **4 Matches:** model against model, a model against the bot, or training a single candidate. The form says how precise a
+  result will be, and the result says what it proves and what it does not.
+- **5 Models:** every saved network with its measured results, among them the eight standard settings of
+  `tools/range_eval.py`. Descriptions and the recommended model come from `models/catalog.json`.
+- **6 Replay:** records a game in under a minute and plays it back with board coordinates, a move list and the model's own
+  estimate of its chances. `!` and `?` mark the turns that changed it most. The map shows only what the player could see;
+  against the bot that is the model's own view.
+- **7 Guide** explains the words, **8 Search** (also `Ctrl K` or `/`) finds runs, models, pages and words.
+
+What the coach and the score sheet say is computed in `dashboard/insights.py`.
 
 The service only starts, signals and reads processes; runs live in their own
 processes and survive a dashboard restart or a closed tab. It is
@@ -153,8 +150,8 @@ recipe keys support that:
 `polylearn/search.py` adds turn-level search on the real engine: several
 sampled plans per turn, scored by shaping potential plus value, with the best
 one played. A plan stops at the first action that uncovers something, so the
-search never uses what the player could not know. It is available in the bot benchmark (`--search K`, Training page
-**Turn search**) and in Watch (**Turn search**). Details and measurements are
+search never uses what the player could not know. It is available in the bot benchmark (`--search K`, **Turn search** on the
+studio's Matches page) and in recorded games (Replay page). Details and measurements are
 in [docs/research/imitation-and-search.md](../research/imitation-and-search.md).
 
 ## Changing a run as it improves
@@ -163,14 +160,14 @@ A campaign's settings can change at any time without restarting it: raise the
 bot difficulty as the model beats it, move to bigger maps, switch or mix game
 modes, change budgets or the learning rate, or deepen the network.
 
-- **Dashboard:** select the run, press **Change settings…**, edit, and press
-  *Apply at next generation* (running or paused run: written to
+- **Studio:** select the run on the Runs page, press **Change settings**, edit, and press
+  *Use from the next generation* (running or paused run: written to
   `recipe.patch.json` and applied at the next generation boundary) or *Resume
   with these settings* (stopped run).
 - **Command line:** `Perpetual-Polytopia.cmd --resume RUN_ID --bot-difficulty 1 --size 14 --blocks 5`.
 
 Every change is recorded in `state.json` (`recipe_changes`) and appears as ⚙
-in the Live event feed and on the charts. The run's seed, network width and
+on the Analysis page's graph and generation board. The run's seed, network width and
 lifetime α cannot change inside a run. Depth may only grow: new residual blocks
 start as the identity, so the model's outputs are unchanged, and Adam's moments
 restart because the parameter shapes change. To change width or begin a
@@ -351,11 +348,12 @@ and [imitation and search](../research/imitation-and-search.md).
 polylearn/      encoding, model, arena, ppo, evidence, recipes, loop, perpetual,
                 jobs, spectate, locking, artifact_io, tests/
 dashboard/      launch.py, server.py, store.py (read-side), process_control.py,
-                shared_io.py, version.py, readiness.py and setup_task.py (Start page), web/
+                shared_io.py, version.py, readiness.py and setup_task.py (setup),
+                insights.py (what the Analysis page says), web/
 logs/perpetual/<run>/   config, state, ledger, run.log, models/gNNNNN.pt, working/
 logs/dashboard/runs/    dashboard jobs (config, status, job.log, candidate.pt)
 logs/dashboard/watch/   recorded games (meta.json, frames.jsonl)
-logs/dashboard/setup/   Start page setup steps (<step>.json, <step>.log, engine_result.json)
+logs/dashboard/setup/   setup steps (<step>.json, <step>.log, engine_result.json)
 logs/manual/            command-line jobs
 ```
 

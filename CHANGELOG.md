@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- **Polytopia Studio, redesigned** around chess ([pages](docs/guides/training.md#studio-pages)): the menu is a file of the board, the newest model
+  challenges the champion, and every run has an evaluation bar.
+- **Training feedback in words:** the Analysis page says whether a lead is real, whether the run still improves, where it is weak and what to do
+  next. Each statement is tested against luck. New too: a score sheet, a board of generations, results by opponent and game mode,
+  comparing two runs, and a CSV file.
+- **Replays like annotated games:** the model's chances after every move, key moments, board coordinates, and a move list to jump in.
+- **Forms that help:** search the settings, see what you changed, the expected time, and how precise a match will be. Search everything with `Ctrl K`.
+- **Fixed:** a perfect result was shown with a 95% range of 100% to 100%. Ranges are Wilson intervals now, so 12 wins in 12 games is 76% to 100%.
+
 ## 0.4.0 — a stronger player (29 December 2026)
 
 - **Stronger model** `models/sharp_48x4.pt`: 59.2 ± 1.5% against the previous best over 600 fresh games, at the same size and speed

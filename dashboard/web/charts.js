@@ -14,7 +14,7 @@ const Charts = (() => {
     const raw = (high - low) / count, power = 10 ** Math.floor(Math.log10(raw)), unit = raw / power;
     const step = (unit <= 1 ? 1 : unit <= 2 ? 2 : unit <= 2.5 ? 2.5 : unit <= 5 ? 5 : 10) * power;
     const ticks = [];
-    for (let v = Math.floor(low / step) * step; v <= high + step * 1e-9; v += step) ticks.push(+v.toFixed(10));
+    for (let v = Math.floor(low / step) * step; v < Math.ceil(high / step - 1e-9) * step + step / 2; v += step) ticks.push(+v.toFixed(10));
     return { ticks, low: ticks[0], high: ticks.at(-1) };
   }
   function xTicks(min, max, count = 6) {
@@ -48,6 +48,7 @@ const Charts = (() => {
     t.style.left = Math.max(0, left) + 'px';
     t.style.top = Math.max(0, py - t.offsetHeight / 2) + 'px';
   }
+  const legend = series => `<div class="legend">${series.map(s => `<span><i class="key bg-${s.slot}"></i>${escape(s.name)}</span>`).join('')}</div>`;
   function empty(el, message) {
     el.replaceChildren();
     const box = document.createElement('div'); box.className = 'chart-empty'; box.textContent = message; el.appendChild(box);
@@ -91,12 +92,12 @@ const Charts = (() => {
       if (s.dots) for (const p of s.points) svg += `<circle class="marker fill-${s.slot}" cx="${X(p.x)}" cy="${Y(p.y)}" r="4"/>`;
       const end = s.points.at(-1);
       svg += `<circle class="marker fill-${s.slot}" cx="${X(end.x)}" cy="${Y(end.y)}" r="5"/>`;
-      if (o.endLabel !== false && series.length === 1) svg += `<text x="${Math.min(X(end.x), W - m.r - 4)}" y="${Y(end.y) - 10}" text-anchor="end" font-weight="650">${escape(fy(end.y))}</text>`;
+      if (o.endLabel !== false && series.length === 1) svg += `<text x="${Math.min(X(end.x), W - m.r - 4)}" y="${Y(end.y) - 10}" text-anchor="end" class="end-label">${escape(fy(end.y))}</text>`;
     }
     svg += `<line class="crosshair" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" visibility="hidden"/>`;
     svg += series.map(s => `<circle class="marker hover fill-${s.slot}" r="5" visibility="hidden"/>`).join('');
     svg += `<rect class="hit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}"/></svg>`;
-    el.innerHTML = svg;
+    el.innerHTML = (series.length > 1 ? legend(series) : '') + svg;
     const node = el.querySelector('svg'), cross = node.querySelector('.crosshair'), dots = [...node.querySelectorAll('.hover')], t = tip(el);
     const xsSorted = [...new Set(xs)].sort((a, b) => a - b);
     const show = x => {
@@ -141,7 +142,8 @@ const Charts = (() => {
     const base = Number.isFinite(o.baseline) ? o.baseline : 0;
     const totals = cats.map((_, i) => o.stacked ? series.reduce((a, s) => a + (s.values[i] || 0), 0) : Math.max(...series.map(s => s.values[i] ?? base)));
     const mins = cats.map((_, i) => o.stacked ? base : Math.min(...series.map(s => s.values[i] ?? base)));
-    const scale = nice(Math.min(base, ...mins), Math.max(base, ...totals));
+    const unit = o.unit || 1, scale = nice(Math.min(base, ...mins) / unit, Math.max(base, ...totals) / unit);
+    scale.low *= unit; scale.high *= unit; scale.ticks = scale.ticks.map(v => v * unit);
     const band = (W - m.l - m.r) / cats.length, bw = Math.max(2, Math.min(24, band * .62));
     const Y = v => H - m.b - (v - scale.low) / (scale.high - scale.low) * (H - m.t - m.b);
     const fy = o.yFormat || (v => String(v)), fx = o.xFormat || (v => String(v));
@@ -169,7 +171,7 @@ const Charts = (() => {
       });
     });
     svg += cats.map((_, i) => `<rect class="hit" data-i="${i}" x="${m.l + band * i}" y="${m.t}" width="${band}" height="${H - m.t - m.b}"/>`).join('') + '</svg>';
-    el.innerHTML = svg;
+    el.innerHTML = (series.length > 1 ? legend(series) : '') + svg;
     const node = el.querySelector('svg'), t = tip(el), bars = [...node.querySelectorAll('.bar')];
     let focus = cats.length - 1;
     const show = i => {
@@ -189,18 +191,49 @@ const Charts = (() => {
     });
   }
 
-  /* Sparkline for the hero card: no axes, end dot, optional wash. */
-  function spark(el, values, o = {}) {
-    const v = values.filter(Number.isFinite);
-    if (v.length < 2) { el.replaceChildren(); return; }
-    const w = 300, h = 90, lo = Math.min(...v), hi = Math.max(...v), span = hi - lo || 1;
-    const pts = v.map((y, i) => [i / (v.length - 1) * w, h - 6 - (y - lo) / span * (h - 14)]);
-    const path = pts.map(p => p.join(',')).join(' ');
-    el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">` +
-      (o.area !== false ? `<polygon class="spark-area" points="0,${h} ${path} ${w},${h}"/>` : '') +
-      `<polyline class="spark-line" points="${path}" vector-effect="non-scaling-stroke"/>` +
-      `<circle class="spark-dot" cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="4"/></svg>`;
+  /* The evaluation bar drawn over time: below the curve belongs to the challenger (white), above it to the champion (black).
+     points: [{x, y, lo, hi}] smoothed; raw: [{x, y}]; other: a second run's line; marks: [{x, label, title}]; onPick(x). */
+  function position(el, o) {
+    const W = width(el), H = o.height || 300, m = { l: 0, r: 40, t: 0, b: 26 };
+    const points = o.points.filter(p => Number.isFinite(p.y));
+    if (!points.length) return empty(el, o.empty || 'The first finished generation starts this graph.');
+    const other = (o.other?.points || []).filter(p => Number.isFinite(p.y));
+    const xs = [...points, ...other].map(p => p.x), minX = Math.min(...xs), maxX = Math.max(...xs, minX + 1);
+    const X = v => m.l + (v - minX) / (maxX - minX) * (W - m.l - m.r), Y = v => m.t + (1 - v) * (H - m.t - m.b);
+    const line = list => list.map(p => `${X(p.x).toFixed(1)},${Y(p.y).toFixed(1)}`).join(' ');
+    const right = X(points.at(-1).x), floor = Y(0);
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escape(o.label)}" tabindex="0"><rect class="pos-black" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${floor - m.t}"/>`;
+    svg += `<polygon class="pos-white" points="${X(points[0].x)},${floor} ${line(points)} ${right},${floor}"/>`;
+    const banded = points.filter(p => Number.isFinite(p.lo));
+    if (banded.length > 1) svg += `<polygon class="pos-band" points="${banded.map(p => `${X(p.x)},${Y(p.hi)}`).concat(banded.slice().reverse().map(p => `${X(p.x)},${Y(p.lo)}`)).join(' ')}"/>`;
+    for (const v of [.25, .5, .75]) svg += `<line class="${v === .5 ? 'pos-even' : 'pos-grid'}" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${W - m.r + 6}" y="${Y(v) + 4}">${v * 100}%</text>`;
+    for (const p of o.raw || []) svg += `<circle class="pos-raw" cx="${X(p.x)}" cy="${Y(p.y)}" r="2"/>`;
+    svg += `<polyline class="pos-line" points="${line(points)}"/>`;
+    if (other.length) svg += `<polyline class="pos-other" points="${line(other)}"/>`;
+    for (const a of o.marks || []) if (a.x >= minX && a.x <= maxX) svg += `<line class="pos-mark" x1="${X(a.x)}" x2="${X(a.x)}" y1="${m.t}" y2="${floor}"/><text class="pos-mark-text" x="${Math.min(X(a.x) + 5, W - m.r - 30)}" y="${m.t + 15}">${escape(a.label)}<title>${escape(a.title || '')}</title></text>`;
+    for (const v of xTicks(minX, maxX, Math.max(3, Math.floor(W / 90)))) svg += `<text x="${Math.max(10, Math.min(X(v), W - m.r))}" y="${H - 7}" text-anchor="middle">${v}</text>`;
+    svg += `<line class="pos-cursor" y1="${m.t}" y2="${floor}" visibility="hidden"/><circle class="pos-dot" r="5" visibility="hidden"/><rect class="hit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${floor - m.t}"/></svg>`;
+    el.innerHTML = (other.length ? `<div class="legend"><span><i class="key two-tone"></i>${escape(o.name)}</span><span><i class="key bg-1"></i>${escape(o.other.name)}</span></div>` : '') + svg;
+    const node = el.querySelector('svg'), cursor = node.querySelector('.pos-cursor'), dot = node.querySelector('.pos-dot'), t = tip(el);
+    let at = points.length - 1;
+    const show = i => {
+      at = Math.max(0, Math.min(points.length - 1, i)); const p = points[at];
+      cursor.setAttribute('x1', X(p.x)); cursor.setAttribute('x2', X(p.x)); cursor.setAttribute('visibility', 'visible');
+      dot.setAttribute('cx', X(p.x)); dot.setAttribute('cy', Y(p.y)); dot.setAttribute('visibility', 'visible');
+      const twin = other.find(q => q.x === p.x);
+      fillTip(t, 'Generation ' + p.x, [{ value: (100 * p.y).toFixed(1) + '%' + (Number.isFinite(p.lo) ? ` ± ${(50 * (p.hi - p.lo)).toFixed(1)}` : ''), name: p.note || '' },
+        ...(twin ? [{ slot: 1, value: (100 * twin.y).toFixed(1) + '%', name: o.other.name }] : []), ...(o.rows ? o.rows(p.x) : [])]);
+      place(el, t, node, X(p.x), H / 2, W);
+    };
+    const nearest = e => { const v = minX + (viewX(node, e, W) - m.l) / (W - m.l - m.r) * (maxX - minX); return points.reduce((best, p, i) => Math.abs(p.x - v) < Math.abs(points[best].x - v) ? i : best, 0); };
+    const hide = () => { cursor.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); t.hidden = true; };
+    node.addEventListener('pointermove', e => show(nearest(e))); node.addEventListener('pointerleave', hide); node.addEventListener('blur', hide);
+    node.addEventListener('click', e => o.onPick?.(points[nearest(e)].x));
+    node.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); show(at + (e.key === 'ArrowLeft' ? -1 : 1)); }
+      if (e.key === 'Enter') o.onPick?.(points[at].x);
+    });
   }
 
-  return { line, columns, spark, nice };
+  return { line, columns, position };
 })();
